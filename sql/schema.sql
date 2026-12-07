@@ -13,8 +13,8 @@ create extension if not exists "pgcrypto";
 -- ------------------------------------------------------------
 create table if not exists public.categories (
   id uuid primary key default gen_random_uuid(),
-  name text unique not null,                 -- e.g. "Runtime", "Optics"
-  slug text unique not null,                 -- e.g. "runtime", "optics"
+  name text unique not null,                 -- e.g. "Laptops", "Smartphones"
+  slug text unique not null,                 -- e.g. "laptops", "smartphones"
   emoji text,
   gradient_from text,                        -- CSS gradient start
   gradient_to text,                          -- CSS gradient end

@@ -75,7 +75,7 @@ export async function fetchMarkdown(contentPath) {
     return { text, ok: true };
   } catch (err) {
     console.warn('[github] fetchMarkdown failed:', err);
-    return { text: '', ok: false, error: err.message || 'Network error fetching blog content' };
+    return { text: '', ok: false, error: err.message || 'Connection error fetching blog content' };
   }
 }
 

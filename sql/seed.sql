@@ -13,20 +13,20 @@
 -- CATEGORIES (14 — product categories; kept even with zero products)
 -- ------------------------------------------------------------
 insert into public.categories (name, slug, emoji, gradient_from, gradient_to, sort_order) values
-  ('Runtime', 'runtime', '⚡', '#38bdf8', '#0b192c', 1),
-  ('Optics', 'optics', '🔍', '#818cf8', '#12132e', 2),
-  ('Storage', 'storage', '💾', '#fb923c', '#261308', 3),
-  ('Shaders', 'shaders', '🎨', '#c084fc', '#1c0d2b', 4),
-  ('Edge', 'edge', '🌐', '#2dd4bf', '#081f1e', 5),
-  ('Vectors', 'vectors', '📐', '#f43f5e', '#260910', 6),
-  ('Neural', 'neural', '🧠', '#60a5fa', '#0c182e', 7),
-  ('Streams', 'streams', '🌊', '#34d399', '#082117', 8),
-  ('Canvas', 'canvas', '🖼️', '#fbbf24', '#241907', 9),
-  ('Compute', 'compute', '🖥️', '#a855f7', '#190b29', 10),
-  ('Security', 'security', '🛡️', '#f87171', '#2b0d0d', 11),
-  ('Network', 'network', '🕸️', '#38bdf8', '#0b1a2c', 12),
-  ('DevOps', 'devops', '⚙️', '#fbbf24', '#241907', 13),
-  ('Tools', 'tools', '🧰', '#a78bfa', '#1c0d2b', 14)
+  ('Laptops', 'laptops', '💻', '#38bdf8', '#0b192c', 1),
+  ('Smartphones', 'smartphones', '📱', '#818cf8', '#12132e', 2),
+  ('Audio & Headphones', 'audio-headphones', '🎧', '#f472b6', '#240a18', 3),
+  ('Smart Home', 'smart-home', '🏠', '#34d399', '#082117', 4),
+  ('Wearables', 'wearables', '⌚', '#2dd4bf', '#081f1e', 5),
+  ('Gaming', 'gaming', '🎮', '#a855f7', '#190b29', 6),
+  ('Cameras', 'cameras', '📷', '#f97316', '#241106', 7),
+  ('Tablets & E-Readers', 'tablets-e-readers', '📖', '#c084fc', '#1c0d2b', 8),
+  ('Computer Accessories', 'computer-accessories', '🖱️', '#60a5fa', '#0c182e', 9),
+  ('Networking & Wi-Fi', 'networking-wifi', '📶', '#22d3ee', '#071d24', 10),
+  ('Monitors & Displays', 'monitors-displays', '🖥️', '#4ade80', '#092112', 11),
+  ('Storage & Memory', 'storage-memory', '💾', '#fb923c', '#261308', 12),
+  ('Keyboards & Mice', 'keyboards-mice', '⌨️', '#f43f5e', '#260910', 13),
+  ('Chargers & Cables', 'chargers-cables', '🔌', '#eab308', '#241907', 14)
 on conflict (slug) do nothing;
 
 -- ------------------------------------------------------------
@@ -52,9 +52,9 @@ on conflict (slug) do nothing;
 -- ------------------------------------------------------------
 insert into public.blog_posts (title, subtitle, category, slug, excerpt, cover_image_url, github_content_path, sort_order, is_trending, trending_rank, is_published, published_at, seo_title, seo_description) values
   ('THE AI GADGET HANGOVER', 'AI GADGETS', 'Trending', 'ai-gadget-hangover', 'What the Humane Pin and the Rabbit R1 taught us about demos, subscriptions, and the phone that refuses to die.', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=640&q=85', 'posts/ai-gadget-hangover.mdx', 1, true, 9, true, '2026-12-01T00:00:00Z', 'The AI Gadget Hangover | Honest Tech Finds Blog', 'What Humane and Rabbit taught us about AI gadgets: demos are not products, subscriptions are the real price, and the phone is not dead yet.'),
-  ('YOUR NEXT LAPTOP HAS AN NPU', 'NEURAL COMPUTE', 'AI & Future', 'laptop-npu-explained', 'The neural processing unit, explained in plain words: what it does today, what the TOPS number hides, and whether it is worth paying for.', 'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=640&q=85', 'posts/laptop-npu-explained.mdx', 2, true, 8, true, '2026-12-03T00:00:00Z', 'Your Next Laptop Has an NPU. Here''s What It Actually Does | Honest Tech Finds Blog', 'The NPU explained in plain English: what it does for video calls, captions and battery life, what TOPS really means, and when it is worth paying for.'),
+  ('YOUR NEXT LAPTOP HAS AN NPU', 'AI CHIPS', 'AI & Future', 'laptop-npu-explained', 'The NPU, explained in plain words: what it does today, what the TOPS number hides, and whether it is worth paying for.', 'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=640&q=85', 'posts/laptop-npu-explained.mdx', 2, true, 8, true, '2026-12-03T00:00:00Z', 'Your Next Laptop Has an NPU. Here''s What It Actually Does | Honest Tech Finds Blog', 'The NPU explained in plain English: what it does for video calls, captions and battery life, what TOPS really means, and when it is worth paying for.'),
   ('THE INTERNET''S LOST NEIGHBORHOODS', 'WEB HISTORY', 'Hidden Stories of Internet', 'lost-neighborhoods-small-web', 'Before the feed, there were neighborhoods: forums, webrings, and homepages where the same few hundred people showed up every day.', 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=640&q=85', 'posts/lost-neighborhoods-small-web.mdx', 3, true, 7, true, '2026-12-05T00:00:00Z', 'The Internet''s Lost Neighborhoods: Life Before the Algorithm | Honest Tech Finds Blog', 'Before the feed there were neighborhoods: forums, webrings and homepages. Why they emptied, why the small web never died, and how to visit it again.'),
-  ('WI-FI 7 ROUTERS: SHOULD YOU UPGRADE OR WAIT?', 'HOME NETWORKING', 'Technology', 'wifi-7-router-buying-guide', 'Wi-Fi 7 promises faster speeds and lower lag. The honest answer depends on your home, your devices, and your current router.', 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=640&q=85', 'posts/wifi-7-router-buying-guide.mdx', 4, true, 6, true, '2026-12-06T00:00:00Z', 'Wi-Fi 7 Routers: Should You Upgrade or Wait? | Honest Tech Finds Blog', 'Wi-Fi 7 explained honestly: wider channels, multi-link operation, the device problem, and when upgrading actually makes sense for your home.'),
+  ('WI-FI 7 ROUTERS: SHOULD YOU UPGRADE OR WAIT?', 'HOME WI-FI', 'Technology', 'wifi-7-router-buying-guide', 'Wi-Fi 7 promises faster speeds and lower lag. The honest answer depends on your home, your devices, and your current router.', 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=640&q=85', 'posts/wifi-7-router-buying-guide.mdx', 4, true, 6, true, '2026-12-06T00:00:00Z', 'Wi-Fi 7 Routers: Should You Upgrade or Wait? | Honest Tech Finds Blog', 'Wi-Fi 7 explained honestly: wider channels, multi-link operation, the device problem, and when upgrading actually makes sense for your home.'),
   ('YOUR PHONE BATTERY IS LYING TO YOU', 'SMARTPHONES', 'Trending', 'phone-battery-health-guide', 'The percentage in the corner is a guess, not a gauge. How battery health really works, the habits that help, and when to replace the battery.', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=85', 'posts/phone-battery-health-guide.mdx', 5, true, 5, true, '2026-12-07T00:00:00Z', 'Your Phone Battery Is Lying to You. Here''s How to Read It | Honest Tech Finds Blog', 'Why your battery percentage is a guess, what battery health really means, the habits that slow wear, and when a new battery beats a new phone.'),
   ('THE MECHANICAL KEYBOARD RABBIT HOLE', 'KEYBOARDS & CRAFT', 'Design & Craft', 'mechanical-keyboard-rabbit-hole', 'It starts with one board that feels wonderful. Then come the switches, the keycaps, and the midnight stabilizer videos. How to enjoy it — and escape it.', 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=640&q=85', 'posts/mechanical-keyboard-rabbit-hole.mdx', 6, true, 4, true, '2026-12-08T00:00:00Z', 'The Mechanical Keyboard Rabbit Hole (And How to Escape It) | Honest Tech Finds Blog', 'Why mechanical keyboards feel different, the three decisions that matter for a first board, and how to enjoy the hobby without falling down the rabbit hole.'),
   ('RSS ISN''T DEAD. IT JUST WENT UNDERGROUND', 'OPEN WEB', 'Hidden Stories of Internet', 'rss-isnt-dead', 'Google Reader died. The timelines won. But RSS never went away — it powers every podcast you listen to, and it is quietly coming back.', 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=640&q=85', 'posts/rss-isnt-dead.mdx', 7, true, 3, true, '2026-12-09T00:00:00Z', 'RSS Isn''t Dead. It Just Went Underground | Honest Tech Finds Blog', 'RSS never died: it powers every podcast and still lets you read the web without an algorithm. What it is, why platforms hid it, and how to start in ten minutes.'),
@@ -69,7 +69,7 @@ on conflict do nothing;
 -- AD SLOTS
 -- ------------------------------------------------------------
 insert into public.ad_slots (slot_key, title, image_url, target_url, html_content, is_active) values
-  ('product-detail-sidebar', 'Featured Partner', null, 'https://example.com', '<div class="font-mono-editorial text-[10px] uppercase tracking-wider text-[#8a6314] mb-2">Ad · Reserved</div><div class="w-12 h-12 rounded-full bg-[#8a6314]/15 border border-[#8a6314]/30 text-[#8a6314] flex items-center justify-center font-serif-editorial font-bold text-lg mx-auto mb-2">✦</div><h4 class="font-serif-editorial text-xl font-bold text-[#181512] mb-1">Partner Hardware Suite</h4><p class="text-xs text-[#1c1915]/60">Dedicated sponsor placement for security and infrastructure partners.</p>', true),
+  ('product-detail-sidebar', 'Featured Partner', null, 'https://example.com', '<div class="font-mono-editorial text-[10px] uppercase tracking-wider text-[#8a6314] mb-2">Ad · Reserved</div><div class="w-12 h-12 rounded-full bg-[#8a6314]/15 border border-[#8a6314]/30 text-[#8a6314] flex items-center justify-center font-serif-editorial font-bold text-lg mx-auto mb-2">✦</div><h4 class="font-serif-editorial text-xl font-bold text-[#181512] mb-1">Partner Hardware Suite</h4><p class="text-xs text-[#1c1915]/60">Dedicated sponsor placement for hardware and infrastructure partners.</p>', true),
   ('blog-sidebar', 'Editorial Sponsor', null, 'https://example.com', '<div class="font-mono-editorial text-[8px] uppercase tracking-wider text-[#5e574c] mb-2">Ad · Reserved</div><div class="w-10 h-10 rounded-full bg-[#153328]/10 text-[#153328] flex items-center justify-center font-serif-editorial font-bold text-lg mx-auto mb-3">✦</div><h4 class="font-serif-editorial text-lg font-bold text-[#161512] mb-2">Reserved Sponsor Slot</h4><p class="text-[11px] text-[#696257]">Vertical placement reserved for sponsor banners or partner promotions.</p>', true)
 on conflict (slot_key) do nothing;
 

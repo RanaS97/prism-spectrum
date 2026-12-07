@@ -565,7 +565,7 @@
       margin-bottom: 1.5rem;
     }
     .editorial-prose h2, .editorial-prose h3 {
-      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
       font-weight: 700;
       color: #161512;
       margin-top: 2.25rem;
@@ -588,9 +588,24 @@
     }
     .editorial-prose img {
       width: 100%;
-      max-height: 440px;
+      max-height: 520px;
       object-fit: cover;
       display: block;
+      border-radius: 1rem;
+      margin: 0.5rem 0;
+    }
+    .editorial-prose p:has(> img) {
+      margin-bottom: 0.25rem;
+    }
+    /* Image caption: an italic-only paragraph directly under an image. */
+    .editorial-prose p > em:only-child {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: #6b6459;
+      text-align: center;
+      margin-top: 0.1rem;
     }
     .editorial-prose figcaption {
       padding: 0.65rem 1rem;
@@ -617,9 +632,9 @@
       border-left: 4px solid #153328;
       background: #f3ede2;
       border-radius: 0 0.75rem 0.75rem 0;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 1.35rem;
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-style: normal;
+      font-size: 1.15rem;
       color: #161512;
     }
 
@@ -837,7 +852,7 @@
 
     <!-- Scrollable Fresh Cream-White Reading Page Body -->
     <div id="modalScrollArea" class="reader-scroll flex-1 overflow-y-auto">
-      <div class="max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-5 sm:px-10 py-8 sm:py-12">
 
         <!-- 1. TOP FULL-WIDTH BLOG COVER PICTURE BANNER -->
         <figure class="mb-8 sm:mb-10">
@@ -849,7 +864,7 @@
         </figure>
 
         <!-- 2. MIDDLE TWO-COLUMN SECTION: LEFT BLOG & CONTENT (4 PARTS) + RIGHT VERTICAL AD RAIL (1 PART) -->
-        <div class="grid grid-cols-1 md:grid-cols-[4fr_1fr] gap-6 lg:gap-8 items-stretch mb-10 sm:mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-[6fr_1fr] gap-6 lg:gap-8 items-stretch mb-10 sm:mb-12">
 
           <!-- LEFT: MAIN BLOG POST & OTHER CONTENT (4x WIDTH) -->
           <article class="min-w-0 rounded-3xl bg-white/75 border border-[#e5ded1] p-6 sm:p-10 shadow-sm">
@@ -858,8 +873,8 @@
               <div class="flex flex-wrap items-center gap-2 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[#153328] font-semibold mb-2.5">
                 <span id="modalAuthor">BY AUTHOR</span>
               </div>
-              <h1 id="modalTitle" class="font-serif-editorial text-3xl sm:text-5xl font-bold leading-[1.1] tracking-[-0.015em] text-[#161512] mb-3"></h1>
-              <p id="modalSubtitle" class="font-serif-editorial italic text-xl sm:text-2xl text-[#57524a] leading-relaxed"></p>
+              <h1 id="modalTitle" class="text-3xl sm:text-5xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3"></h1>
+              <p id="modalSubtitle" class="text-xl sm:text-2xl text-[#57524a] leading-relaxed"></p>
             </div>
 
             <!-- Rich Cream-Paper Article Prose (Supports Inline Images & Word .docx HTML) -->
@@ -867,11 +882,6 @@
               <!-- Article content & inline figures injected here -->
             </div>
 
-            <!-- Pull Quote Highlight Box -->
-            <blockquote class="mt-9 p-6 sm:p-7 rounded-2xl bg-[#f3ede2] border-l-4 border-[#153328]">
-              <p id="modalPullQuote" class="font-serif-editorial italic text-xl sm:text-2xl text-[#161512] leading-snug"></p>
-              <footer id="modalPullQuoteAuthor" class="mt-2.5 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[#6b6459]"></footer>
-            </blockquote>
           </article>
 
           <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH) -->
@@ -900,7 +910,7 @@
               </div>
 
               <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">
-                Partner Network
+                Partner Program
               </div>
             </div>
           </aside>
@@ -988,7 +998,7 @@
      *   }
      * }
      *
-     * Runtime Public API (window.EditorialBlogApp):
+     * Public API (window.EditorialBlogApp):
      *   - EditorialBlogApp.setPosts(postsArray)
      *   - EditorialBlogApp.loadFromEndpoint('/api/posts')
      *   - EditorialBlogApp.setAdContent(htmlString)
@@ -1004,7 +1014,7 @@
       { spineWidth: 44, spineBg: 'linear-gradient(180deg, #e5b7b4 0%, #c8d5c0 48%, #22251e 49%, #181b15 100%)', spineText: '#1e201b', coverBg: '#20241c', coverText: '#f3e5e2', artType: 'botanical-horizon' },
       { spineWidth: 62, spineBg: '#1c5a57', spineText: '#e8c47c', coverBg: '#194d4a', coverText: '#f7efe0', artType: 'turkish-marble' },
       { spineWidth: 50, spineBg: '#b8ad99', spineText: '#2b2721', coverBg: '#3a352c', coverText: '#f4efe6', artType: 'architectural-arch' },
-      { spineWidth: 66, spineBg: '#3e4234', spineText: '#d9d3be', coverBg: '#3e4234', coverText: '#f2ede0', artType: 'compass-optics' },
+      { spineWidth: 66, spineBg: '#3e4234', spineText: '#d9d3be', coverBg: '#3e4234', coverText: '#f2ede0', artType: 'compass-lens' },
       { spineWidth: 58, spineBg: '#323842', spineText: '#cdd5e0', coverBg: '#323842', coverText: '#f0f4fa', artType: 'constellation-nodes' },
       { spineWidth: 56, spineBg: '#d8c373', spineText: '#292416', coverBg: '#3b3319', coverText: '#f8f2dc', artType: 'ochre-lattice' },
       { spineWidth: 56, spineBg: '#1c5394', spineText: '#dce9f9', coverBg: '#1c5394', coverText: '#f4f8ff', artType: 'blueprint-draft' },
@@ -1037,7 +1047,7 @@
         trendRank: 8,
         isTrending: true,
         title: "YOUR NEXT LAPTOP HAS AN NPU",
-        subtitle: "NEURAL COMPUTE",
+        subtitle: "AI CHIPS",
         author: 'EDITORIAL DESK',
         publishedAt: 'DECEMBER 03, 2026',
         category: "AI & Future",
@@ -1071,7 +1081,7 @@
         trendRank: 6,
         isTrending: true,
         title: "WI-FI 7 ROUTERS: SHOULD YOU UPGRADE OR WAIT?",
-        subtitle: "HOME NETWORKING",
+        subtitle: "HOME WI-FI",
         author: 'EDITORIAL DESK',
         publishedAt: 'DECEMBER 06, 2026',
         category: "Technology",
@@ -1374,7 +1384,7 @@
               <path d="M70,310 L70,175 A80,80 0 0,1 230,175 L230,310 Z" fill="#2b2721" opacity="0.88"/>
               <path d="M105,310 L105,180 A45,45 0 0,1 195,180 L195,310 Z" fill="#dfd5c2"/>
             </svg>`;
-        case 'compass-optics':
+        case 'compass-lens':
           return `
             <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
               <rect width="300" height="440" fill="#3e4234"/>
@@ -1481,8 +1491,6 @@
     const modalBody = document.getElementById('modalBody');
     const modalCoverPreview = document.getElementById('modalCoverPreview');
     const modalImageCaption = document.getElementById('modalImageCaption');
-    const modalPullQuote = document.getElementById('modalPullQuote');
-    const modalPullQuoteAuthor = document.getElementById('modalPullQuoteAuthor');
     const modalTakeawaysList = document.getElementById('modalTakeawaysList');
     const sidebarUpNextList = document.getElementById('sidebarUpNextList');
     const sidebarAdSlot = document.getElementById('sidebarAdSlot');
@@ -1535,9 +1543,9 @@
     }
 
     /**
-     * Computes exact horizontal pan offset (px) so `targetVIdx` sits dead-center in the viewport.
+     * Calculates exact horizontal pan offset (px) so `targetVIdx` sits dead-center in the viewport.
      */
-    function computeCenteredPanOffset(targetVIdx, isOpenState) {
+    function centeredPanOffset(targetVIdx, isOpenState) {
       const dims = getBookDimensions();
       const viewportHalf = Math.round(shelfViewport.clientWidth / 2);
 
@@ -1749,7 +1757,7 @@
         slot.classList.toggle('is-open', isCurrentOpen);
       }
 
-      state.panOffset = computeCenteredPanOffset(state.virtualIndex, state.isOpen);
+      state.panOffset = centeredPanOffset(state.virtualIndex, state.isOpen);
       applyTrackTransform(animate);
       updateOverheadTitle();
     }
@@ -1976,7 +1984,7 @@
       //    and rendered through the safe Markdown renderer — raw HTML in the
       //    file is escaped, never injected),
       // 3) the short excerpt paragraphs as a fallback.
-      const dropCapClass = 'first-letter:font-serif-editorial first-letter:text-6xl first-letter:font-bold first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[#153328]';
+      const dropCapClass = ''; // Drop caps removed (owner: Wikipedia-style, no decorative typography)
       const applyDropCap = () => {
         const firstPara = modalBody.querySelector('p');
         if (firstPara && !firstPara.className) firstPara.className = dropCapClass;
@@ -2003,15 +2011,12 @@
         });
         modalBody.innerHTML = bodyChunks.join('');
       };
-      // Pull quote, takeaways and Up-Next run after the body is in place so
+      // Takeaways and Up-Next run after the body is in place so
       // they can derive from the rendered article text.
       const finishReaderBody = () => {
         const derivedTextBlocks = book.paragraphs.length && book.paragraphs[0]
           ? book.paragraphs
           : Array.from(modalBody.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean);
-
-        modalPullQuote.textContent = `\u201c${book.pullQuote || derivedTextBlocks[1] || derivedTextBlocks[0] || book.subtitle}\u201d`;
-        modalPullQuoteAuthor.textContent = `\u2014 ${book.author}, ${book.title}`;
 
         const takeawayItems = book.takeaways && book.takeaways.length
           ? book.takeaways

@@ -831,12 +831,12 @@
         // Categories orbiting around the 3D sphere (clean text only, no symbols)
         const CATEGORIES = window.__CATALOG_CATEGORIES__ || [
             { id: 'All',            label: 'All Products',   angleDeg: -90 },
-            { id: 'Cyber Security', label: 'Cyber Security', angleDeg: -38 },
-            { id: 'AI Defense',     label: 'AI Defense',     angleDeg: 14 },
-            { id: 'Cloud Vault',    label: 'Cloud Vault',    angleDeg: 66 },
-            { id: 'Network Shield', label: 'Network Shield', angleDeg: 114 },
-            { id: 'Smart Hardware', label: 'Smart Hardware', angleDeg: 166 },
-            { id: 'Neural Tools',   label: 'Neural Tools',   angleDeg: -142 }
+            { id: 'Laptops',        label: 'Laptops',        angleDeg: -38 },
+            { id: 'Smartphones',    label: 'Smartphones',    angleDeg: 14 },
+            { id: 'Audio & Headphones', label: 'Audio & Headphones', angleDeg: 66 },
+            { id: 'Gaming',         label: 'Gaming',         angleDeg: 114 },
+            { id: 'Smart Home',     label: 'Smart Home',     angleDeg: 166 },
+            { id: 'Wearables',      label: 'Wearables',      angleDeg: -142 }
         ];
         window.__CAT_CATEGORIES_REF = CATEGORIES;
 
@@ -844,8 +844,8 @@
         const PRODUCTS = window.__CATALOG_PRODUCTS__ || [
             {
                 id: 1,
-                name: 'AetherCore Neural HUD Visor',
-                category: 'Smart Hardware',
+                name: 'AetherCore Smart HUD Visor',
+                category: 'Wearables',
                 price: 349.00,
                 code: 'PRD-1001',
                 image: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=700&q=85'
@@ -853,7 +853,7 @@
             {
                 id: 2,
                 name: 'Solstice Zero-Trust Firewall Suite',
-                category: 'Cyber Security',
+                category: 'Networking & Wi-Fi',
                 price: 179.00,
                 code: 'PRD-1002',
                 image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=85'
@@ -861,7 +861,7 @@
             {
                 id: 3,
                 name: 'Vortex Autonomous Threat Sentinel',
-                category: 'AI Defense',
+                category: 'Gaming',
                 price: 289.00,
                 code: 'PRD-1003',
                 image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=700&q=85'
@@ -869,7 +869,7 @@
             {
                 id: 4,
                 name: 'Nebula Quantum Encrypted Storage',
-                category: 'Cloud Vault',
+                category: 'Storage & Memory',
                 price: 159.00,
                 code: 'PRD-1004',
                 image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=85'
@@ -877,23 +877,23 @@
             {
                 id: 5,
                 name: 'Monolith Mesh VPN Hardware Gateway',
-                category: 'Network Shield',
+                category: 'Networking & Wi-Fi',
                 price: 225.00,
                 code: 'PRD-1005',
                 image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=85'
             },
             {
                 id: 6,
-                name: 'Obsidian Neural Packet Analyzer',
-                category: 'Neural Tools',
+                name: 'Obsidian Pro Packet Analyzer',
+                category: 'Computer Accessories',
                 price: 240.00,
                 code: 'PRD-1006',
                 image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=85'
             },
             {
                 id: 7,
-                name: 'Quantum Hardware Security Key Titan',
-                category: 'Cyber Security',
+                name: 'Quantum Hardware Key Titan',
+                category: 'Computer Accessories',
                 price: 89.00,
                 code: 'PRD-1007',
                 image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=700&q=85'
@@ -901,7 +901,7 @@
             {
                 id: 8,
                 name: 'Lumina Biometric Edge Terminal',
-                category: 'Smart Hardware',
+                category: 'Smart Home',
                 price: 315.00,
                 code: 'PRD-1008',
                 image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=85'
@@ -909,7 +909,7 @@
             {
                 id: 9,
                 name: 'Chrono-Mesh Deepfake Guard Engine',
-                category: 'AI Defense',
+                category: 'Gaming',
                 price: 199.00,
                 code: 'PRD-1009',
                 image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=85'
@@ -917,7 +917,7 @@
             {
                 id: 10,
                 name: 'Pulse Zero-Knowledge Cold Archive',
-                category: 'Cloud Vault',
+                category: 'Storage & Memory',
                 price: 219.00,
                 code: 'PRD-1010',
                 image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=85'
@@ -925,7 +925,7 @@
             {
                 id: 11,
                 name: 'Helios DDoS Edge Mitigation Node',
-                category: 'Network Shield',
+                category: 'Networking & Wi-Fi',
                 price: 279.00,
                 code: 'PRD-1011',
                 image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=85'
@@ -933,7 +933,7 @@
             {
                 id: 12,
                 name: 'Halo Cognitive Anomaly Sandbox',
-                category: 'Neural Tools',
+                category: 'Computer Accessories',
                 price: 164.00,
                 code: 'PRD-1012',
                 image: 'https://images.unsplash.com/photo-1507146153580-69a1fe6d8aa1?auto=format&fit=crop&w=700&q=85'
@@ -941,7 +941,7 @@
             {
                 id: 13,
                 name: 'Eclipse Endpoint Shield Pro',
-                category: 'Cyber Security',
+                category: 'Networking & Wi-Fi',
                 price: 148.00,
                 code: 'PRD-1013',
                 image: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=700&q=85'
@@ -949,7 +949,7 @@
             {
                 id: 14,
                 name: 'Kevlar Air-Gapped Data Diode',
-                category: 'Smart Hardware',
+                category: 'Computer Accessories',
                 price: 390.00,
                 code: 'PRD-1014',
                 image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=700&q=85'
@@ -957,7 +957,7 @@
             {
                 id: 15,
                 name: 'Spectra Predictive Intrusion Core',
-                category: 'AI Defense',
+                category: 'Gaming',
                 price: 299.00,
                 code: 'PRD-1015',
                 image: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=700&q=85'
@@ -965,7 +965,7 @@
             {
                 id: 16,
                 name: 'Hyperion Distributed Shard Vault',
-                category: 'Cloud Vault',
+                category: 'Storage & Memory',
                 price: 134.00,
                 code: 'PRD-1016',
                 image: 'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=700&q=85'
@@ -973,15 +973,15 @@
             {
                 id: 17,
                 name: 'Tactile Stealth DNS Router Appliance',
-                category: 'Network Shield',
+                category: 'Networking & Wi-Fi',
                 price: 265.00,
                 code: 'PRD-1017',
                 image: 'https://images.unsplash.com/photo-1520869562399-e772f042f422?auto=format&fit=crop&w=700&q=85'
             },
             {
                 id: 18,
-                name: 'Titanium Neural Vector Indexer',
-                category: 'Neural Tools',
+                name: 'Titanium Pro Vector Indexer',
+                category: 'Computer Accessories',
                 price: 188.00,
                 code: 'PRD-1018',
                 image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=700&q=85'
@@ -1321,7 +1321,7 @@
             const prosList = Array.isArray(product.pros) && product.pros.length
                 ? product.pros
                 : [
-                    'Dedicated hardware-isolated security architecture',
+                    'Dedicated hardware-isolated architecture',
                     'Ultra-low latency real-time performance',
                     'Seamless integration across cloud and edge nodes'
                 ];
@@ -1535,7 +1535,7 @@
                                         Reserved Ad Space
                                     </h4>
                                     <p class="text-xs sm:text-sm text-[#1c1915]/65 max-w-2xl mt-1">
-                                        Dedicated sponsor placement positioned after the first six products for featured hardware, security suites, or partner announcements.
+                                        Dedicated sponsor placement positioned after the first six products for featured hardware, gadget suites, or partner announcements.
                                     </p>
                                 </div>
                             </div>

@@ -13,18 +13,46 @@ Running AI locally changes three things at once. The first is speed. There is no
 
 None of this is new in principle. Your phone has been doing on-device face recognition and keyboard predictions for years. What changed is scale: the models got small enough, and the chips got fast enough, that much bigger jobs — summarizing a long article, translating a conversation live, removing a stranger from a photo — now fit in your pocket.
 
+![A smartphone held in one hand](https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80)
+
+*Photo: a smartphone held in one hand — the computer that now does its own thinking.*
+
+## The hardware that made it possible: NPUs
+
+The quiet hero of on-device AI is a piece of silicon most people have never heard of: the NPU, or neural processing unit. Modern phone chips — Apple's Neural Engine, Qualcomm's Hexagon, Google's Tensor — now include a dedicated NPU alongside the CPU and GPU, designed to do one thing very efficiently: run the matrix math that neural networks are made of. A flagship phone today delivers tens of trillions of operations per second from its NPU, a figure that would have required a server rack a decade ago.
+
+Laptops have joined in too: Intel's Core Ultra, AMD's Ryzen AI, and Apple's M-series chips all ship with NPUs, and Microsoft's Copilot+ PCs require one. The point is efficiency, not raw speed — an NPU can run a small model all day on battery power, which is exactly what a phone or laptop needs.
+
+## What actually runs on-device today
+
+The list is longer than most people realize. Dictation and live captions run locally on modern phones, turning speech into text without sending a word anywhere. Live translation — two people speaking different languages, each hearing the other in their own tongue — now works on-device on flagship phones. Photo tools like object removal, unblur, and night-mode processing run on the phone's NPU before the image ever leaves the gallery. Face unlock, spam filtering, keyboard predictions, and on-device voice assistants all run locally too.
+
+The newest arrivals are the small language models: Apple's on-device model behind Apple Intelligence, Google's Gemini Nano, and similar compact models from other makers. These are language models with a few billion parameters, shrunk down through a technique called quantization — storing their numbers in fewer bits so the whole model fits in a few gigabytes of memory. They can summarize a thread or proofread a note without a connection — less capable than the cloud giants, but yours, and they work in a tunnel.
+
 ## The trade-off nobody mentions
 
 Small models are not as clever as big ones. A model that fits on a phone has a fraction of the knowledge of the giant models running in data centers, and it shows. On-device AI is excellent at narrow, well-defined jobs: transcribe this, translate that, sharpen this photo. It is weaker at open-ended reasoning, long documents, and anything that needs knowledge of the wider world.
 
 That is why the honest products use a hybrid: small jobs on the device, hard jobs in the cloud, with a clear line between them. The trick is knowing which is which. If a feature works in airplane mode, it is on-device. If it stops the moment you lose signal, it was never really yours.
 
+![A smartwatch on a wrist](https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=80)
+
+*Photo: a smartwatch — small devices like this can only run AI locally, so on-device models are their only option.*
+
+## The privacy line: hybrid done right vs done badly
+
+On-device processing is the strongest privacy promise a company can make, because it is enforced by physics rather than by a policy document — data that never leaves the device cannot leak, be sold, or be subpoenaed from a server. But the promise only holds if the company is honest about where the line is: a feature marketed as "private" that quietly sends your request to the cloud teaches users to trust a boundary that does not exist.
+
+The cautionary tale is Microsoft's Recall, announced in 2024: a feature that screenshotted everything on a Windows PC and analyzed it locally. The processing was on-device, but the idea of a searchable archive of everything you had ever seen on your screen alarmed security researchers so much that Microsoft delayed the launch and rebuilt it with encryption and opt-in controls. The lesson is that "on-device" is not automatically safe — what matters is what is stored, who can read it, and whether you chose it.
+
 ## What to look for as a buyer
 
 The practical signs of good on-device AI are easy to test. Does live transcription work without internet? Does the photo editor remove objects while you are offline? Does the voice assistant answer basic questions in a tunnel? If yes, the phone is doing real local work, and that work will still be there in five years, long after the company's servers have changed.
 
-It is also worth asking what happens to your data. A company that processes on-device has nothing to store, nothing to leak, and nothing to sell. That is a stronger privacy promise than any policy document, because it is enforced by physics, not by trust.
+Ask two questions before you buy: which features work in airplane mode, and can I see — in plain language — what leaves the device? A manufacturer that answers both clearly is selling you a real feature. One that hides behind the word "AI" is selling you a logo.
 
-## The quiet shift
+## What comes next
+
+The next step is not bigger models on your phone, but smaller ones in more places: earbuds that translate in real time, glasses that describe the world to you, watches that summarize your day. The pattern is the same every time — a job that once needed a server moves onto the device, and then it becomes something you stop thinking about.
 
 On-device AI will not arrive with a keynote and fireworks. It will arrive the way good infrastructure always does: gradually, then all at once. One day your phone translates a conversation without a connection, summarizes a meeting without uploading it, and edits a photo without asking a server for permission — and you will stop noticing, because it will simply feel like the phone works. That is the point. The best AI is the kind you never have to think about, because it never leaves your pocket.

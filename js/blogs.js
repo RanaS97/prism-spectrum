@@ -36,7 +36,7 @@ const DEFAULT_BOOK_PALETTES = [
   { spineWidth: 44, spineBg: 'linear-gradient(180deg, #e5b7b4 0%, #c8d5c0 48%, #22251e 49%, #181b15 100%)', spineText: '#1e201b', coverBg: '#20241c', coverText: '#f3e5e2', artType: 'botanical-horizon' },
   { spineWidth: 62, spineBg: '#1c5a57', spineText: '#e8c47c', coverBg: '#194d4a', coverText: '#f7efe0', artType: 'turkish-marble' },
   { spineWidth: 50, spineBg: '#b8ad99', spineText: '#2b2721', coverBg: '#3a352c', coverText: '#f4efe6', artType: 'architectural-arch' },
-  { spineWidth: 66, spineBg: '#3e4234', spineText: '#d9d3be', coverBg: '#3e4234', coverText: '#f2ede0', artType: 'compass-optics' },
+  { spineWidth: 66, spineBg: '#3e4234', spineText: '#d9d3be', coverBg: '#3e4234', coverText: '#f2ede0', artType: 'compass-lens' },
   { spineWidth: 58, spineBg: '#323842', spineText: '#cdd5e0', coverBg: '#323842', coverText: '#f0f4fa', artType: 'constellation-nodes' },
   { spineWidth: 56, spineBg: '#d8c373', spineText: '#292416', coverBg: '#3b3319', coverText: '#f8f2dc', artType: 'ochre-lattice' },
   { spineWidth: 56, spineBg: '#1c5394', spineText: '#dce9f9', coverBg: '#1c5394', coverText: '#f4f8ff', artType: 'blueprint-draft' },
