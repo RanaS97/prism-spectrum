@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /sql/
 
-Sitemap: https://prism-spectrum.pages.dev/sitemap.xml
+Sitemap: https://prism-spectrum-1wd.pages.dev/sitemap.xml

@@ -11,7 +11,7 @@
  * =============================================================================
  */
 (function () {
-  var SITE = 'https://prism-spectrum.pages.dev';
+  var SITE = 'https://prism-spectrum-1wd.pages.dev';
   var DEFAULT_TITLE = document.title;
   var DEFAULT_DESC = '';
   var descEl = document.querySelector('meta[name="description"]');

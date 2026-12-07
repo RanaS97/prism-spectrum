@@ -6,9 +6,9 @@ Honest Tech Finds is a 3D storefront and editorial site. Blog posts cover trendi
 
 ## Pages
 
-- [Home](https://prism-spectrum.pages.dev/): 3D prism hero, trending products marquee (coming soon) and trending blog helix.
-- [Products](https://prism-spectrum.pages.dev/products.html): full catalog (currently empty — products coming soon). Filter by category (from the database) or search by product name or reel code.
-- [Blogs](https://prism-spectrum.pages.dev/blogs.html): editorial bookshelf and archive. Filter by blog category, read full articles.
+- [Home](https://prism-spectrum-1wd.pages.dev/): 3D prism hero, trending products marquee (coming soon) and trending blog helix.
+- [Products](https://prism-spectrum-1wd.pages.dev/products.html): full catalog (currently empty — products coming soon). Filter by category (from the database) or search by product name or reel code.
+- [Blogs](https://prism-spectrum-1wd.pages.dev/blogs.html): editorial bookshelf and archive. Filter by blog category, read full articles.
 
 ## Data
 
