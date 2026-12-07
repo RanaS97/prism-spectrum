@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * HOME PAGE — Dynamic Data Wiring + Real-time Subscriptions (Prism Spectrum)
+ * HOME PAGE — Dynamic Data Wiring + Real-time Subscriptions (Honest Tech Finds)
  * =============================================================================
  * Fetches products and blog posts from Supabase and exposes them on
  * `window.__HOME_PRODUCTs_DATA__` and `window.__HOME_BLOGS_DATA__` BEFORE the

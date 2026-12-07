@@ -671,7 +671,7 @@
     <header class="relative z-30 w-full px-4 sm:px-8 pt-4 sm:pt-5 flex flex-col items-center justify-center">
       <!-- Site navigation (was missing entirely: no logo/home link, no nav) -->
       <div class="flex w-full max-w-5xl items-center justify-between gap-3 mb-3">
-        <a href="index.html" class="shrink-0 font-mono-editorial text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-300 font-semibold hover:text-amber-200 transition" aria-label="Honest Tech Finds — home">Prism Spectrum</a>
+        <a href="index.html" class="shrink-0 font-mono-editorial text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-300 font-semibold hover:text-amber-200 transition" aria-label="Honest Tech Finds — home">Honest Tech Finds</a>
         <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-white/[0.06] backdrop-blur-md border border-white/10 rounded-full p-1.5">
           <a href="index.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#f1efe9]/60 hover:text-white hover:bg-white/10 transition">Home</a>
           <a href="products.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#f1efe9]/60 hover:text-white hover:bg-white/10 transition">Products</a>
@@ -688,7 +688,6 @@
         <a href="products.html" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#f1efe9]/75 hover:text-white hover:bg-white/10 transition">Products</a>
         <a href="blogs.html" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-white/10 transition">Blogs</a>
         <a href="index.html#about" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#f1efe9]/75 hover:text-white hover:bg-white/10 transition">About</a>
-        <a href="index.html#contact" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#f1efe9]/75 hover:text-white hover:bg-white/10 transition">Contact</a>
       </div>
 
       <script>
@@ -878,7 +877,7 @@
   <footer class="relative z-20 w-full bg-[#050609] border-t border-white/10 text-[#f1efe9] px-5 sm:px-10 lg:px-16 py-10">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="text-center sm:text-left">
-        <div class="font-mono-editorial text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold mb-1">Prism Spectrum</div>
+        <div class="font-mono-editorial text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold mb-1">Honest Tech Finds</div>
         <p class="text-xs text-[#f1efe9]/55">Honest Tech Finds — Better Tech Choices. Minus the Noise.</p>
       </div>
       <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono-editorial text-xs uppercase tracking-[0.12em]">
@@ -886,7 +885,6 @@
         <a href="products.html" class="hover:text-amber-300 transition">Products</a>
         <a href="blogs.html" class="hover:text-amber-300 transition">Blogs</a>
         <a href="index.html#about" class="hover:text-amber-300 transition">About</a>
-        <a href="index.html#contact" class="hover:text-amber-300 transition">Contact</a>
       </nav>
       <div class="font-mono-editorial text-[11px] text-[#f1efe9]/40">&copy; 2026 Honest Tech Finds</div>
     </div>
@@ -2072,7 +2070,7 @@
       bookmarkLabel.textContent = isSaved ? 'Saved' : 'Save';
     }
 
-    function openArticleModal(realIndex) {
+    function openArticleModal(realIndex, opts) {
       currentReadingIdx = realIndex;
       const book = BOOKS[realIndex];
       if (!book) return;
@@ -2090,9 +2088,18 @@
       // Deep-linkable reader: the URL carries ?slug= so Share, Back and
       // refresh reopen this article. (Previously the URL never changed, so
       // a shared link opened the shelf, not the article.)
+      // History mode (opts.history): 'push' (default) for a fresh open, so
+      // one Back press closes the reader; 'replace' for in-reader moves
+      // (Prev/Next buttons, arrow keys, Up-Next) so Back never retraces
+      // articles; 'none' for popstate restores — the URL is already right.
       const readerSlug = book.slug || book.id;
-      if (window.location.search !== `?slug=${encodeURIComponent(readerSlug)}`) {
-        try { history.pushState({ prismArticle: readerSlug }, '', `blogs.html?slug=${encodeURIComponent(readerSlug)}`); } catch (err) { /* file:// etc. */ }
+      const readerUrl = `blogs.html?slug=${encodeURIComponent(readerSlug)}`;
+      const historyMode = (opts && opts.history) || 'push';
+      if (historyMode !== 'none' && window.location.search !== `?slug=${encodeURIComponent(readerSlug)}`) {
+        try {
+          if (historyMode === 'replace') history.replaceState({ prismArticle: readerSlug }, '', readerUrl);
+          else history.pushState({ prismArticle: readerSlug }, '', readerUrl);
+        } catch (err) { /* file:// etc. */ }
       }
 
       modalCoverPreview.innerHTML = `
@@ -2213,7 +2220,7 @@
           item.addEventListener('click', () => {
             const targetIdx = Number(item.dataset.upnextIdx);
             centreShelfOnBook(BOOKS[targetIdx]);
-            openArticleModal(targetIdx);
+            openArticleModal(targetIdx, { history: 'replace' });
           });
         });
       };
@@ -2306,7 +2313,7 @@
       if (slug) {
         const idx = BOOKS.findIndex(b => String(b.slug) === slug || String(b.id) === slug);
         if (idx >= 0 && idx !== currentReadingIdx) {
-          openArticleModal(idx);
+          openArticleModal(idx, { history: 'none' });
           return;
         }
         if (idx >= 0) return; // same article, nothing to do
@@ -2596,11 +2603,11 @@
         if (e.key === 'ArrowLeft') {
           const nextIdx = (currentReadingIdx - 1 + BOOKS.length) % BOOKS.length;
           centreShelfOnBook(BOOKS[nextIdx]);
-          openArticleModal(nextIdx);
+          openArticleModal(nextIdx, { history: 'replace' });
         } else if (e.key === 'ArrowRight') {
           const nextIdx = (currentReadingIdx + 1) % BOOKS.length;
           centreShelfOnBook(BOOKS[nextIdx]);
-          openArticleModal(nextIdx);
+          openArticleModal(nextIdx, { history: 'replace' });
         }
         return;
       }
@@ -2650,13 +2657,13 @@
     modalPrevArticleBtn.addEventListener('click', () => {
       const nextIdx = (currentReadingIdx - 1 + BOOKS.length) % BOOKS.length;
       centreShelfOnBook(BOOKS[nextIdx]);
-      openArticleModal(nextIdx);
+      openArticleModal(nextIdx, { history: 'replace' });
     });
 
     modalNextArticleBtn.addEventListener('click', () => {
       const nextIdx = (currentReadingIdx + 1) % BOOKS.length;
       centreShelfOnBook(BOOKS[nextIdx]);
-      openArticleModal(nextIdx);
+      openArticleModal(nextIdx, { history: 'replace' });
     });
 
     // Debounced Viewport Resize via requestAnimationFrame to prevent layout thrashing

@@ -168,3 +168,54 @@ The existing `blog-sidebar` ad-slot wiring is kept — the sidebar still fills f
 7. **Bookmark has no saved-articles list/page.** Saves now persist across reloads (B7), but there is no page that lists saved articles. Add one if wanted.
 8. **`window.__HOME_PRODUCTs_DATA__` (lowercase "s")** — works, but is a trap for future edits (H20).
 9. **No live browser test was run in this pass** (no browser access from this subagent). All checks above are static/code-path verification. The parent should click through the live site after deploy: home marquee empty state, products empty state, blog shelf trending order, reader open/share/back, mobile menus on a real phone width.
+
+---
+
+## Addendum — 2026-12-07 ~17:30 PKT: dead Trending pill + missing helix cards, Back retracing articles, About/footer rebrand
+
+Local files only. Nothing pushed, nothing deployed, live DB untouched.
+
+### A1. Bug — home Trending pill dead, helix cards never render
+
+**Symptom (live browser click-through + owner phone screenshot):** the Trending section shows only the pill (`01 / 12 • AI GADGETS / THE AI GADGET HANGOVER`) over a big empty dark area; the blog cards never appear, and clicking the pill does nothing.
+
+**Root cause — one `let` scoping bug, not a missing handler.** The pill click handler *existed* in `index.html`, but it could never run: `BLOG_COUNT` and `lastBlogFocusIdx` were declared with `let` **inside** the `if (THREE_OK) { try { … } }` guard block, while everything that reads them lives outside that block — `window.__REBUILD_BLOGS_HELIX__`, the pill click listener, and `animateBlogsHelix()`. Block-scoped `let` is invisible outside its block, so the first call of `__REBUILD_BLOGS_HELIX__` (line ~1617, when home.js had already fetched live data before `load`) threw `ReferenceError: BLOG_COUNT is not defined` and killed the whole load handler mid-flight: the pill listener was never attached, and `animateBlogsHelix()` never started, so the Three.js renderer never drew a single frame — meshes existed, canvas stayed blank. On the path where the fetch finished *after* load, the same `ReferenceError` fired inside `animateBlogsHelix()` on its first frame and inside the pill handler on click. Dead pill + empty helix in every scenario. (This is a new bug introduced by the BUG-D fix in this same review round; static `node --check` cannot catch it — it only parses, it does not resolve scope.)
+
+**Fix (`index.html`):**
+- Moved `let BLOG_COUNT` / `let lastBlogFocusIdx` to load-handler scope (declared right after `BLOG_ITEMS`); the guard block now only assigns them.
+- Wrapped the `__HOME_BLOGS_READY__` rebuild call in `try/catch` (falls back to the DOM cards) so a rebuild failure can never kill the pill/animate wiring again.
+- Added a null-guard in the pill click handler (`if (!item) return;`). The pill navigates to `blogs.html?slug=<slug>` for the focused post; with no focus yet it opens `BLOG_ITEMS[0]` — the #1 trending post (`fetchBlogPosts({ trendingOnly: true })` orders by `trending_rank` desc). Helix-card clicks already navigated the same way via raycast and are unchanged.
+- **DOM fallback so the section can never be empty again:** new `#blogs-fallback-strip` (hidden by default) renders the real trending posts as HTML cards — cover image, subtitle, title, link to `blogs.html?slug=` — in the site's emerald/gold language, `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`. It shows only when the WebGL helix cannot run (Three.js CDN blocked/failed, no WebGL): the empty stage (`#blogs-helix-stage`) is hidden and `renderBlogsFallback(BLOG_ITEMS)` runs; `__REBUILD_BLOGS_HELIX__` re-renders it with live data when there is no renderer, so the cards stay in sync with the DB on desktop and mobile. When the helix runs, the strip stays hidden and the design is unchanged.
+
+### A2. Bug — browser Back retraces articles instead of closing the reader
+
+**Cause (`blogs.html`):** every `openArticleModal()` call did `history.pushState()`, including Prev/Next, arrow keys and Up-Next — so each article step added a history entry and one Back press just stepped to the previous article. The `popstate` handler also called `openArticleModal()` (pushing *another* entry while handling a Back press).
+
+**Fix:** `openArticleModal(realIndex, opts)` now takes `opts.history`: `'push'` (default) for a fresh open, `'replace'` for in-reader moves, `'none'` for popstate restores (the URL is already correct). Prev/Next buttons, ArrowLeft/ArrowRight keys and Up-Next sidebar items all pass `{ history: 'replace' }`; the `popstate` handler passes `{ history: 'none' }`; grid/shelf opens and the cold deep-link load keep `'push'` (the existing `?slug=` guard already prevents a duplicate entry on deep-link load). Result: open article → push one entry; Prev/Next only rewrite the URL; **one Back press closes the reader**. `?slug=` deep links still open the article. `closeArticleModal()` still `replaceState`s back to plain `blogs.html`.
+
+### A3. About + footer copy rebrand (owner scope)
+
+- **Brand:** every user-facing "Prism Spectrum" is now "Honest Tech Finds" — header brand on all three pages, footer brand on all three pages. Page `<title>`s and meta descriptions already said Honest Tech Finds. Only remaining "Prism" is one HTML code comment about the WebGL canvas and code identifiers (`prism-canvas-container`, `prismArticle`, `PrismSeo`, `prism-newsletter` key) — not visible copy; repo/project name unchanged in code.
+- **Footer (all three pages):** "© 2026 Prism Technologies Inc." → "© 2026 Honest Tech Finds" (products/blogs already said that; home fixed). Newsletter blurb no longer mentions "optical graphics, edge architecture" — now "Get new honest picks, buying guides and stories about tech and the internet, once a week." Footer nav links are all real pages/sections.
+- **Contact removed entirely:** no real contact channel exists. The Contact section (fake `hello@prism.dev`, fake "San Francisco • London • Tokyo", and the form that mailed to the non-existent address) was deleted from `index.html` — 79 lines — along with its JS handler and the `contactForm`/`contactStatus` lookups, and every Contact nav link was removed: home header pill, home "Get Started" buttons, mobile menus on all three pages, home footer Explore list + bottom strip, products/blogs footer navs. To add a contact channel back, the owner needs to name a real address (email or Instagram); nothing was invented in its place.
+- **About section rewritten** (same structure/design, new words only). Heading "Refracting Complexity into Clarity." → "Straight Answers About the Tech You Buy." Both paragraphs now describe the site honestly: independent guide, products tested first-hand, affiliate commission only when readers buy, recommendations never change because of it, no sponsored rankings or paid placements. The four cards keep their eyebrow/title/body structure with new copy — "Tested Before We Recommend" (how we choose), "Plain Words, Full Picture" (how we write), "Open About Affiliate Links" (how we earn), "If It's Not Worth It, We Say So" (our promise). The owner-named themes (trust, verified, genuine content) are expressed in the owner's words without using those exact words — the new copy contains none of "trust", "verified", "genuine".
+- **Legal modals (footer-linked, `LEGAL_DOCS` in `index.html`)** rewritten to match: no more "edge network" telemetry, "commercial and developer license agreements", "sponsored placements" or "engineering benchmarks". Privacy (collect as little as possible, email only for newsletter, never sold/shared), Terms (free to read/share with credit; check the retailer before buying), Disclosure (affiliate links may earn a small commission at no extra cost; never decides recommendations), Cookies (only cookies the site needs; no advertising trackers set by us).
+
+### Verification (this addendum)
+
+| Check | Result |
+|---|---|
+| Inline scripts in `index.html`, `products.html`, `blogs.html` extracted and `node --check`ed | **All pass** (9 JS blocks + `js/home.js`) |
+| `let BLOG_COUNT` / `let lastBlogFocusIdx` declarations | **Exactly one each, at load-handler scope** (index.html:1375–1376); guard block now plain assignments |
+| Pill handler + fallback strip wiring | Pill listener present after the guarded rebuild; `renderBlogsFallback` defined and called from rebuild (no-renderer path), the ready-rebuild `catch`, and the no-renderer end-of-handler branch; `#blogs-fallback-strip` + `#blogs-helix-stage` ids present |
+| Prev/Next history | `replaceState` in modal Prev/Next, arrow keys, Up-Next; `pushState` only as default for fresh opens; `popstate` uses `{ history: 'none' }`; close still `replaceState`s to plain `blogs.html` |
+| Residual user-facing "Prism" | **None** — only one HTML code comment (WebGL canvas) and code identifiers |
+| Residual fake contact | **None** — no `#contact`, `hello@prism.dev`, "San Francisco", "Prism Technologies Inc.", `contact-form`/`contact-status` in any of the three pages or `js/home.js` |
+| Banned words in new About/legal copy | **None** — no "trust", "verified" or "genuine" in `index.html` |
+| Secrets grep (`service_role`, `ghp_…`, `github_pat_…`, `cfat_…`, `sk-…`) on the three touched files | **No matches** |
+| Footer brand / © consistency | All three footers brand "Honest Tech Finds"; all three © lines "© 2026 Honest Tech Finds" |
+
+### Still open (from this addendum)
+
+1. **No real contact channel on the site now.** If the owner wants one, he should name a real email (or Instagram) and it can be added back with the section and nav links.
+2. **No live browser test was run for these fixes** (no browser access from this subagent). After deploy, the parent should click through live: home Trending pill opens the #1 trending article, helix cards render (or the fallback card strip shows if Three.js is blocked), Prev/Next then one Back closes the reader, and the About/footer copy reads as above.
