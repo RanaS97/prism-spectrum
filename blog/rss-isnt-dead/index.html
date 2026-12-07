@@ -8,6 +8,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Honest Tech Finds" />
   <meta name="theme-color" content="#faf7f2" />
+  <meta name="supabase-url" content="https://lsvpaeutmylidfdpcvfb.supabase.co" />
+  <meta name="supabase-anon-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew" />
   <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Honest Tech Finds" />
@@ -85,6 +87,9 @@
       border-radius: 1rem; margin: 0.5rem 0;
     }
     .editorial-prose p:has(> img) { margin-bottom: 0.25rem; }
+    /* A real creative loaded into the mid-article ad box must not inherit
+       the article-image treatment above (full-width, 520px cap, cover). */
+    .mid-article-ad img { width: auto; max-width: 100%; height: auto; max-height: none; margin: 0 auto; border-radius: 0.75rem; display: block; object-fit: contain; }
     /* Image caption: an italic-only paragraph directly under an image. */
     .editorial-prose p > em:only-child {
       display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
@@ -198,6 +203,19 @@
 <p>But removing the icon did not remove the feeds. Almost every blog, news site, newsletter platform, and podcast still publishes one, because RSS is also how podcasts work — every podcast app you have ever used is an RSS reader with audio attached. The format powers an entire medium that nobody thinks of as RSS at all.</p>
 <h2>The quiet comeback</h2>
 <p>In the last few years, RSS has been creeping back. Readers like Feedly, NetNewsWire, and Inoreader have steady, loyal users. Newsletters and independent blogs publish feeds by default. Developers building alternatives to the big platforms reach for RSS first, because it is open, free, and nobody owns it.</p>
+
+          <div id="midArticleAd" class="mid-article-ad my-8 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 sm:p-5" role="complementary" aria-label="Advertisement">
+            <div class="flex items-center justify-center gap-2 mb-3">
+              <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#e6decb] text-[#5e574c]">Ad · Reserved</span>
+              <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase text-[#8c8477]">In-Article Slot</span>
+            </div>
+            <div id="midArticleAdContent" class="rounded-2xl bg-[#faf7f2] border border-[#e3dbcd] px-4 py-5 flex flex-col items-center justify-center text-center shadow-inner">
+              <div class="w-10 h-10 rounded-full bg-[#153328]/10 text-[#153328] flex items-center justify-center font-serif-editorial font-bold text-lg mb-2">✦</div>
+              <div class="font-serif-editorial text-lg font-bold text-[#161512] leading-snug mb-1">Reserved Ad Space</div>
+              <div class="text-[11px] text-[#696257] leading-relaxed">Mid-article placement reserved for sponsor banners or partner promotions.</div>
+            </div>
+            <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
+          </div>
 <p>Part of the comeback is practical. The social timelines that replaced RSS have become exhausting — a mix of ads, outrage, and posts from strangers, with the people you actually follow buried somewhere in the middle. Readers who are tired of that have somewhere to go, and the tools waiting for them are better than they were in 2013: readers sync across devices, strip articles down to clean text, save things for later, and even read posts aloud. Some people now run their own readers, like FreshRSS or Miniflux, on a tiny home server — a setup that costs almost nothing and answers to nobody.</p>
 <p>The appeal is obvious once you try it. Your reading list becomes yours again. You miss nothing from the sites you care about, and you see nothing from the sites you do not. A morning with an RSS reader is calmer than a morning with a feed: the same twenty articles, in the order they were published, with no outrage bait slipped in between them.</p>
 <p><img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A laptop and a cup of coffee on a desk" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
@@ -384,6 +402,49 @@
           shareBtn.textContent = copied ? 'Copied!' : 'Copy failed';
           setTimeout(function () { shareBtn.textContent = original; }, 1600);
         });
+      }
+    })();
+  </script>
+
+  <!-- Mid-article ad: load the real creative from Supabase (ad_slots,
+       slot_key 'blog-article-inline'), mirroring the blogs.js sidebar
+       pattern. With no row, the honest "Reserved Ad Space" placeholder
+       above stays. The creative is swapped in only when the row exists. -->
+  <script type="module">
+    import { fetchAdSlots } from '../../js/lib/api-helpers.js';
+    (async () => {
+      const box = document.getElementById('midArticleAdContent');
+      if (!box) return;
+      try {
+        const { data } = await fetchAdSlots('blog-article-inline');
+        const ad = Array.isArray(data) && data.length ? data[0] : null;
+        if (!ad) return; // no row yet — keep the honest placeholder
+        if (ad.html_content && ad.html_content.trim()) {
+          box.innerHTML = ad.html_content;
+          return;
+        }
+        if (ad.image_url) {
+          const img = document.createElement('img');
+          img.src = ad.image_url;
+          img.alt = ad.title || 'Sponsored';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.onerror = () => { img.style.display = 'none'; };
+          if (ad.target_url) {
+            const a = document.createElement('a');
+            a.href = ad.target_url;
+            a.target = '_blank';
+            a.rel = 'noopener sponsored';
+            a.appendChild(img);
+            box.innerHTML = '';
+            box.appendChild(a);
+          } else {
+            box.innerHTML = '';
+            box.appendChild(img);
+          }
+        }
+      } catch (e) {
+        console.warn('[blog] mid-article ad load failed:', e);
       }
     })();
   </script>

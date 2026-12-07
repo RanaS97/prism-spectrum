@@ -399,12 +399,18 @@
 
     <script>
         // =====================================================================
-        // PRODUCT DETAIL PAGE — /product/<code>/
-        // Served for every /product/* path (see _redirects). Reads the product
-        // code from the URL path, looks it up in the same Supabase `products`
+        // PRODUCT DETAIL PAGE — /product/?code=<code>
+        // Served natively as the product/ directory index (no rewrite needed).
+        // Reads the product code from the ?code= query param (path form kept
+        // as a fallback), looks it up in the same Supabase `products`
         // table the catalog list uses, and renders the real product. With
         // zero products in the catalog (the current state) every code shows
         // the honest empty state — never invented specs, prices or images.
+        // NOTE: do NOT link to /product/<code>/ anywhere — that path cannot
+        // work on this Cloudflare Pages project (see CODE-REVIEW-2026-12-07.md):
+        // Pages' built-in SPA fallback serves the root index.html for every
+        // unmatched path, and a _redirects rewrite to /product/index.html
+        // cannot survive Pages' .html canonicalization.
         // =====================================================================
         (function () {
             var SITE = 'https://prism-spectrum-1wd.pages.dev';
@@ -435,19 +441,22 @@
                 return '';
             }
 
+            // Product code: from the URL path (/product/<code>/) if present,
+            // otherwise from the ?code= query param — the query form is the
+            // one that actually works on this Pages project (see header note).
+            // Never redirect to the clean path form: /product/<code>/ is
+            // served the root index.html by Pages' SPA fallback.
             var code = codeFromPath();
             var params = new URLSearchParams(window.location.search);
             if (!code && params.get('code')) {
-                // Legacy query fallback: send to the clean URL.
-                window.location.replace('/product/' + encodeURIComponent(params.get('code')) + '/');
-                return;
+                code = params.get('code');
             }
 
             var cleanUrl = code
-                ? SITE + '/product/' + encodeURIComponent(code) + '/'
+                ? SITE + '/product/?code=' + encodeURIComponent(code)
                 : SITE + '/products.html';
 
-            // Point canonical / OG at the clean URL up front; a real product
+            // Point canonical / OG at the detail URL up front; a real product
             // upgrades title + description below via PrismSeo.productSeo().
             function setCleanCanonical() {
                 var canonical = document.querySelector('link[rel="canonical"]');
@@ -708,7 +717,7 @@
                 var relatedGrid = document.getElementById('detailRelatedGrid');
                 if (relatedGrid) {
                     relatedGrid.innerHTML = relatedList.map(function (rel) {
-                        return '<a href="/product/' + encodeURIComponent(rel.code) + '/" class="detail-related-card group rounded-2xl bg-[#f3ede2] hover:bg-[#ebe3d3] border border-[#1c1915]/10 p-2.5 flex flex-col text-center transition">' +
+                        return '<a href="/product/?code=' + encodeURIComponent(rel.code) + '" class="detail-related-card group rounded-2xl bg-[#f3ede2] hover:bg-[#ebe3d3] border border-[#1c1915]/10 p-2.5 flex flex-col text-center transition">' +
                             '<div class="w-full aspect-square rounded-xl overflow-hidden bg-[#12141c] mb-2">' +
                                 '<img src="' + escHtml(rel.image) + '" alt="' + escHtml(rel.name) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
                             '</div>' +

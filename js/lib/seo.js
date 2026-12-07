@@ -92,7 +92,7 @@
       applySeo({
         title: title,
         description: String(desc).slice(0, 160),
-        canonical: SITE + '/product/' + encodeURIComponent(product.code || product.id || product.name) + '/',
+        canonical: SITE + '/product/?code=' + encodeURIComponent(product.code || product.id || product.name),
         image: product.image || product.image_url || '',
         type: 'product'
       });

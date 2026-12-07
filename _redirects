@@ -1,7 +1,13 @@
 # Cloudflare Pages redirects / rewrites.
-# /product/* is the product detail page (single-page app entry).
 # /blogs and /products need NO rule: Pages serves blogs.html/products.html
 # at those clean paths natively, and an explicit rewrite loops them.
 # Real blog article files live at /blog/<slug>/index.html — no rule needed
 # for them, and no rule here may shadow them.
-/product/* /product/index.html 200
+# Product detail lives at /product/?code=<code> — NO rewrite rule, on purpose.
+# A /product/* -> /product/index.html 200 rule was tried and does NOT work on
+# this project (see CODE-REVIEW-2026-12-07.md, addendum on the /product/*
+# routing failure, 2026-12-07): Pages' built-in SPA fallback (no 404.html at
+# the project root) serves the root index.html for every unmatched path, and
+# a rewrite to an *.html path cannot survive Pages' .html canonicalization
+# (/product/index.html itself 308s to /product/). /product/?code= resolves
+# natively to the real product/ directory, so it needs no rule at all.

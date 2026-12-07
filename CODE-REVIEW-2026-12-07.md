@@ -431,3 +431,61 @@ Mobile grid inline ad spans both columns. Detail-layout rows (gallery+actions, d
 2. Push + deploy not done, as instructed. Note for the deploy: the new `blog/` directory (12 files), `product/index.html`, `scripts/generate-blog-pages.mjs`, and `_redirects` must all be included in the snapshot push or the clean URLs will 404.
 3. The in-page product detail overlay in `products.html` is now unreachable (dead-but-working code kept). Removing it is optional cleanup, not required.
 4. `/blogs` and `/products` clean URLs in sitemap/canonical rely on the `_redirects` 200-rewrites; if `.html` URLs are preferred there, revert only those lines.
+
+## Addendum A9 — /product/* routing failure: clean product URLs serve the home page (2026-12-07 ~19:00 PKT)
+
+### What the parent verified live (2026-12-07 ~18:53 PKT)
+- `/product/` → 200, correct product page ("Product Not Listed Yet | Honest Tech Finds").
+- `/product/PRD-1001/` and `/product/xyz123/` → 200 but serve the **home page HTML** (byte-identical to root `index.html`), not `product/index.html`.
+- `/product/index.html` directly → 308 to `/product/`, then the correct product page.
+- The deployed `_redirects` (verified in the deploy staging dir) contained exactly one rule: `/product/* /product/index.html 200`. Clean UTF-8, LF, no BOM.
+- Blog article pages (`/blog/<slug>/`) work fine as real static files.
+
+### Root cause (confirmed by live probes, 2026-12-07 ~19:00 PKT)
+The `_redirects` rule is **not** the mechanism serving the home page — Cloudflare Pages' built-in SPA fallback is. Probes of paths with no rule at all all return 200 with the home page HTML, byte-identical to `/`:
+`/nonexistent/`, `/foo/bar/`, `/products/xyz/`, `/blog/xyz/`, `/product/a/b/c/`, `/assets/xyz/` — every one 200, home page.
+That is Pages' documented behaviour: **a project with no top-level `404.html` is treated as a single-page app, and Pages serves the root `index.html` for every address that matches no file.** (Confirmed in Cloudflare's own community/docs and in independent write-ups of the same behaviour, e.g. Stratara's 2026-11-23 Pages notes and the Cloudflare community thread on SPA routing: "if a Pages project does not include a 404.html file at the root, Cloudflare Pages automatically treats it as an SPA and captures all non-existing pages to the root".)
+Two further facts make the rewrite unfixable in its current form:
+1. A rewrite target ending in `.html` cannot survive Pages' clean-URL canonicalization — a direct request for `/product/index.html` answers 308 to `/product/` (verified live). So even if the rule ran, its target would not be served as written.
+2. The rule itself appears to be silently discarded at deploy (Pages' redirect parser drops rules whose destination, after stripping `.html`/`/index`, would re-match the source — here `/product/index.html` normalizes to `/product/`, which the `/product/*` splat matches). No deploy warning is emitted for this; the only evidence is that the rule has no observable effect while other `_redirects` rules on this same project demonstrably do (the earlier `/blogs` rewrite genuinely looped the site until its lines were removed).
+Net: `/product/<code>/` can never reach `product/index.html` on this project as configured. The `/blog/<slug>/` URLs work for the opposite reason — they are real static files (`blog/<slug>/index.html`), so no rule or fallback is involved.
+
+### Fix chosen: product detail moves to /product/?code=<code> (no rewrite needed)
+`/product/?code=X` resolves natively to the real `product/` directory, so Pages serves `product/index.html` with no rule, no fallback, and no canonicalization in the way. This is the most robust form available — it depends on nothing but a real file on disk, which is exactly why `/product/` itself already works live. The clean-path alternative (`/product/:code /product/ 200` in `_redirects`) was rejected: it cannot be verified without a deploy, and it would still be fighting the same parser/fallback behaviour that just ate the splat rule.
+
+### Files changed
+| File | Change |
+|---|---|
+| `js/products.js` | `__CATALOG_OPEN_PRODUCT__` navigates to `/product/?code=<code>` (was `/product/<code>/`) |
+| `products.html` (3 spots) | Grid card click, detail-overlay related-card click, and the legacy `?id=`/`?product=`/`?code=` deep-link redirect all target `/product/?code=<code>` |
+| `product/index.html` | `?code=` is now used directly as the product code — the old handler redirected it to the broken clean path (`location.replace('/product/<code>/')`), which is removed; canonical/OG/JSON-LD URL (`cleanUrl`) is now `/product/?code=<code>`; related-card links use the query form; header comment documents the constraint |
+| `js/lib/seo.js` | `productSeo` canonical now `/product/?code=<code>` |
+| `_redirects` | The dead `/product/*` rule is removed; the file now documents why no product rule may be added back |
+
+### Verification (local, this pass)
+| Check | Result |
+|---|---|
+| Live probes: `/nonexistent/`, `/foo/bar/`, `/products/xyz/`, `/blog/xyz/`, `/product/a/b/c/`, `/assets/xyz/` | All 200, home-page HTML — SPA fallback confirmed as the serving mechanism |
+| Live: `/product/PRD-1001/` body vs live `/` body | Byte-identical |
+| Live: `/product/index.html` | 308 → `/product/` (rewrite target cannot survive canonicalization) |
+| `grep '/product/' + code + '/'` in all `.html`/`.js` | 0 matches — no clean-path product link remains |
+| `grep 'product/?code='` | Present in `js/products.js`, `products.html` (3), `product/index.html` (2), `js/lib/seo.js` |
+| `grep "location.replace('/product/'"` (clean-URL redirect) | 0 matches |
+| `node --check` on `js/products.js`, `js/lib/seo.js` | Both pass |
+| Inline scripts extracted from `products.html` + `product/index.html`, `node --check` | All pass (the two "failures" in `products.html` are GLSL shader blocks, not JS — same as the earlier review) |
+| Functional test of the actual `codeFromPath` + resolution code extracted from `product/index.html` | `/product/?code=PRD-1001` → code `PRD-1001`, canonical `/product/?code=PRD-1001`; `/product/` (no code) → empty code, falls back to `/products.html`; path form `/product/PRD-1001/` still resolves as a fallback; URL-encoded codes (`PRD%201002`) decode correctly |
+| Secrets grep | None introduced |
+
+### Behaviour preserved
+- Unknown codes still show the honest empty state ("Product Not Listed Yet"), now with the requested code shown from `?code=` (the `detailEmptyCodeLine` reads the same `code` variable).
+- `/product/` with no code still shows the empty state.
+- No fake products or data added. Sitemap needs no change (it lists no product URLs — there are 0 products).
+- `/blog/<slug>/`, `/blogs`, `/products` untouched. (Correction to Addendum A8 item 4: `/blogs` and `/products` do **not** rely on `_redirects` rewrites — there are no such rules in the file; Pages serves `blogs.html`/`products.html` natively at those clean paths.)
+
+### What the parent must verify live after deploy
+1. `/product/?code=PRD-1001` serves the product page (title "Product Not Listed Yet | Honest Tech Finds") and shows "Requested code: PRD-1001" — NOT the home page.
+2. `/product/?code=xyz123` shows the same honest empty state.
+3. `/product/` (no code) still shows the empty state.
+4. Clicking a product card / related card (once real products exist) lands on `/product/?code=<code>` and renders the product.
+5. The old clean URL `/product/PRD-1001/` will STILL serve the home page — that is Pages' SPA fallback, not a bug in this fix, and it cannot be changed without adding a top-level `404.html` (a separate decision: it would turn the fallback off site-wide, so every mistyped URL would 404 instead of showing the home page). No in-site link uses the clean form any more, so nothing in the site leads there.
+6. No push/deploy was done in this pass, as instructed — the parent must push (snapshot) and redeploy, then run checks 1–4.

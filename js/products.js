@@ -60,12 +60,18 @@ window.__CATALOG_SELECT_CATEGORY__ = (catId, shouldScroll) => {
   }
 };
 
-/** Go to the product detail page (clean URL /product/<code>/) for a given product id. */
+/** Go to the product detail page (/product/?code=<code>) for a given product id.
+ *  Query form is deliberate: /product/<code>/ does NOT work on this Cloudflare
+ *  Pages project — Pages' built-in SPA fallback (no 404.html) serves the root
+ *  index.html for every unmatched path, and a _redirects rewrite to
+ *  /product/index.html cannot survive Pages' .html canonicalization, so the
+ *  clean path can never reach product/index.html. /product/?code= resolves
+ *  natively to the real product/ directory instead. See CODE-REVIEW-2026-12-07.md. */
 window.__CATALOG_OPEN_PRODUCT__ = (productId) => {
   const ref = window.__CAT_PRODUCTS_REF;
   const found = ref ? ref.find(p => String(p.id) === String(productId)) : null;
   if (found && found.code) {
-    window.location.href = '/product/' + encodeURIComponent(found.code) + '/';
+    window.location.href = '/product/?code=' + encodeURIComponent(found.code);
   }
 };
 

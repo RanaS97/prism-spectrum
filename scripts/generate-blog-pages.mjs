@@ -25,6 +25,12 @@
  * pages from source. Commit the generated blog/ output — the normal snapshot
  * push deploys it to Cloudflare Pages (direct upload, no build server).
  *
+ * Each generated page also carries ONE mid-article ad box (slot_key
+ * 'blog-article-inline'): a static "Reserved Ad Space" placeholder inserted
+ * after the middle block of the article body, swapped at runtime with the
+ * real creative from Supabase when a row exists for that slot. With no row
+ * the honest placeholder stays. The sidebar ad rail is untouched.
+ *
  * Usage: node scripts/generate-blog-pages.mjs [--check]
  *   --check   verify the 12 pages exist and contain their title/canonical,
  *             without rewriting them.
@@ -328,6 +334,53 @@ function deriveTakeaways(bodyHtml) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Mid-article ad box — ONE box, roughly halfway through the article */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Static placeholder for the mid-article ad slot, in the same visual
+ * language as the sidebar "Reserved Ad Space" box (cream #f3ede2, dashed
+ * border, "Ad · Reserved" label, ✦ mark, "Sponsor Slot" pill). It is
+ * clearly labelled AD. The inner #midArticleAdContent div is swapped at
+ * runtime with the real creative from Supabase (ad_slots, slot_key
+ * 'blog-article-inline') when a row exists; with no row, the honest
+ * placeholder stays — never a fake ad, never a broken image.
+ *
+ * No <p> elements inside on purpose: deriveTakeaways() scans <p> tags,
+ * and ad copy must never leak into the takeaways.
+ */
+const MID_ARTICLE_AD_HTML = `
+          <div id="midArticleAd" class="mid-article-ad my-8 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 sm:p-5" role="complementary" aria-label="Advertisement">
+            <div class="flex items-center justify-center gap-2 mb-3">
+              <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#e6decb] text-[#5e574c]">Ad · Reserved</span>
+              <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase text-[#8c8477]">In-Article Slot</span>
+            </div>
+            <div id="midArticleAdContent" class="rounded-2xl bg-[#faf7f2] border border-[#e3dbcd] px-4 py-5 flex flex-col items-center justify-center text-center shadow-inner">
+              <div class="w-10 h-10 rounded-full bg-[#153328]/10 text-[#153328] flex items-center justify-center font-serif-editorial font-bold text-lg mb-2">✦</div>
+              <div class="font-serif-editorial text-lg font-bold text-[#161512] leading-snug mb-1">Reserved Ad Space</div>
+              <div class="text-[11px] text-[#696257] leading-relaxed">Mid-article placement reserved for sponsor banners or partner promotions.</div>
+            </div>
+            <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
+          </div>`;
+
+/**
+ * Insert the mid-article ad box after the middle top-level block of the
+ * rendered article body. The renderer emits one block per line
+ * (<p>/<h2>/<h3>/<ul>/<ol>/<blockquote>/<pre>/<hr>); <pre> content is
+ * HTML-escaped, so the non-greedy match cannot end early. With fewer
+ * than 2 blocks the body is too short to split and is left untouched.
+ */
+function insertMidArticleAd(bodyHtml) {
+  const blockRe = /<(p|h1|h2|h3|ul|ol|blockquote|pre)(?:\s[^>]*)?>[\s\S]*?<\/\1>|<hr\s*\/>/g;
+  const blocks = [...bodyHtml.matchAll(blockRe)];
+  if (blocks.length < 2) return bodyHtml;
+  const at = Math.floor(blocks.length / 2);
+  const m = blocks[at];
+  const cut = m.index + m[0].length;
+  return bodyHtml.slice(0, cut) + '\n' + MID_ARTICLE_AD_HTML + bodyHtml.slice(cut);
+}
+
+/* ------------------------------------------------------------------ */
 /*  Page template — same design language as the old blogs.html reader */
 /*  (cream page, 16px/1.6 prose, fixed 300px sticky ad rail). The      */
 /*  article and recommended sections are FLAT: no borders, no shadow, */
@@ -405,6 +458,8 @@ function renderPage(post, prev, next, recommended) {
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Honest Tech Finds" />
   <meta name="theme-color" content="#faf7f2" />
+  <meta name="supabase-url" content="https://lsvpaeutmylidfdpcvfb.supabase.co" />
+  <meta name="supabase-anon-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew" />
   <link rel="canonical" href="${cleanUrl}" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Honest Tech Finds" />
@@ -457,6 +512,9 @@ ${JSON.stringify(jsonLd, null, 2)}
       border-radius: 1rem; margin: 0.5rem 0;
     }
     .editorial-prose p:has(> img) { margin-bottom: 0.25rem; }
+    /* A real creative loaded into the mid-article ad box must not inherit
+       the article-image treatment above (full-width, 520px cap, cover). */
+    .mid-article-ad img { width: auto; max-width: 100%; height: auto; max-height: none; margin: 0 auto; border-radius: 0.75rem; display: block; object-fit: contain; }
     /* Image caption: an italic-only paragraph directly under an image. */
     .editorial-prose p > em:only-child {
       display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
@@ -555,7 +613,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         </div>
 
         <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
-${post.bodyHtml}
+${insertMidArticleAd(post.bodyHtml)}
         </div>
       </article>
 
@@ -693,6 +751,49 @@ ${recCards}
       }
     })();
   </script>
+
+  <!-- Mid-article ad: load the real creative from Supabase (ad_slots,
+       slot_key 'blog-article-inline'), mirroring the blogs.js sidebar
+       pattern. With no row, the honest "Reserved Ad Space" placeholder
+       above stays. The creative is swapped in only when the row exists. -->
+  <script type="module">
+    import { fetchAdSlots } from '../../js/lib/api-helpers.js';
+    (async () => {
+      const box = document.getElementById('midArticleAdContent');
+      if (!box) return;
+      try {
+        const { data } = await fetchAdSlots('blog-article-inline');
+        const ad = Array.isArray(data) && data.length ? data[0] : null;
+        if (!ad) return; // no row yet — keep the honest placeholder
+        if (ad.html_content && ad.html_content.trim()) {
+          box.innerHTML = ad.html_content;
+          return;
+        }
+        if (ad.image_url) {
+          const img = document.createElement('img');
+          img.src = ad.image_url;
+          img.alt = ad.title || 'Sponsored';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.onerror = () => { img.style.display = 'none'; };
+          if (ad.target_url) {
+            const a = document.createElement('a');
+            a.href = ad.target_url;
+            a.target = '_blank';
+            a.rel = 'noopener sponsored';
+            a.appendChild(img);
+            box.innerHTML = '';
+            box.appendChild(a);
+          } else {
+            box.innerHTML = '';
+            box.appendChild(img);
+          }
+        }
+      } catch (e) {
+        console.warn('[blog] mid-article ad load failed:', e);
+      }
+    })();
+  </script>
 </body>
 </html>
 `;
@@ -743,6 +844,8 @@ function main() {
         ['body', html.includes(post.bodyHtml.slice(0, 120).split('>')[0]) || html.includes('editorial-prose')],
         ['canonical', html.includes(`<link rel="canonical" href="${cleanUrl}"`)],
         ['share', html.includes(encodeURIComponent(cleanUrl))],
+        ['mid-article ad (exactly 1)', (html.match(/id="midArticleAd"/g) || []).length === 1],
+        ['mid-article ad slot fetch', html.includes(`fetchAdSlots('blog-article-inline')`)],
       ];
       for (const [name, passed] of checks) {
         if (!passed) { console.error(`FAIL ${post.slug}: ${name}`); ok = false; }

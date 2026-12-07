@@ -1512,12 +1512,13 @@
                 relatedGrid.querySelectorAll('.detail-related-card').forEach(card => {
                     card.addEventListener('click', () => {
                         // IDs are UUID strings from the DB — Number(uuid) is NaN.
-                        // Related cards go to the real detail page at the
-                        // clean URL /product/<code>/.
+                        // Related cards go to the real detail page at
+                        // /product/?code=<code> (query form: /product/<code>/
+                        // cannot work on this Pages project — see CODE-REVIEW).
                         const relId = card.dataset.relatedId;
                         const relProd = PRODUCTS.find(p => String(p.id) === relId);
                         if (relProd && relProd.code) {
-                            window.location.href = '/product/' + encodeURIComponent(relProd.code) + '/';
+                            window.location.href = '/product/?code=' + encodeURIComponent(relProd.code);
                         }
                     });
                 });
@@ -1671,11 +1672,12 @@
                 card.addEventListener('click', () => {
                     // IDs are UUID strings from the DB — Number(uuid) is NaN
                     // and no card would ever open. Cards go to the real
-                    // detail page at the clean URL /product/<code>/.
+                    // detail page at /product/?code=<code> (query form:
+                    // /product/<code>/ cannot work on this Pages project).
                     const id = card.dataset.productId;
                     const found = PRODUCTS.find((p) => String(p.id) === id);
                     if (found && found.code) {
-                        window.location.href = '/product/' + encodeURIComponent(found.code) + '/';
+                        window.location.href = '/product/?code=' + encodeURIComponent(found.code);
                     }
                 });
             });
@@ -2026,12 +2028,12 @@
             }
             if (productId) {
                 // Legacy query deep link: send it to the real detail page
-                // at the clean URL /product/<code>/ instead of opening
+                // at /product/?code=<code> instead of opening
                 // the in-page overlay.
                 const checkAndRedirect = () => {
                     const found = PRODUCTS.find(p => String(p.name) === String(productId) || String(p.code) === String(productId) || String(p.id) === String(productId));
                     if (found && found.code) {
-                        window.location.replace('/product/' + encodeURIComponent(found.code) + '/');
+                        window.location.replace('/product/?code=' + encodeURIComponent(found.code));
                         return true;
                     }
                     return false;
