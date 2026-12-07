@@ -148,13 +148,18 @@ export async function fetchCategories() {
  * Fetch published blog posts (metadata only — no body; body comes from GitHub).
  * @param {Object} opts
  * @param {boolean} [opts.publishedOnly=true]
- * @param {boolean} [opts.trendingOnly]   if set, only trending posts
+ * @param {boolean} [opts.trendingOnly]   if set, only trending posts, ordered by
+ *   trending_rank (highest first) then newest first — this is what drives the
+ *   home-page trending cards and the blogs hero. Change is_trending /
+ *   trending_rank in Supabase and the site updates by itself.
+ * @param {string} [opts.category]        exact category match (from blog_categories)
  * @param {string} [opts.order='sort_order']
  */
 export async function fetchBlogPosts(opts = {}) {
   const {
     publishedOnly = true,
     trendingOnly,
+    category,
     order = 'sort_order',
   } = opts;
 
@@ -164,7 +169,15 @@ export async function fetchBlogPosts(opts = {}) {
   }
 
   try {
-    let q = sb.from(TABLES.blogPosts).select('*').order(order, { ascending: true });
+    let q = sb.from(TABLES.blogPosts).select('*');
+
+    if (trendingOnly) {
+      // Trending first: highest trending_rank, then newest published.
+      q = q.order('trending_rank', { ascending: false })
+           .order('published_at', { ascending: false });
+    } else {
+      q = q.order(order, { ascending: true });
+    }
 
     if (publishedOnly) {
       q = q.eq('is_published', true);
@@ -172,11 +185,38 @@ export async function fetchBlogPosts(opts = {}) {
     if (trendingOnly) {
       q = q.eq('is_trending', true);
     }
+    if (category) {
+      q = q.eq('category', category);
+    }
 
     const { data, error } = await q;
     return { data: data || [], error, source: 'supabase' };
   } catch (err) {
     console.warn('[api] fetchBlogPosts failed:', err);
+    return { data: [], error: err, source: 'fallback' };
+  }
+}
+
+/**
+ * Fetch active blog categories (for the blog category filter pills).
+ * These come from the `blog_categories` table — add/rename a category in
+ * Supabase and the pills update by themselves.
+ */
+export async function fetchBlogCategories() {
+  const sb = getSupabaseClient();
+  if (!sb) {
+    return { data: [], error: null, source: 'fallback' };
+  }
+
+  try {
+    const { data, error } = await sb
+      .from(TABLES.blogCategories)
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true });
+    return { data: data || [], error, source: 'supabase' };
+  } catch (err) {
+    console.warn('[api] fetchBlogCategories failed:', err);
     return { data: [], error: err, source: 'fallback' };
   }
 }

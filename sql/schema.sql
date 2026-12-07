@@ -25,12 +25,26 @@ create table if not exists public.categories (
 );
 
 -- ------------------------------------------------------------
+-- 1b. BLOG CATEGORIES (powers blog category filter pills)
+-- ------------------------------------------------------------
+create table if not exists public.blog_categories (
+  id uuid primary key default gen_random_uuid(),
+  name text unique not null,                 -- e.g. "Trending", "AI & Future"
+  slug text unique not null,
+  emoji text,
+  sort_order int default 0,
+  is_active boolean default true,
+  created_at timestamptz not null default now()
+);
+
+-- ------------------------------------------------------------
 -- 2. PRODUCTS (powers dual-row marquee + catalog grid + detail)
 -- ------------------------------------------------------------
 create table if not exists public.products (
   id uuid primary key default gen_random_uuid(),
   title text not null,                       -- card word / product name
-  category text not null default 'MODULE',   -- badge / category filter value
+  code text unique,                          -- PCODE, e.g. "PRD-1001" (searchable, shown on detail)
+  category text not null default 'MODULE',   -- badge / category filter value (must match a categories.name)
   description text,                          -- full detail-page description
   short_desc text,                           -- short card blurb
   image_url text,                            -- Supabase Storage public URL or HTTPS image
@@ -56,6 +70,10 @@ create table if not exists public.blog_posts (
   id uuid primary key default gen_random_uuid(),
   title text not null,
   subtitle text not null default 'DISPATCH', -- category tag
+  category text not null default 'ESSAY',   -- must match a blog_categories.name
+  slug text unique,                          -- e.g. "spectrum-4-2-release" (reader deep link)
+  author text not null default 'EDITORIAL DESK',
+  trending_rank int not null default 0,      -- higher = more trending (home helix order)
   excerpt text,                              -- short card description
   cover_image_url text,                      -- hero / cover image
   github_content_path text,                  -- path to MDX in GitHub repo
@@ -121,6 +139,7 @@ create index if not exists idx_products_category on public.products(category);
 create index if not exists idx_products_row_group on public.products(row_group);
 create index if not exists idx_products_is_active on public.products(is_active);
 create index if not exists idx_products_sort_order on public.products(sort_order);
+create index if not exists idx_products_code on public.products(code);
 
 create index if not exists idx_categories_slug on public.categories(slug);
 create index if not exists idx_categories_is_active on public.categories(is_active);
@@ -129,6 +148,13 @@ create index if not exists idx_categories_sort_order on public.categories(sort_o
 create index if not exists idx_blog_posts_is_published on public.blog_posts(is_published);
 create index if not exists idx_blog_posts_is_trending on public.blog_posts(is_trending);
 create index if not exists idx_blog_posts_sort_order on public.blog_posts(sort_order);
+create index if not exists idx_blog_posts_slug on public.blog_posts(slug);
+create index if not exists idx_blog_posts_category on public.blog_posts(category);
+create index if not exists idx_blog_posts_trending_rank on public.blog_posts(trending_rank desc);
+
+create index if not exists idx_blog_categories_slug on public.blog_categories(slug);
+create index if not exists idx_blog_categories_is_active on public.blog_categories(is_active);
+create index if not exists idx_blog_categories_sort_order on public.blog_categories(sort_order);
 
 create index if not exists idx_ad_slots_slot_key on public.ad_slots(slot_key);
 create index if not exists idx_ad_slots_is_active on public.ad_slots(is_active);
@@ -137,6 +163,7 @@ create index if not exists idx_ad_slots_is_active on public.ad_slots(is_active);
 -- ROW LEVEL SECURITY — public read for everyone (anon + authenticated)
 -- ------------------------------------------------------------
 alter table public.categories enable row level security;
+alter table public.blog_categories enable row level security;
 alter table public.products enable row level security;
 alter table public.blog_posts enable row level security;
 alter table public.ad_slots enable row level security;
@@ -149,6 +176,9 @@ create policy "Public read access on products"
 
 create policy "Public read access on blog_posts"
   on public.blog_posts for select to anon, authenticated using (true);
+
+create policy "Public read access on blog_categories"
+  on public.blog_categories for select to anon, authenticated using (true);
 
 create policy "Public read access on ad_slots"
   on public.ad_slots for select to anon, authenticated using (true);

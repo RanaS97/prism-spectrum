@@ -19,8 +19,8 @@ import {
   fetchBlogPosts,
   getSupabaseClient,
   TABLES,
-} from './js/lib/api-helpers.js';
-import { resolveImageUrl } from './js/lib/utils.js';
+} from './lib/api-helpers.js';
+import { resolveImageUrl } from './lib/utils.js';
 
 /* ------------------------------------------------------------------ */
 /*  Map Supabase product row → marquee card item shape                */
@@ -28,6 +28,8 @@ import { resolveImageUrl } from './js/lib/utils.js';
 function productToMarqueeItem(row, idx) {
   return {
     word: row.title,
+    // Category shown above the product name on the card — from the DB.
+    category: row.category || '',
     image: resolveImageUrl(row.image_url, `https://placehold.co/440x300/0b120e/d4af37?text=${encodeURIComponent(row.title)}`),
     palette: row.specs && row.specs.gradient_from
       ? [row.specs.gradient_from, row.specs.gradient_to || '#06120e']
@@ -149,7 +151,13 @@ function subscribeToRealtime() {
   }
 
   try {
-    const { data: blogs } = await fetchBlogPosts();
+    // Home blogs helix shows TRENDING posts first (is_trending + trending_rank
+    // from the DB, newest first). If nothing is flagged trending, fall back
+    // to all published posts so the section never goes empty.
+    let { data: blogs } = await fetchBlogPosts({ trendingOnly: true });
+    if (!blogs || !blogs.length) {
+      ({ data: blogs } = await fetchBlogPosts());
+    }
     if (blogs && blogs.length) {
       window.__HOME_BLOGS_DATA__ = blogs.map((b, i) => blogToHelixItem(b, i));
       window.__HOME_BLOGS_REF = blogs.map((b, i) => blogToHelixItem(b, i));

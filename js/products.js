@@ -18,7 +18,7 @@ import {
   SUPABASE_ANON_KEY,
   getSupabaseClient,
   TABLES,
-} from './js/lib/supabase-client.js';
+} from './lib/supabase-client.js';
 
 /* ------------------------------------------------------------------ */
 /*  Wire Supabase credentials into the inline script's config         */

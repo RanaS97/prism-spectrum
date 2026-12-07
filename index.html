@@ -185,9 +185,21 @@
       inset: 0;
       background: linear-gradient(180deg, rgba(6, 17, 13, 0.16) 0%, rgba(5, 14, 11, 0.72) 100%);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       padding: 12px;
+    }
+
+    /* Category label above the product word — comes from the DB (products.category) */
+    .product-marquee-category {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: #d4af37;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     .product-marquee-word {
@@ -1117,22 +1129,22 @@
       const PRODUCT_CATEGORIES = (window.__HOME_PRODUCTs_DATA__ && window.__HOME_PRODUCTs_DATA__.length > 0)
         ? window.__HOME_PRODUCTs_DATA__
         : [
-          { word: "Runtime", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80", palette: ["#38bdf8", "#0b192c"] },
-        { word: "Optics", image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80", palette: ["#818cf8", "#12132e"] },
-        { word: "Storage", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80", palette: ["#fb923c", "#261308"] },
-        { word: "Shaders", image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=600&q=80", palette: ["#c084fc", "#1c0d2b"] },
-        { word: "Edge", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", palette: ["#2dd4bf", "#081f1e"] },
-        { word: "Vectors", image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80", palette: ["#f43f5e", "#260910"] },
-        { word: "Neural", image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80", palette: ["#60a5fa", "#0c182e"] },
-        { word: "Streams", image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80", palette: ["#34d399", "#082117"] },
-        { word: "Canvas", image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80", palette: ["#fbbf24", "#241907"] },
-        { word: "Compute", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80", palette: ["#a855f7", "#190b29"] },
-        { word: "Mesh", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80", palette: ["#22d3ee", "#071d24"] },
-        { word: "Security", image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80", palette: ["#f472b6", "#240a18"] },
-        { word: "Analytics", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80", palette: ["#4ade80", "#092112"] },
-        { word: "Deploy", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80", palette: ["#94a3b8", "#11161d"] },
-        { word: "Sync", image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80", palette: ["#38bdf8", "#091829"] },
-        { word: "Studio", image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=600&q=80", palette: ["#f97316", "#241106"] }
+          { word: "Runtime", category: "Runtime", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80", palette: ["#38bdf8", "#0b192c"] },
+        { word: "Optics", category: "Optics", image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80", palette: ["#818cf8", "#12132e"] },
+        { word: "Storage", category: "Storage", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80", palette: ["#fb923c", "#261308"] },
+        { word: "Shaders", category: "Shaders", image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=600&q=80", palette: ["#c084fc", "#1c0d2b"] },
+        { word: "Edge", category: "Edge", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", palette: ["#2dd4bf", "#081f1e"] },
+        { word: "Vectors", category: "Vectors", image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80", palette: ["#f43f5e", "#260910"] },
+        { word: "Neural", category: "Neural", image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80", palette: ["#60a5fa", "#0c182e"] },
+        { word: "Streams", category: "Streams", image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80", palette: ["#34d399", "#082117"] },
+        { word: "Canvas", category: "Canvas", image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80", palette: ["#fbbf24", "#241907"] },
+        { word: "Compute", category: "Compute", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80", palette: ["#a855f7", "#190b29"] },
+        { word: "Mesh", category: "Network", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80", palette: ["#22d3ee", "#071d24"] },
+        { word: "Security", category: "Security", image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80", palette: ["#f472b6", "#240a18"] },
+        { word: "Analytics", category: "Storage", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80", palette: ["#4ade80", "#092112"] },
+        { word: "Deploy", category: "DevOps", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80", palette: ["#94a3b8", "#11161d"] },
+        { word: "Sync", category: "Storage", image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80", palette: ["#38bdf8", "#091829"] },
+        { word: "Studio", category: "Tools", image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=600&q=80", palette: ["#f97316", "#241106"] }
       ];
       window.__HOME_PRODUCTS_REF = PRODUCT_CATEGORIES;
 
@@ -1169,6 +1181,7 @@
           card.innerHTML = `
             <img src="${item.image}" alt="${item.word}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
             <div class="product-marquee-overlay">
+              ${item.category ? `<span class="product-marquee-category">${item.category}</span>` : ''}
               <span class="product-marquee-word">${item.word}</span>
             </div>
           `;

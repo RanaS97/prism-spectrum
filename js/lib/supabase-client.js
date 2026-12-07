@@ -12,6 +12,7 @@
  *   - blog_posts      (home helix + archive grid + reader metadata)
  *   - ad_slots        (sidebar / inline ad placements)
  * =============================================================================
+ */
 
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -42,6 +43,7 @@ const TABLES = {
   products: 'products',
   categories: 'categories',
   blogPosts: 'blog_posts',
+  blogCategories: 'blog_categories',
   adSlots: 'ad_slots',
 };
 

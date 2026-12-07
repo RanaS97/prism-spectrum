@@ -15,9 +15,10 @@
 
 import {
   fetchBlogPosts,
-} from './js/lib/api-helpers.js';
-import { fetchBlogContent } from './js/lib/github-fetcher.js';
-import { formatDate, resolveImageUrl } from './js/lib/utils.js';
+  fetchBlogCategories,
+} from './lib/api-helpers.js';
+import { fetchBlogContent } from './lib/github-fetcher.js';
+import { formatDate, resolveImageUrl } from './lib/utils.js';
 
 /* ------------------------------------------------------------------ */
 /*  Default palettes (mirror of inline DEFAULT_BOOK_PALETTES)         */
@@ -77,6 +78,13 @@ function toPostShape(row, idx) {
 /*  Init                                                              */
 /* ------------------------------------------------------------------ */
 (async function init() {
+  // Blog categories come from the DB (blog_categories table) — the pills
+  // render from the posts' own category field, which is DB data too.
+  const { data: categories } = await fetchBlogCategories();
+  if (categories && categories.length) {
+    window.__BLOGS_CATEGORIES__ = categories;
+  }
+
   const { data: posts } = await fetchBlogPosts({ publishedOnly: true });
 
   if (posts && posts.length) {
