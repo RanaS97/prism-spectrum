@@ -320,3 +320,41 @@ With the strip gone, if WebGL/Three.js is unavailable the Trending section shows
 ### Still open (from this addendum)
 1. **No live browser test was run for this removal** (no browser access from this subagent). After deploy, the parent must check the live home page on desktop and mobile: no stacked cards anywhere in the Trending section, helix + pill only, pill still opens the article.
 2. Push + deploy not done, as instructed.
+
+## Addendum A7 — Blog reader typography tightened to Wikipedia-like density (2026-12-07 ~18:25 PKT)
+
+### What the owner asked
+With a Wikipedia screenshot: the blog reading text is too big and too little text fits on one screen. Make the word size like Wikipedia's — smaller, comfortable body text so noticeably more text fits per screen on mobile and desktop, while staying easy to read.
+
+### What changed (blogs.html only)
+| Element | Before | After |
+|---|---|---|
+| Article body (`#modalBody` + new `.editorial-prose` rule) | 18px mobile / 19px desktop, line-height 1.85 | **16px, line-height 1.6** (both, explicit CSS rule + Tailwind classes) |
+| Paragraph spacing (`.editorial-prose p`) | margin-bottom 1.5rem | **0.9rem** |
+| H2 | 1.85rem (~29.6px), margin 2.25rem / 0.85rem, line-height 1.2 | **1.5rem (24px)**, margin 1.6rem / 0.5rem, line-height 1.25 |
+| H3 | 1.45rem (~23.2px) | **1.25rem (20px)** |
+| Blockquote | 1.15rem, margin 1.75rem 0, padding 1.25rem 1.5rem | **1rem**, margin 1.25rem 0, padding 0.9rem 1.25rem |
+| Lists (ul/ol) | margin 1.25rem 0 1.5rem; li margin-bottom 0.5rem | margin 0.9rem 0 1rem; li margin-bottom **0.3rem** |
+| Figures | margin 2rem 0 | **1.5rem 0** |
+| Article title (`#modalTitle`) | text-3xl sm:text-5xl (30px / 48px) | **text-2xl sm:text-4xl (24px / 36px)** |
+| Article subtitle (`#modalSubtitle`) | text-xl sm:text-2xl (20px / 24px) | **text-base sm:text-lg (16px / 18px)** |
+
+### Untouched
+- Font family unchanged (plain Inter sans, no calligraphy, no drop cap).
+- Reader width unchanged (full-width article column, `md:grid-cols-[minmax(0,1fr)_300px]`).
+- The fixed 300px sticky ad rail, two-column desktop layout, and single-column mobile stacking unchanged.
+- No other page touched; no JS touched.
+
+### Verification
+| Check | Result |
+|---|---|
+| `.editorial-prose` rule read back | **font-size: 16px; line-height: 1.6** |
+| `#modalBody` classes read back | **text-[16px] leading-[1.6]** |
+| Old values (`text-[18px]`, `text-[19px]`, `leading-[1.85]`, `1.85rem`, `1.45rem`, `margin-bottom: 1.5rem`) | **0 matches — all gone** |
+| Layout grid `minmax(0,1fr)_300px` | **Still present** |
+| `node --check` on js/blogs.js | **Pass** |
+| `node --check` on all 3 inline script blocks in blogs.html | **Pass** |
+
+### Still open (from this addendum)
+1. **No live browser test was run for this change** (no browser access from this subagent). After deploy, the parent should check the live reader on desktop and mobile: body text reads at Wikipedia-like size with noticeably more text per screen, headings no longer dominate, ad rail still 300px and sticky.
+2. Push + deploy not done, as instructed.

@@ -570,25 +570,30 @@
     }
 
     /* Rich Word Doc / Editorial Prose Styling */
+    /* Wikipedia-like reading density: 16px body, 1.6 line-height. */
+    .editorial-prose {
+      font-size: 16px;
+      line-height: 1.6;
+    }
     .editorial-prose p {
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.9rem;
     }
     .editorial-prose h2, .editorial-prose h3 {
       font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
       font-weight: 700;
       color: #161512;
-      margin-top: 2.25rem;
-      margin-bottom: 0.85rem;
-      line-height: 1.2;
+      margin-top: 1.6rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
     }
     .editorial-prose h2 {
-      font-size: 1.85rem;
+      font-size: 1.5rem;
     }
     .editorial-prose h3 {
-      font-size: 1.45rem;
+      font-size: 1.25rem;
     }
     .editorial-prose figure, .editorial-prose .doc-inline-figure {
-      margin: 2rem 0;
+      margin: 1.5rem 0;
       border-radius: 1rem;
       overflow: hidden;
       background: transparent;
@@ -626,24 +631,24 @@
       border-top: 1px solid #e6dfd3;
     }
     .editorial-prose ul, .editorial-prose ol {
-      margin: 1.25rem 0 1.5rem 1.5rem;
+      margin: 0.9rem 0 1rem 1.5rem;
       list-style-type: disc;
     }
     .editorial-prose ol {
       list-style-type: decimal;
     }
     .editorial-prose li {
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.3rem;
     }
     .editorial-prose blockquote {
-      margin: 1.75rem 0;
-      padding: 1.25rem 1.5rem;
+      margin: 1.25rem 0;
+      padding: 0.9rem 1.25rem;
       border-left: 4px solid #153328;
       background: transparent;
       border-radius: 0;
       font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
       font-style: normal;
-      font-size: 1.15rem;
+      font-size: 1rem;
       color: #161512;
     }
 
@@ -950,12 +955,12 @@
               <div class="flex flex-wrap items-center gap-2 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[#153328] font-semibold mb-2.5">
                 <span id="modalAuthor">BY AUTHOR</span>
               </div>
-              <h1 id="modalTitle" class="text-3xl sm:text-5xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3"></h1>
-              <p id="modalSubtitle" class="text-xl sm:text-2xl text-[#57524a] leading-relaxed"></p>
+              <h1 id="modalTitle" class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3"></h1>
+              <p id="modalSubtitle" class="text-base sm:text-lg text-[#57524a] leading-relaxed"></p>
             </div>
 
             <!-- Rich Cream-Paper Article Prose (Supports Inline Images & Word .docx HTML) -->
-            <div id="modalBody" class="editorial-prose text-[18px] sm:text-[19px] leading-[1.85] text-[#262420] font-normal">
+            <div id="modalBody" class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
               <!-- Article content & inline figures injected here -->
             </div>
 
