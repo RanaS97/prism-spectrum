@@ -219,3 +219,42 @@ Local files only. Nothing pushed, nothing deployed, live DB untouched.
 
 1. **No real contact channel on the site now.** If the owner wants one, he should name a real email (or Instagram) and it can be added back with the section and nav links.
 2. **No live browser test was run for these fixes** (no browser access from this subagent). After deploy, the parent should click through live: home Trending pill opens the #1 trending article, helix cards render (or the fallback card strip shows if Three.js is blocked), Prev/Next then one Back closes the reader, and the About/footer copy reads as above.
+
+---
+
+## Addendum A4 — 2026-12-07 ~17:45 PKT: home Trending section STILL showed no cards (root cause found)
+
+### Symptom (live verification, desktop 1920px + mobile 500px, 8 s wait)
+
+- Trending section showed only the heading + the one pill (`01 / 12 • AI GADGETS / THE AI GADGET HANGOVER`). Below it, a large empty dark area. The owner's phone screenshot showed the same.
+- The pill itself worked (opened the article) and Back was fixed — A1/A2 held. But **neither the 3D helix cards nor the DOM fallback strip appeared**; the DOM under Trending contained only the pill.
+
+### Root cause
+
+- `HELIX_RADIUS`, `HELIX_PITCH`, `HELIX_ANGLE_STEP`, `HELIX_FADE_BOUNDARY` were declared as `const` **inside the `try` block** of the `if (THREE_OK)` guard (index.html:1423–1426), but `animateBlogsHelix()` — defined **outside** that block — reads all four every frame (lines 1684–1712).
+- `const` is block-scoped: the first animation frame threw `ReferenceError: HELIX_ANGLE_STEP is not defined` **before `blogsRenderer.render()` was ever called**. `requestAnimationFrame` was already queued at the top of the function, so every subsequent frame re-scheduled and threw again — the canvas never rendered a single frame, forever.
+- **Why no fallback:** the renderer object itself was created successfully (canvas appended), so `blogsRenderer` stayed truthy and the `if (!blogsRenderer)` gate at the end of the handler never fired — the DOM strip was never shown. The section was left with a live-but-blank canvas.
+- Same class of bug as BUG D: the earlier round moved `BLOG_COUNT` / `lastBlogFocusIdx` out of the guard's try-block but left the four `HELIX_*` consts behind. The A3 verification checked wiring, not that a frame actually renders.
+- Reproduced in node with a minimal structural copy of the code (`ReferenceError: HELIX_ANGLE_STEP is not defined` confirmed). The deployed file at `https://prism-spectrum-1wd.pages.dev/` was checked before the fix and was identical to the local file on the `HELIX_*` / fallback markers, so the bug was live.
+
+### Fix (index.html only)
+
+1. **Moved the four `HELIX_*` consts to load-handler scope** (next to `BLOG_COUNT` / `lastBlogFocusIdx`, index.html:1273–1276); the guard block now only assigns. The helix can now actually render.
+2. **The DOM card strip (`#blogs-fallback-strip`) is now ALWAYS rendered** — it is the guaranteed-visible rendering of the real trending posts, and the 3D helix above it is decoration. `renderBlogsFallback(BLOG_ITEMS)` is called unconditionally at the end of the load handler, and `window.__REBUILD_BLOGS_HELIX__` now re-renders the strip on every live-data rebuild too (previously only on the no-renderer path). The strip comment in the markup was updated to match.
+3. **Hardened the animation loop:** the frame body is wrapped in `try/catch` with a `blogsHelixDead` flag — if a frame ever throws again, the loop stops and the stage is hidden instead of throwing every frame; the always-visible card strip keeps the section populated.
+4. Pill, About, footer untouched. No data invented — cards come from the same live/static blog data as before.
+
+### Verification (this addendum)
+
+| Check | Result |
+|---|---|
+| Inline scripts in `index.html` extracted and `node --check`ed | **All 4 blocks pass**; `js/home.js` passes |
+| `HELIX_*` const declarations | **Exactly one each, at load-handler scope** (index.html:1273–1276); none left inside the try block |
+| Fixed-structure repro in node | First frame renders (angle 0.62, y 0.86) and the handler completes; old-structure repro throws `ReferenceError` |
+| Real extracted `renderBlogsFallback` + real 12 static posts, executed in node with a stub DOM | Strip unhidden, **12 card links, 12 images**, first/last titles and slugs correct |
+| Files touched | `index.html` only |
+| Secrets grep on the touched file | **No matches** |
+
+### Still open (from this addendum)
+
+1. **No live browser test was run for these fixes** (no browser access from this subagent). After deploy, the parent must click through live: home Trending shows the 3D helix cards **and** the card grid below them on desktop and mobile; pill still opens the article; About/footer unchanged.

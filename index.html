@@ -511,10 +511,10 @@
         <div id="blogs-helix-container" class="w-full h-full bg-transparent"></div>
       </div>
 
-      <!-- DOM fallback: real trending cards, shown only when the 3D helix
-           cannot render (Three.js blocked/failed, no WebGL). Same posts,
-           same emerald/gold language; hidden while the WebGL helix runs,
-           so the section never shows just a pill over an empty area. -->
+      <!-- Real trending cards: always shown, same posts and emerald/gold
+           language as the 3D helix above. The helix is decoration; these
+           cards are the guaranteed-visible rendering, so the section never
+           shows just a pill over an empty area. -->
       <div id="blogs-fallback-strip" class="hidden mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
   </section>
@@ -1262,6 +1262,18 @@
       // the helix never rendered a frame and the pill never navigated.
       let BLOG_COUNT = BLOG_ITEMS.length;
       let lastBlogFocusIdx = -1;
+      // Helix geometry constants live in LOAD-HANDLER scope, NOT inside
+      // the THREE guard's try-block below: animateBlogsHelix() (defined
+      // outside that block) reads them every frame. They used to be
+      // `const` inside the try-block, so the first animation frame threw
+      // ReferenceError, no frame ever rendered, and the section showed
+      // only the pill over an empty dark area — while blogsRenderer
+      // stayed truthy, so the DOM card fallback never appeared either.
+      // Same class of bug as BUG D (BLOG_COUNT/lastBlogFocusIdx).
+      const HELIX_RADIUS = 3.5;
+      const HELIX_PITCH = 0.86;
+      const HELIX_ANGLE_STEP = 0.62;
+      const HELIX_FADE_BOUNDARY = 4.6;
       // ctx.roundRect needs Safari 16+; fall back to a plain rect so the
       // whole load handler does not die on older browsers.
       function rr(ctx, x, y, w, h, r) {
@@ -1420,10 +1432,6 @@
 
       BLOG_COUNT = BLOG_ITEMS.length;
       lastBlogFocusIdx = -1;
-      const HELIX_RADIUS = 3.5;
-      const HELIX_PITCH = 0.86;
-      const HELIX_ANGLE_STEP = 0.62;
-      const HELIX_FADE_BOUNDARY = 4.6;
 
       blogsHelixGroup = new THREE.Group();
       blogsScene.add(blogsHelixGroup);
@@ -1508,6 +1516,9 @@
           renderBlogsFallback(newBlogs);
           return;
         }
+        // The card strip is always visible: keep it in sync with live data
+        // even when the 3D helix is running.
+        renderBlogsFallback(newBlogs);
         // Remove existing meshes
         blogMeshes.forEach(mesh => {
           blogsHelixGroup.remove(mesh);
@@ -1650,10 +1661,16 @@
       }
 
       // The helix animation only runs when the 3D renderer exists.
+      // If a frame ever throws, stop the loop and hide the empty stage:
+      // the DOM card strip below is always visible, so the section can
+      // never go back to a pill over a dark void.
+      let blogsHelixDead = false;
       if (blogsRenderer) {
       function animateBlogsHelix() {
+        if (blogsHelixDead) return;
         requestAnimationFrame(animateBlogsHelix);
         if (!isBlogsVisible) return;
+        try {
 
         if (!blogsDragging) {
           blogsTargetScroll += 0.0055;
@@ -1720,18 +1737,26 @@
         }
 
         blogsRenderer.render(blogsScene, blogsCamera);
+        } catch (err) {
+          blogsHelixDead = true;
+          console.warn('[home] Blogs helix failed, showing card strip:', err);
+          const stage = document.getElementById('blogs-helix-stage');
+          if (stage) stage.classList.add('hidden');
+        }
       }
 
       animateBlogsHelix();
       }
 
-      // If the 3D helix never started (Three.js blocked/failed, no WebGL),
-      // show the real trending posts as DOM cards and hide the empty stage
-      // instead of leaving a pill over a dark void.
+      // The DOM card strip is ALWAYS shown: it is the guaranteed-visible
+      // rendering of the real trending posts. The 3D helix above it is
+      // decoration — if WebGL/Three.js is unavailable the stage is hidden
+      // and the cards still carry the section, so it can never again show
+      // just a pill over an empty dark area.
+      renderBlogsFallback(BLOG_ITEMS);
       if (!blogsRenderer) {
         const stage = document.getElementById('blogs-helix-stage');
         if (stage) stage.classList.add('hidden');
-        renderBlogsFallback(BLOG_ITEMS);
       }
     });
   </script>
