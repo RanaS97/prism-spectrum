@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Supabase configuration (set these or use Cloudflare Pages env vars) -->
+    <meta name="supabase-url" content="https://lsvpaeutmylidfdpcvfb.supabase.co" />
+    <meta name="supabase-anon-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew" />
+    <meta name="github-owner" content="RanaS97" />
+    <meta name="github-repo" content="prism-spectrum" />
+    <meta name="github-branch" content="main" />
+  <!-- Live config: Supabase + GitHub (anon key is the public client key) -->
+  <script>
+    window.SUPABASE_URL = 'https://lsvpaeutmylidfdpcvfb.supabase.co';
+    window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew';
+    window.GITHUB_OWNER = 'RanaS97';
+    window.GITHUB_REPO = 'prism-spectrum';
+    window.GITHUB_BRANCH = 'main';
+  </script>
+    <title>AetherStore — 3D Category Discovery & Catalog</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, IBM Plex Mono, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Three.js & Post-Processing Addons (r128) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Supabase JS Client (v2) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background-color: #050508;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #ffffff;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+        }
+
+        .font-serif-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .font-mono-editorial {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* Search Bar at the Top of the Second Section & Detail Page */
+        .catalog-search-bar {
+            width: min(100%, 480px);
+            background: rgba(255, 253, 248, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(28, 25, 21, 0.14);
+            box-shadow: 0 10px 30px rgba(28, 25, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease, transform 0.25s ease;
+        }
+        .catalog-search-bar:hover {
+            background: rgba(255, 254, 250, 0.95);
+            border-color: rgba(217, 138, 36, 0.65);
+            box-shadow:
+                0 12px 32px rgba(28, 25, 21, 0.1),
+                0 0 22px rgba(245, 166, 35, 0.34),
+                0 0 42px rgba(245, 166, 35, 0.16);
+        }
+        .catalog-search-bar:focus-within {
+            background: rgba(255, 254, 250, 0.99);
+            border-color: rgba(217, 138, 36, 0.95);
+            box-shadow:
+                0 14px 36px rgba(28, 25, 21, 0.12),
+                0 0 28px rgba(245, 166, 35, 0.5),
+                0 0 54px rgba(245, 166, 35, 0.24),
+                inset 0 0 12px rgba(245, 166, 35, 0.1);
+        }
+
+        .detail-search-bar {
+            background: rgba(250, 247, 242, 0.95);
+            border: 1px solid rgba(28, 25, 21, 0.15);
+            box-shadow: 0 6px 20px rgba(28, 25, 21, 0.06);
+            transition: border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+        }
+        .detail-search-bar:hover {
+            background: #fffdf9;
+            border-color: rgba(217, 138, 36, 0.65);
+            box-shadow:
+                0 8px 24px rgba(28, 25, 21, 0.08),
+                0 0 22px rgba(245, 166, 35, 0.34),
+                0 0 40px rgba(245, 166, 35, 0.16);
+        }
+        .detail-search-bar:focus-within {
+            background: #ffffff;
+            border-color: rgba(217, 138, 36, 0.95);
+            box-shadow:
+                0 10px 28px rgba(28, 25, 21, 0.1),
+                0 0 28px rgba(245, 166, 35, 0.5),
+                0 0 52px rgba(245, 166, 35, 0.24);
+        }
+
+        /* Hero Section Warm Creamy Editorial Backdrop */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 38% 18%, rgba(245, 158, 56, 0.16) 0%, rgba(245, 158, 56, 0.04) 36%, transparent 64%),
+                radial-gradient(circle at 62% 84%, rgba(110, 125, 215, 0.14) 0%, rgba(110, 125, 215, 0.03) 38%, transparent 68%),
+                radial-gradient(circle at 50% 50%, #fdfaf3 0%, #f4eee1 100%);
+        }
+
+        /* Subtle Warm Ambient Aura behind the 3D Sphere */
+        .sphere-aura {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(72vw, 540px);
+            height: min(72vw, 540px);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(
+                circle at 50% 44%,
+                rgba(240, 148, 42, 0.16) 0%,
+                rgba(130, 118, 210, 0.12) 55%,
+                transparent 75%
+            );
+            filter: blur(36px);
+        }
+
+        /* Non-Interactive WebGL Canvas inside Hero (Zero pointer overhead) */
+        #canvas-container {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Permanent Center Category Display inside the 3D Bubble (Pure Text Only) */
+        .center-category-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            text-align: center;
+            pointer-events: none;
+            width: min(64vw, 320px);
+        }
+
+        .center-category-title {
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            color: #1c1915;
+            text-shadow: 0 2px 18px rgba(253, 250, 243, 0.95);
+            font-size: clamp(1.65rem, 3.3vw, 2.55rem);
+        }
+
+        /* Orbiting Transparent Glassmorphic Category Filter Bubbles */
+        .orbit-container {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .category-bubble {
+            position: absolute;
+            pointer-events: auto;
+            transform: translate(-50%, -50%);
+            border-radius: 9999px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            background: radial-gradient(120% 120% at 30% 25%, rgba(255, 255, 255, 0.82) 0%, rgba(250, 245, 234, 0.58) 60%, rgba(236, 228, 212, 0.65) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(28, 25, 21, 0.14);
+            box-shadow:
+                inset 0 1px 2px rgba(255, 255, 255, 0.95),
+                0 8px 24px rgba(28, 25, 21, 0.08);
+            transition:
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+            animation: bubbleFloat var(--float-dur, 5s) ease-in-out infinite alternate;
+            animation-delay: var(--float-delay, 0s);
+        }
+
+        @keyframes bubbleFloat {
+            0% {
+                margin-top: -5px;
+            }
+            100% {
+                margin-top: 6px;
+            }
+        }
+
+        .category-bubble:hover {
+            transform: translate(-50%, -50%) scale(1.09);
+            border-color: rgba(217, 119, 28, 0.65);
+            background: radial-gradient(120% 120% at 30% 25%, rgba(255, 252, 245, 0.95) 0%, rgba(252, 238, 214, 0.85) 100%);
+            box-shadow:
+                inset 0 1px 2px rgba(255, 255, 255, 1),
+                0 10px 26px rgba(217, 119, 28, 0.16);
+            z-index: 8;
+        }
+
+        .category-bubble.active {
+            transform: translate(-50%, -50%) scale(1.12);
+            border-color: rgba(217, 119, 28, 0.9);
+            background: radial-gradient(120% 120% at 30% 22%, rgba(255, 247, 232, 0.98) 0%, rgba(248, 224, 182, 0.9) 100%);
+            box-shadow:
+                inset 0 1px 3px rgba(255, 255, 255, 1),
+                0 12px 28px rgba(217, 119, 28, 0.22);
+            z-index: 9;
+        }
+
+        /* Dark Off-White ("Dark White") Backdrop for Below-the-Fold Catalog */
+        .royal-green-section {
+            background:
+                radial-gradient(ellipse 80% 55% at 50% 0%, #ebe6dc 0%, #dfd9cd 48%, #d4cdc0 100%);
+        }
+
+        /* Clean Editorial Product Grid Card Hover */
+        .editorial-product-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+        .editorial-product-card:hover {
+            transform: translateY(-6px);
+        }
+        .editorial-product-card .product-photo {
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .editorial-product-card:hover .product-photo {
+            transform: scale(1.04);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #dfd9cd;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b5ad9e;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c6a1c;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         1. 3D MORPHING PARTICLE BUBBLE HERO
+         ========================================================= -->
+    <section id="heroTop" class="hero-section">
+        <!-- Backlit Radial Aura -->
+        <div class="sphere-aura"></div>
+
+        <!-- Non-Interactive Three.js WebGL Particle Sphere Canvas -->
+        <div id="canvas-container" aria-hidden="true"></div>
+
+        <!-- Permanent Center Category Display Inside the Translucent 3D Bubble (Text Only) -->
+        <div id="centerCategoryCore" class="center-category-core">
+            <h1 id="centerCategoryTitle" class="center-category-title">
+                All Products
+            </h1>
+        </div>
+
+        <!-- Orbiting Transparent Glassmorphic Category Filter Bubbles -->
+        <div id="orbitContainer" class="orbit-container" aria-label="Category Filter Bubbles"></div>
+
+        <!-- Subtle Scroll Prompt to Dark Off-White Product Catalog -->
+        <a href="#catalogSection" class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 font-mono-editorial text-[10px] uppercase tracking-[0.18em] text-[#1c1915]/60 hover:text-[#111217] transition">
+            <span>Scroll for All Products</span>
+            <svg class="w-3 h-3 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </a>
+
+        <!-- Notification Bell -->
+        <div id="notification-bell-container" class="absolute top-5 right-5 z-20"></div>
+    </section>
+
+    <!-- =========================================================
+         2. SCROLLABLE LOWER SECTION: DARK OFF-WHITE ("DARK WHITE") CATALOG
+         ========================================================= -->
+    <section id="catalogSection" class="royal-green-section relative z-20 w-full text-[#1c1915] py-16 sm:py-24 px-5 sm:px-10 lg:px-16 border-t border-[#1c1915]/15 min-h-screen">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Search Bar & Centered Category Heading at the Top of Second Section -->
+            <div class="flex flex-col items-center text-center mb-10 sm:mb-14">
+                <div class="catalog-search-bar rounded-full px-4 py-2.5 flex items-center mb-8">
+                    <svg class="w-4 h-4 text-[#1c1915]/50 shrink-0 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input
+                        id="searchInput"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Search by product name or code..."
+                        class="w-full bg-transparent text-xs sm:text-sm text-[#1c1915] placeholder-[#1c1915]/45 focus:outline-none"
+                    >
+                    <button
+                        id="clearSearchBtn"
+                        type="button"
+                        title="Clear search"
+                        class="hidden ml-2 p-1 rounded-full text-[#1c1915]/50 hover:text-[#1c1915] hover:bg-black/5 transition-colors cursor-pointer"
+                    >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <h2 id="catalogHeading" class="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-[-0.01em] text-[#181512]">
+                    All Published Products
+                </h2>
+            </div>
+
+            <!-- 4-Column Responsive Grid matching the exact card proportion & centered metadata -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-12">
+                <!-- Cards injected dynamically by JS -->
+            </div>
+
+            <!-- Empty Filter State -->
+            <div id="emptyState" class="hidden text-center py-16">
+                <p class="font-serif-editorial text-2xl text-[#1c1915]/75">No products match your current search or category.</p>
+                <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2 rounded-full bg-[#1c1915] text-[#f5f1e8] font-semibold font-mono-editorial text-xs uppercase tracking-[0.12em] hover:bg-[#332e27] transition cursor-pointer shadow-sm">
+                    Show All Products
+                </button>
+            </div>
+
+            <!-- Back to 3D Particle Bubble Footer Bar -->
+            <div class="mt-16 pt-8 border-t border-[#1c1915]/15 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-editorial text-xs text-[#1c1915]/65">
+                <span id="catalogFooterStatus">CATALOG ARCHIVE · 18 ITEMS</span>
+                <a href="#heroTop" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f5f1e8] hover:bg-white border border-[#1c1915]/15 text-[#1c1915] transition uppercase tracking-[0.12em] shadow-sm">
+                    <span>↑</span>
+                    <span>Go on top</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. FULL-SCREEN PRODUCT DETAIL PAGE (MATCHING WIREFRAME)
+         ========================================================= -->
+    <div id="productDetailPage" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#ebe6dc] text-[#1c1915] transition-opacity duration-200 opacity-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-5 sm:py-8 min-h-screen flex flex-col gap-6">
+
+            <!-- TOP BAR: BACK ARROW BUTTON (LEFT) + LIVE SEARCH BAR (RIGHT) -->
+            <div class="flex items-center gap-3 sm:gap-4 w-full">
+                <button
+                    id="backToCatalogBtn"
+                    type="button"
+                    aria-label="Back to catalog"
+                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#faf7f2] hover:bg-white border border-[#1c1915]/15 flex items-center justify-center text-[#1c1915] shadow-sm transition active:scale-95 shrink-0 cursor-pointer"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                </button>
+
+                <div class="detail-search-bar flex-1 rounded-2xl px-4 py-2.5 sm:py-3 flex items-center">
+                    <svg class="w-4 h-4 text-[#1c1915]/50 shrink-0 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input
+                        id="detailSearchInput"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Search products by name or code..."
+                        class="w-full bg-transparent text-xs sm:text-sm text-[#1c1915] placeholder-[#1c1915]/45 focus:outline-none"
+                    >
+                </div>
+            </div>
+
+            <!-- MAIN BODY: LEFT CONTENT STACK + RIGHT VERTICAL AD RAIL -->
+            <div class="flex flex-col gap-6 flex-1">
+
+                <!-- ROW 1: PRODUCT IMAGES (LEFT) + BUY / WATCH REEL / PCODE STACK (RIGHT) -->
+                <div class="grid grid-cols-1 sm:grid-cols-[1.35fr_0.85fr] gap-5 items-stretch">
+
+                    <!-- Product Images Gallery Card -->
+                    <div class="rounded-3xl bg-[#faf7f2] border border-[#1c1915]/15 p-3 sm:p-4 shadow-sm flex flex-col gap-3">
+                        <div id="detailMainImageBox" class="relative w-full aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden bg-[#12141c] border border-[#1c1915]/10">
+                            <!-- Active Product Image or Reel Preview injected here -->
+                        </div>
+                        <!-- Thumbnail Strip -->
+                        <div id="detailThumbStrip" class="grid grid-cols-3 gap-2.5">
+                            <!-- 3 clickable angles/views injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Stacked Action Pills: BUY, WATCH REEL, PCODE -->
+                    <div class="flex flex-col justify-center gap-3.5 sm:gap-4">
+                        <!-- BUY BUTTON -->
+                        <button
+                            id="detailBuyBtn"
+                            type="button"
+                            class="w-full py-4 px-5 rounded-2xl bg-[#1c1915] hover:bg-[#2f2a23] text-[#faf7f2] font-semibold text-sm sm:text-base tracking-wide shadow-md transition active:scale-[0.98] flex items-center justify-between cursor-pointer"
+                        >
+                            <span>Buy Now</span>
+                            <span id="detailBuyPrice" class="font-serif-editorial text-lg sm:text-xl text-[#f5d77f]">$0.00</span>
+                        </button>
+
+                        <!-- WATCH REEL BUTTON -->
+                        <button
+                            id="detailWatchReelBtn"
+                            type="button"
+                            class="w-full py-3.5 px-5 rounded-2xl bg-[#faf7f2] hover:bg-white border border-[#1c1915]/20 text-[#1c1915] font-medium text-sm tracking-wide shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                            <svg class="w-4 h-4 text-[#9e741c]" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"></path>
+                            </svg>
+                            <span id="detailWatchReelLabel">Watch Reel</span>
+                        </button>
+
+                        <!-- PCODE BADGE (CLICK TO COPY) -->
+                        <button
+                            id="detailPcodeBtn"
+                            type="button"
+                            title="Click to copy product code"
+                            class="w-full py-3.5 px-5 rounded-2xl bg-[#f4efe4] hover:bg-[#faf7f2] border border-[#1c1915]/15 font-mono-code text-xs sm:text-sm font-semibold text-[#1c1915] tracking-wider shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                            <span class="text-[#8a6314]">PCODE:</span>
+                            <span id="detailPcodeText">PRD-0000</span>
+                        </button>
+
+                        <!-- Subtle Feedback Toast inside Action Column -->
+                        <div id="detailActionFeedback" class="hidden text-center font-mono-editorial text-[11px] uppercase tracking-wider text-[#8a6314] font-semibold py-1">
+                            Copied to clipboard
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROW 2: 2 COLUMNS IN 4:1 RATIO — ALL INFO DESCRIPTION BOX (4 PARTS) + AD BLOCK (1 PART) -->
+                <div class="grid grid-cols-1 md:grid-cols-[4fr_1fr] gap-5 items-stretch">
+
+                    <!-- COLUMN 1 (4x WIDTH): ALL INFO DESCRIPTION BOX -->
+                    <div class="min-w-0 rounded-3xl bg-[#faf7f2] border border-[#1c1915]/15 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span id="detailCategoryTag" class="font-mono-editorial text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a6314]">
+                                    CATEGORY
+                                </span>
+                                <span class="font-mono-editorial text-[10px] uppercase tracking-[0.12em] text-[#1c1915]/50">
+                                    In Stock · Ready to Ship
+                                </span>
+                            </div>
+
+                            <h1 id="detailProductName" class="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#181512] leading-tight mb-3">
+                                Product Name
+                            </h1>
+
+                            <p id="detailProductDesc" class="text-sm sm:text-base text-[#3b362f] leading-relaxed">
+                                Full product overview and technical architecture details.
+                            </p>
+                        </div>
+
+                        <!-- TECHNICAL SPECIFICATIONS (SPECS) -->
+                        <div class="pt-5 border-t border-[#1c1915]/10">
+                            <div class="font-mono-editorial text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a6314] mb-3">
+                                Technical Specifications (Specs)
+                            </div>
+                            <div id="detailSpecsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <div class="rounded-2xl bg-[#f3ede2] p-3.5">
+                                    <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Architecture</div>
+                                    <div id="detailSpecArch" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">Zero-Trust Verified</div>
+                                </div>
+                                <div class="rounded-2xl bg-[#f3ede2] p-3.5">
+                                    <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Latency / Speed</div>
+                                    <div id="detailSpecSpeed" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">&lt; 1.2ms Edge Response</div>
+                                </div>
+                                <div class="rounded-2xl bg-[#f3ede2] p-3.5">
+                                    <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Deployment</div>
+                                    <div id="detailSpecDeploy" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">Instant Plug &amp; Play</div>
+                                </div>
+                                <div class="rounded-2xl bg-[#f3ede2] p-3.5">
+                                    <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Warranty</div>
+                                    <div id="detailSpecWarranty" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">3-Year Enterprise Care</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PROS & CONS COMPARISON -->
+                        <div class="pt-5 border-t border-[#1c1915]/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- PROS -->
+                            <div class="rounded-2xl bg-[#eef4ed] border border-[#2f6b3c]/20 p-4">
+                                <div class="flex items-center gap-2 font-mono-editorial text-[10px] font-bold uppercase tracking-[0.15em] text-[#23572f] mb-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#23572f] text-white flex items-center justify-center text-[10px]">✓</span>
+                                    <span>Pros</span>
+                                </div>
+                                <ul id="detailProsList" class="space-y-2 text-xs sm:text-sm text-[#1e3322]">
+                                    <!-- Pros injected dynamically -->
+                                </ul>
+                            </div>
+
+                            <!-- CONS -->
+                            <div class="rounded-2xl bg-[#f7eeee] border border-[#8f2d2d]/20 p-4">
+                                <div class="flex items-center gap-2 font-mono-editorial text-[10px] font-bold uppercase tracking-[0.15em] text-[#7c2424] mb-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#7c2424] text-white flex items-center justify-center text-[10px]">✕</span>
+                                    <span>Cons</span>
+                                </div>
+                                <ul id="detailConsList" class="space-y-2 text-xs sm:text-sm text-[#3b1c1c]">
+                                    <!-- Cons injected dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUMN 2 (1x WIDTH): DEDICATED AD BLOCK ALONGSIDE DESCRIPTION -->
+                    <aside class="min-w-0 flex flex-col">
+                        <div class="flex-1 rounded-3xl bg-[#faf7f2] border border-dashed border-[#8a6314]/45 p-4 flex flex-col justify-between items-center text-center min-h-[220px] shadow-sm">
+                            <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#8a6314]/15 text-[#8a6314] font-semibold">
+                                Ad · Reserved
+                            </span>
+
+                            <div class="my-4 flex flex-col items-center">
+                                <div class="w-9 h-9 rounded-full bg-[#8a6314]/15 text-[#8a6314] flex items-center justify-center font-serif-editorial font-bold text-lg mb-2.5">
+                                    ✦
+                                </div>
+                                <h3 class="font-serif-editorial text-lg font-bold text-[#181512] leading-snug mb-1.5">
+                                    Reserved Ad Space
+                                </h3>
+                                <p class="text-[11px] text-[#1c1915]/65 leading-relaxed">
+                                    Sponsor slot paired beside description.
+                                </p>
+                            </div>
+
+                            <span class="font-mono-editorial text-[8px] uppercase tracking-[0.12em] text-[#1c1915]/45">
+                                Sponsor Slot
+                            </span>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- ROW 3: MORE RELATED PRODUCTS CARD -->
+                <div class="rounded-3xl bg-[#faf7f2] border border-[#1c1915]/15 p-6 sm:p-7 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#181512]">
+                            More Related
+                        </h2>
+                        <span id="detailRelatedSubtitle" class="font-mono-editorial text-[10px] uppercase tracking-[0.12em] text-[#1c1915]/55">
+                            Similar Items
+                        </span>
+                    </div>
+
+                    <div id="detailRelatedGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+                        <!-- Related product cards injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- ROW 4: RESERVED ADVERTISEMENT BANNER AFTER RELATED PRODUCTS -->
+                <div class="rounded-3xl bg-[#faf7f2] border border-dashed border-[#8a6314]/45 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                        <div class="w-12 h-12 rounded-full bg-[#8a6314]/15 border border-[#8a6314]/30 text-[#8a6314] flex items-center justify-center font-serif-editorial font-bold text-xl shrink-0">
+                            ✦
+                        </div>
+                        <div>
+                            <div class="inline-flex items-center gap-2 mb-1.5">
+                                <span class="font-mono-editorial text-[9px] tracking-[0.16em] uppercase px-2.5 py-0.5 rounded-full bg-[#8a6314]/15 text-[#8a6314] border border-[#8a6314]/25 font-semibold">
+                                    Advertisement · Reserved
+                                </span>
+                                <span class="font-mono-editorial text-[9px] tracking-[0.12em] uppercase text-[#1c1915]/50">
+                                    Bottom Leaderboard Slot
+                                </span>
+                            </div>
+                            <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#181512] leading-snug">
+                                Reserved Ad Space
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#1c1915]/65 max-w-2xl mt-1">
+                                Dedicated sponsor placement positioned below related products for featured campaigns, partner hardware, or promotional banners.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="shrink-0">
+                        <span class="inline-block px-5 py-2.5 rounded-full bg-[#1c1915] text-[#f5f1e8] font-mono-editorial text-[10px] font-bold uppercase tracking-[0.14em] shadow">
+                            Sponsor Slot
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         CUSTOM VERTEX & FRAGMENT SHADERS (3D SIMPLEX NOISE + FRESNEL)
+         ========================================================= -->
+    <script id="vertexShader" type="x-shader/x-vertex">
+        uniform float uTime;
+        uniform float uSpeed;
+        uniform float uAmplitude;
+        uniform float uFrequency;
+        uniform float uPixelRatio;
+
+        attribute vec3 aRandom;
+
+        varying float vFresnel;
+        varying float vHeightNorm;
+        varying float vDisplacement;
+        varying float vDepthFade;
+
+        vec4 permute(vec4 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
+        vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+        float snoise(vec3 v) {
+            const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+            const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+
+            vec3 i  = floor(v + dot(v, C.yyy));
+            vec3 x0 = v - i + dot(i, C.xxx);
+
+            vec3 g = step(x0.yzx, x0.xyz);
+            vec3 l = 1.0 - g;
+            vec3 i1 = min(g.xyz, l.zxy);
+            vec3 i2 = max(g.xyz, l.zxy);
+
+            vec3 x1 = x0 - i1 + 1.0 * C.xxx;
+            vec3 x2 = x0 - i2 + 2.0 * C.xxx;
+            vec3 x3 = x0 - 1.0 + 3.0 * C.xxx;
+
+            i = mod(i, 289.0);
+            vec4 p = permute(permute(permute(
+                      i.z + vec4(0.0, i1.z, i2.z, 1.0))
+                    + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+                    + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+
+            float n_ = 1.0 / 7.0;
+            vec3 ns = n_ * D.wyz - D.xzx;
+
+            vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+
+            vec4 x_ = floor(j * ns.z);
+            vec4 y_ = floor(j - 7.0 * x_);
+
+            vec4 x = x_ * ns.x + ns.yyyy;
+            vec4 y = y_ * ns.x + ns.yyyy;
+            vec4 h = 1.0 - abs(x) - abs(y);
+
+            vec4 b0 = vec4(x.xy, y.xy);
+            vec4 b1 = vec4(x.zw, y.zw);
+
+            vec4 s0 = floor(b0) * 2.0 + 1.0;
+            vec4 s1 = floor(b1) * 2.0 + 1.0;
+            vec4 sh = -step(h, vec4(0.0));
+
+            vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+            vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+
+            vec3 p0 = vec3(a0.xy, h.x);
+            vec3 p1 = vec3(a0.zw, h.y);
+            vec3 p2 = vec3(a1.xy, h.z);
+            vec3 p3 = vec3(a1.zw, h.w);
+
+            vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+            p0 *= norm.x;
+            p1 *= norm.y;
+            p2 *= norm.z;
+            p3 *= norm.w;
+
+            vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+            m = m * m;
+            return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+        }
+
+        float getBubbleDisplacement(vec3 dir, float t) {
+            float n1 = snoise(dir * uFrequency + vec3(t * 0.35, -t * 0.28, t * 0.22));
+            float n2 = snoise(dir * (uFrequency * 2.15) + vec3(-t * 0.45, t * 0.52, -t * 0.31)) * 0.42;
+            float breathe = sin(t * 1.15 + dir.y * 2.0) * 0.035;
+            return (n1 + n2) * uAmplitude + breathe;
+        }
+
+        void main() {
+            float t = uTime * uSpeed;
+            vec3 unitPos = normalize(position);
+
+            float disp = getBubbleDisplacement(unitPos, t);
+            vec3 displacedPos = position + unitPos * disp;
+
+            float eps = 0.03;
+            vec3 tangent1 = normalize(cross(unitPos, abs(unitPos.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+            vec3 tangent2 = cross(unitPos, tangent1);
+
+            vec3 pA = normalize(unitPos + tangent1 * eps);
+            vec3 pB = normalize(unitPos + tangent2 * eps);
+
+            vec3 posA = (pA * length(position)) + pA * getBubbleDisplacement(pA, t);
+            vec3 posB = (pB * length(position)) + pB * getBubbleDisplacement(pB, t);
+
+            vec3 perturbedNormal = normalize(cross(posA - displacedPos, posB - displacedPos));
+            if (dot(perturbedNormal, unitPos) < 0.0) {
+                perturbedNormal = -perturbedNormal;
+            }
+
+            vec4 worldPosition = modelMatrix * vec4(displacedPos, 1.0);
+            vec4 mvPosition = viewMatrix * worldPosition;
+
+            vec3 worldNormal = normalize(mat3(modelMatrix) * perturbedNormal);
+            vec3 viewDir = normalize(cameraPosition - worldPosition.xyz);
+
+            float ndotv = clamp(dot(worldNormal, viewDir), 0.0, 1.0);
+            float fresnel = pow(1.0 - ndotv, 2.25);
+
+            vFresnel = fresnel;
+            vHeightNorm = clamp((worldPosition.y / 2.35) * 0.5 + 0.5, 0.0, 1.0);
+            vDisplacement = disp;
+
+            float facingCamera = dot(normalize(mat3(modelMatrix) * unitPos), viewDir);
+            vDepthFade = smoothstep(-0.65, 0.45, facingCamera);
+
+            float baseDotSize = mix(10.0, 19.5, fresnel) + aRandom.x * 3.0;
+            gl_PointSize = baseDotSize * uPixelRatio * (1.0 / -mvPosition.z);
+            gl_Position = projectionMatrix * mvPosition;
+        }
+    </script>
+
+    <script id="fragmentShader" type="x-shader/x-fragment">
+        uniform vec3 uColorTop;
+        uniform vec3 uColorMid;
+        uniform vec3 uColorBottom;
+        uniform vec3 uColorRimHighlight;
+
+        varying float vFresnel;
+        varying float vHeightNorm;
+        varying float vDisplacement;
+        varying float vDepthFade;
+
+        void main() {
+            vec2 uv = gl_PointCoord - vec2(0.5);
+            float dist = length(uv);
+            if (dist > 0.5) discard;
+
+            float core = smoothstep(0.5, 0.14, dist);
+            float spark = smoothstep(0.24, 0.0, dist) * 0.42;
+            float radialAlpha = core + spark;
+
+            vec3 gradColor;
+            if (vHeightNorm < 0.48) {
+                float t = smoothstep(0.05, 0.48, vHeightNorm);
+                gradColor = mix(uColorBottom, uColorMid, t);
+            } else {
+                float t = smoothstep(0.48, 0.94, vHeightNorm);
+                gradColor = mix(uColorMid, uColorTop, t);
+            }
+
+            float waveHighlight = smoothstep(0.02, 0.28, vDisplacement) * 0.28;
+            vec3 finalColor = mix(gradColor, uColorRimHighlight, clamp(vFresnel * 0.42 + waveHighlight, 0.0, 0.65));
+
+            float centerDim = mix(0.07, 0.96, pow(vFresnel, 1.32));
+            float alpha = radialAlpha * centerDim * mix(0.22, 0.95, vDepthFade);
+
+            gl_FragColor = vec4(finalColor, clamp(alpha, 0.0, 1.0));
+        }
+    </script>
+
+    <!-- =========================================================
+         4. APPLICATION LOGIC: 3D BUBBLE, ORBITING FILTERS & CATALOG
+         ========================================================= -->
+    <script type="module" src="js/lib/supabase-client.js"></script>
+    <script type="module" src="js/products.js"></script>
+
+    <script>
+        // Categories orbiting around the 3D sphere (clean text only, no symbols)
+        const CATEGORIES = window.__CATALOG_CATEGORIES__ || [
+            { id: 'All',            label: 'All Products',   angleDeg: -90 },
+            { id: 'Cyber Security', label: 'Cyber Security', angleDeg: -38 },
+            { id: 'AI Defense',     label: 'AI Defense',     angleDeg: 14 },
+            { id: 'Cloud Vault',    label: 'Cloud Vault',    angleDeg: 66 },
+            { id: 'Network Shield', label: 'Network Shield', angleDeg: 114 },
+            { id: 'Smart Hardware', label: 'Smart Hardware', angleDeg: 166 },
+            { id: 'Neural Tools',   label: 'Neural Tools',   angleDeg: -142 }
+        ];
+        window.__CAT_CATEGORIES_REF = CATEGORIES;
+
+        // Curated 18-product catalog with Clean High-Resolution Photography, Name, Price & Product Code
+        const PRODUCTS = window.__CATALOG_PRODUCTS__ || [
+            {
+                id: 1,
+                name: 'AetherCore Neural HUD Visor',
+                category: 'Smart Hardware',
+                price: 349.00,
+                code: 'PRD-1001',
+                image: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 2,
+                name: 'Solstice Zero-Trust Firewall Suite',
+                category: 'Cyber Security',
+                price: 179.00,
+                code: 'PRD-1002',
+                image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 3,
+                name: 'Vortex Autonomous Threat Sentinel',
+                category: 'AI Defense',
+                price: 289.00,
+                code: 'PRD-1003',
+                image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 4,
+                name: 'Nebula Quantum Encrypted Storage',
+                category: 'Cloud Vault',
+                price: 159.00,
+                code: 'PRD-1004',
+                image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 5,
+                name: 'Monolith Mesh VPN Hardware Gateway',
+                category: 'Network Shield',
+                price: 225.00,
+                code: 'PRD-1005',
+                image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 6,
+                name: 'Obsidian Neural Packet Analyzer',
+                category: 'Neural Tools',
+                price: 240.00,
+                code: 'PRD-1006',
+                image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 7,
+                name: 'Quantum Hardware Security Key Titan',
+                category: 'Cyber Security',
+                price: 89.00,
+                code: 'PRD-1007',
+                image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 8,
+                name: 'Lumina Biometric Edge Terminal',
+                category: 'Smart Hardware',
+                price: 315.00,
+                code: 'PRD-1008',
+                image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 9,
+                name: 'Chrono-Mesh Deepfake Guard Engine',
+                category: 'AI Defense',
+                price: 199.00,
+                code: 'PRD-1009',
+                image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 10,
+                name: 'Pulse Zero-Knowledge Cold Archive',
+                category: 'Cloud Vault',
+                price: 219.00,
+                code: 'PRD-1010',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 11,
+                name: 'Helios DDoS Edge Mitigation Node',
+                category: 'Network Shield',
+                price: 279.00,
+                code: 'PRD-1011',
+                image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 12,
+                name: 'Halo Cognitive Anomaly Sandbox',
+                category: 'Neural Tools',
+                price: 164.00,
+                code: 'PRD-1012',
+                image: 'https://images.unsplash.com/photo-1507146153580-69a1fe6d8aa1?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 13,
+                name: 'Eclipse Endpoint Shield Pro',
+                category: 'Cyber Security',
+                price: 148.00,
+                code: 'PRD-1013',
+                image: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 14,
+                name: 'Kevlar Air-Gapped Data Diode',
+                category: 'Smart Hardware',
+                price: 390.00,
+                code: 'PRD-1014',
+                image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 15,
+                name: 'Spectra Predictive Intrusion Core',
+                category: 'AI Defense',
+                price: 299.00,
+                code: 'PRD-1015',
+                image: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 16,
+                name: 'Hyperion Distributed Shard Vault',
+                category: 'Cloud Vault',
+                price: 134.00,
+                code: 'PRD-1016',
+                image: 'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 17,
+                name: 'Tactile Stealth DNS Router Appliance',
+                category: 'Network Shield',
+                price: 265.00,
+                code: 'PRD-1017',
+                image: 'https://images.unsplash.com/photo-1520869562399-e772f042f422?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 18,
+                name: 'Titanium Neural Vector Indexer',
+                category: 'Neural Tools',
+                price: 188.00,
+                code: 'PRD-1018',
+                image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=700&q=85'
+            }
+        ];
+        window.__CAT_PRODUCTS_REF = PRODUCTS;
+
+        // Application Filter State (built-in unified name & product code search)
+        const state = {
+            selectedCategory: 'All',
+            searchQuery: ''
+        };
+
+        // Three.js Globals (Lightweight Non-Interactive Passive Loop)
+        let scene, camera, renderer;
+        let particleMesh, particleMaterial, bubbleGroup;
+        const clock = new THREE.Clock();
+
+        // Initialize Three.js 3D Particle Sphere (Non-Interactive & Lightweight)
+        function initThreeScene() {
+            const container = document.getElementById('canvas-container');
+            if (!container || typeof THREE === 'undefined') return;
+
+            try {
+                scene = new THREE.Scene();
+
+                const width = container.clientWidth || window.innerWidth;
+                const height = container.clientHeight || window.innerHeight;
+                camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+                updateCameraDistance();
+
+                renderer = new THREE.WebGLRenderer({
+                    antialias: false,
+                    alpha: true,
+                    powerPreference: 'low-power'
+                });
+                renderer.setSize(width, height);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+                container.appendChild(renderer.domElement);
+
+                bubbleGroup = new THREE.Group();
+                bubbleGroup.rotation.x = 0.06;
+                scene.add(bubbleGroup);
+
+                // Optimized 10,000-particle Fibonacci sphere for smooth, low-load rendering
+                const particleCount = 10000;
+                const radius = 2.02;
+                const geometry = new THREE.BufferGeometry();
+
+                const positions = new Float32Array(particleCount * 3);
+                const randoms = new Float32Array(particleCount * 3);
+                const goldenAngle = Math.PI * (3.0 - Math.sqrt(5.0));
+
+                for (let i = 0; i < particleCount; i++) {
+                    const y = 1 - (i / (particleCount - 1)) * 2;
+                    const rAtY = Math.sqrt(Math.max(0, 1 - y * y));
+                    const theta = goldenAngle * i;
+
+                    positions[i * 3] = Math.cos(theta) * rAtY * radius;
+                    positions[i * 3 + 1] = y * radius;
+                    positions[i * 3 + 2] = Math.sin(theta) * rAtY * radius;
+
+                    randoms[i * 3] = Math.random();
+                    randoms[i * 3 + 1] = Math.random();
+                    randoms[i * 3 + 2] = Math.random();
+                }
+
+                geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                geometry.setAttribute('aRandom', new THREE.BufferAttribute(randoms, 3));
+
+                // Rich amber-gold, coral-plum, and royal periwinkle palette tuned for high contrast on a creamy background
+                particleMaterial = new THREE.ShaderMaterial({
+                    uniforms: {
+                        uTime: { value: 0 },
+                        uSpeed: { value: 1.0 },
+                        uAmplitude: { value: 0.24 },
+                        uFrequency: { value: 1.65 },
+                        uPixelRatio: { value: Math.min(window.devicePixelRatio, 1.5) },
+                        uColorTop: { value: new THREE.Color('#e07a16') },
+                        uColorMid: { value: new THREE.Color('#c8466b') },
+                        uColorBottom: { value: new THREE.Color('#5a6fd8') },
+                        uColorRimHighlight: { value: new THREE.Color('#f7b24a') }
+                    },
+                    vertexShader: document.getElementById('vertexShader').textContent,
+                    fragmentShader: document.getElementById('fragmentShader').textContent,
+                    transparent: true,
+                    depthWrite: false,
+                    blending: THREE.NormalBlending
+                });
+
+                particleMesh = new THREE.Points(geometry, particleMaterial);
+                bubbleGroup.add(particleMesh);
+
+                window.addEventListener('resize', onWindowResize);
+            } catch (err) {
+                console.warn('WebGL fallback active:', err);
+            }
+        }
+
+        function updateCameraDistance() {
+            if (!camera) return;
+            const aspect = window.innerWidth / window.innerHeight;
+            camera.position.z = aspect < 1 ? 7.2 / Math.max(aspect, 0.56) : 6.35;
+        }
+
+        // Render & Position Orbiting Transparent Category Bubbles Around the 3D Sphere (Text Only)
+        function renderOrbitBubbles() {
+            const orbitContainer = document.getElementById('orbitContainer');
+            orbitContainer.innerHTML = '';
+
+            CATEGORIES.forEach((cat, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.category = cat.id;
+                btn.className = `category-bubble ${state.selectedCategory === cat.id ? 'active' : ''}`;
+                btn.style.setProperty('--float-dur', `${4.4 + (idx % 3) * 0.7}s`);
+                btn.style.setProperty('--float-delay', `${-idx * 0.55}s`);
+
+                btn.innerHTML = `
+                    <span class="text-[11px] sm:text-xs font-semibold tracking-tight text-[#1c1915] px-2.5 leading-tight">${cat.label}</span>
+                `;
+
+                btn.addEventListener('click', () => {
+                    selectCategory(cat.id, true);
+                });
+
+                orbitContainer.appendChild(btn);
+            });
+
+            positionOrbitBubbles();
+        }
+
+        function positionOrbitBubbles() {
+            const orbitContainer = document.getElementById('orbitContainer');
+            const bubbles = orbitContainer.querySelectorAll('.category-bubble');
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const minDim = Math.min(w, h);
+
+            // Responsive orbit radius so bubbles hug the outer halo of the 3D sphere cleanly
+            const radiusX = w < 640 ? minDim * 0.40 : Math.min(w * 0.31, 335);
+            const radiusY = w < 640 ? minDim * 0.36 : Math.min(h * 0.34, 290);
+            const bubbleSize = w < 640 ? 72 : 90;
+
+            bubbles.forEach((bubble, idx) => {
+                const cat = CATEGORIES[idx];
+                const rad = (cat.angleDeg * Math.PI) / 180;
+                const x = w / 2 + Math.cos(rad) * radiusX;
+                const y = h / 2 + Math.sin(rad) * radiusY + (w < 640 ? 18 : 14);
+
+                bubble.style.left = `${x}px`;
+                bubble.style.top = `${y}px`;
+                bubble.style.width = `${bubbleSize}px`;
+                bubble.style.height = `${bubbleSize}px`;
+            });
+        }
+
+        // Select Category & Scroll Smoothly to Catalog
+        function selectCategory(categoryId, shouldScroll = false) {
+            state.selectedCategory = categoryId;
+
+            // Update active class on orbiting bubbles
+            document.querySelectorAll('.category-bubble').forEach((el) => {
+                el.classList.toggle('active', el.dataset.category === categoryId);
+            });
+
+            // Update permanent center typography inside the 3D bubble (pure category name only)
+            const centerTitle = document.getElementById('centerCategoryTitle');
+            centerTitle.textContent = categoryId === 'All' ? 'All Products' : categoryId;
+
+            // Subtle energy pulse on 3D sphere when switching category
+            if (particleMaterial) {
+                particleMaterial.uniforms.uAmplitude.value = 0.34;
+                setTimeout(() => {
+                    if (particleMaterial) particleMaterial.uniforms.uAmplitude.value = 0.24;
+                }, 380);
+            }
+
+            updateUIAndRenderProducts();
+
+            if (shouldScroll) {
+                const catalogEl = document.getElementById('catalogSection');
+                if (catalogEl) {
+                    catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Build clean image markup with automatic placeholder fallback
+        function createCleanProductImage(product, extraClasses = 'product-photo') {
+            const fallbackUrl = `https://placehold.co/700x700/12141c/d4af37?text=${encodeURIComponent(product.code)}`;
+            return `
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                    class="w-full h-full object-cover ${extraClasses}"
+                />
+            `;
+        }
+
+        let currentDetailProduct = null;
+        let isShowingReelInDetail = false;
+
+        function showDetailFeedback(message) {
+            const feedbackEl = document.getElementById('detailActionFeedback');
+            if (!feedbackEl) return;
+            feedbackEl.textContent = message;
+            feedbackEl.classList.remove('hidden');
+            clearTimeout(feedbackEl._timer);
+            feedbackEl._timer = setTimeout(() => {
+                feedbackEl.classList.add('hidden');
+            }, 2000);
+        }
+
+        function renderDetailMediaStage(product, imageUrl, reelMode = false) {
+            const mainBox = document.getElementById('detailMainImageBox');
+            const watchBtnLabel = document.getElementById('detailWatchReelLabel');
+            if (!mainBox) return;
+
+            isShowingReelInDetail = reelMode;
+            if (watchBtnLabel) {
+                watchBtnLabel.textContent = reelMode ? 'View Photo' : 'Watch Reel';
+            }
+
+            if (reelMode) {
+                const reelUrl = (product.reelUrl || '').trim();
+                const isDirectVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(reelUrl);
+                const ytMatch = reelUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+
+                if (isDirectVideo) {
+                    mainBox.innerHTML = `
+                        <video
+                            src="${reelUrl}"
+                            poster="${imageUrl}"
+                            controls
+                            autoplay
+                            playsinline
+                            class="w-full h-full object-cover bg-black"
+                        ></video>
+                    `;
+                } else if (ytMatch) {
+                    mainBox.innerHTML = `
+                        <iframe
+                            src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0"
+                            title="${product.name} Reel"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen
+                            class="w-full h-full border-0 bg-black"
+                        ></iframe>
+                    `;
+                } else {
+                    mainBox.innerHTML = `
+                        <div class="relative w-full h-full flex flex-col items-center justify-center bg-[#0d1018] text-white overflow-hidden">
+                            <img src="${imageUrl}" alt="${product.name} Reel" class="absolute inset-0 w-full h-full object-cover opacity-50 scale-105 animate-pulse" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/45"></div>
+                            <div class="relative z-10 flex flex-col items-center text-center px-5">
+                                <div class="w-12 h-12 rounded-full bg-[#f5d77f] text-[#14151c] flex items-center justify-center shadow-lg mb-2.5">
+                                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                                </div>
+                                <span class="font-mono-editorial text-[10px] uppercase tracking-[0.16em] text-[#f5d77f] font-semibold">
+                                    Product Showcase Reel
+                                </span>
+                                <span class="font-serif-editorial text-lg font-bold text-white mt-1">
+                                    ${product.name}
+                                </span>
+                                ${reelUrl ? `
+                                    <a href="${reelUrl}" target="_blank" rel="noopener noreferrer" class="mt-3 px-4 py-1.5 rounded-full bg-[#f5d77f] text-[#14151c] font-mono-editorial text-[10px] font-bold uppercase tracking-wider hover:bg-white transition">
+                                        Open Reel Link ↗
+                                    </a>
+                                ` : `
+                                    <span class="mt-2 font-mono-editorial text-[10px] text-white/60">
+                                        Set reel_url in Supabase to play video
+                                    </span>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                }
+            } else {
+                const fallbackUrl = `https://placehold.co/700x700/12141c/d4af37?text=${encodeURIComponent(product.code)}`;
+                mainBox.innerHTML = `
+                    <img
+                        src="${imageUrl}"
+                        alt="${product.name}"
+                        onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                        class="w-full h-full object-cover"
+                    />
+                `;
+            }
+        }
+
+        // Open Full-Screen Product Detail Page matching the wireframe layout
+        function openProductPage(product) {
+            const page = document.getElementById('productDetailPage');
+            if (!page || !product) return;
+
+            currentDetailProduct = product;
+            isShowingReelInDetail = false;
+
+            // Populate Action Stack (Buy Price, Watch Reel, Pcode) from Supabase record
+            document.getElementById('detailBuyPrice').textContent = `$${Number(product.price || 0).toFixed(2)}`;
+            document.getElementById('detailPcodeText').textContent = product.code;
+
+            // Populate All Info Section (Database Description, Specs, Pros & Cons)
+            document.getElementById('detailCategoryTag').textContent = product.category;
+            document.getElementById('detailProductName').textContent = product.name;
+            document.getElementById('detailProductDesc').textContent =
+                product.description ||
+                `Engineered within our ${product.category} division, the ${product.name} (${product.code}) combines continuous real-time protection, ultra-low latency hardware acceleration, and seamless enterprise integration.`;
+
+            const defaultSpecs = {
+                arch: 'Zero-Trust Verified Core',
+                speed: '< 1.2ms Edge Response',
+                deploy: 'Instant Plug & Play',
+                warranty: '3-Year Enterprise Care'
+            };
+            const specs = product.specs || {};
+            document.getElementById('detailSpecArch').textContent = specs.arch || specs.architecture || defaultSpecs.arch;
+            document.getElementById('detailSpecSpeed').textContent = specs.speed || specs.latency || defaultSpecs.speed;
+            document.getElementById('detailSpecDeploy').textContent = specs.deploy || specs.deployment || defaultSpecs.deploy;
+            document.getElementById('detailSpecWarranty').textContent = specs.warranty || defaultSpecs.warranty;
+
+            const prosList = Array.isArray(product.pros) && product.pros.length
+                ? product.pros
+                : [
+                    'Dedicated hardware-isolated security architecture',
+                    'Ultra-low latency real-time performance',
+                    'Seamless integration across cloud and edge nodes'
+                ];
+            const consList = Array.isArray(product.cons) && product.cons.length
+                ? product.cons
+                : [
+                    'Requires initial policy configuration on first setup',
+                    'Enterprise telemetry requires active license key'
+                ];
+
+            document.getElementById('detailProsList').innerHTML = prosList
+                .map(item => `<li class="flex items-start gap-2"><span class="text-[#23572f] font-bold">+</span><span>${item}</span></li>`)
+                .join('');
+
+            document.getElementById('detailConsList').innerHTML = consList
+                .map(item => `<li class="flex items-start gap-2"><span class="text-[#7c2424] font-bold">−</span><span>${item}</span></li>`)
+                .join('');
+
+            // Build gallery images from Supabase `gallery_images` or fallback to primary image + peers
+            const customGallery = Array.isArray(product.galleryImages) && product.galleryImages.length
+                ? product.galleryImages
+                : null;
+            const peerImages = PRODUCTS.filter(p => p.id !== product.id).slice(0, 2).map(p => p.image);
+            const galleryUrls = customGallery || [product.image, ...peerImages];
+
+            renderDetailMediaStage(product, galleryUrls[0], false);
+
+            const thumbStrip = document.getElementById('detailThumbStrip');
+            if (thumbStrip) {
+                thumbStrip.innerHTML = galleryUrls.map((url, i) => `
+                    <button
+                        type="button"
+                        data-thumb-url="${url}"
+                        class="detail-thumb-btn relative aspect-[4/3] rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-[#9e741c]' : 'border-transparent opacity-75 hover:opacity-100'} transition cursor-pointer bg-[#12141c]"
+                    >
+                        <img src="${url}" alt="View ${i + 1}" class="w-full h-full object-cover" />
+                    </button>
+                `).join('');
+
+                thumbStrip.querySelectorAll('.detail-thumb-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        thumbStrip.querySelectorAll('.detail-thumb-btn').forEach(b => {
+                            b.classList.remove('border-[#9e741c]');
+                            b.classList.add('border-transparent', 'opacity-75');
+                        });
+                        btn.classList.add('border-[#9e741c]');
+                        btn.classList.remove('border-transparent', 'opacity-75');
+                        renderDetailMediaStage(product, btn.dataset.thumbUrl, false);
+                    });
+                });
+            }
+
+            // Populate More Related Products (same category first, padded with others)
+            const sameCat = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id);
+            const others = PRODUCTS.filter(p => p.category !== product.category && p.id !== product.id);
+            const relatedList = [...sameCat, ...others].slice(0, 4);
+
+            const relatedSubtitle = document.getElementById('detailRelatedSubtitle');
+            if (relatedSubtitle) relatedSubtitle.textContent = product.category;
+
+            const relatedGrid = document.getElementById('detailRelatedGrid');
+            if (relatedGrid) {
+                relatedGrid.innerHTML = relatedList.map(rel => `
+                    <div data-related-id="${rel.id}" class="detail-related-card group cursor-pointer rounded-2xl bg-[#f3ede2] hover:bg-[#ebe3d3] border border-[#1c1915]/10 p-2.5 flex flex-col text-center transition">
+                        <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#12141c] mb-2">
+                            <img src="${rel.image}" alt="${rel.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        </div>
+                        <div class="font-serif-editorial text-sm font-bold text-[#181512] line-clamp-1">
+                            ${rel.name}
+                        </div>
+                        <div class="font-mono-code text-[10px] text-[#8a6314] font-semibold mt-0.5">
+                            $${rel.price.toFixed(2)} · ${rel.code}
+                        </div>
+                    </div>
+                `).join('');
+
+                relatedGrid.querySelectorAll('.detail-related-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const relId = Number(card.dataset.relatedId);
+                        const relProd = PRODUCTS.find(p => p.id === relId);
+                        if (relProd) openProductPage(relProd);
+                    });
+                });
+            }
+
+            // Show full-screen detail page and lock background scroll
+            document.body.style.overflow = 'hidden';
+            page.scrollTop = 0;
+            page.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                page.classList.remove('opacity-0');
+                page.classList.add('opacity-100');
+            });
+        }
+
+        function closeProductPage() {
+            const page = document.getElementById('productDetailPage');
+            if (!page || page.classList.contains('hidden')) return;
+            page.classList.remove('opacity-100');
+            page.classList.add('opacity-0');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                page.classList.add('hidden');
+            }, 200);
+        }
+
+        // Filter Products & Update UI + Grid (Unified Name & Product Code Search)
+        function updateUIAndRenderProducts() {
+            const query = state.searchQuery.trim().toLowerCase();
+
+            // Built-in simultaneous matching on BOTH product name and product code
+            const filtered = PRODUCTS.filter((item) => {
+                const matchesCategory =
+                    state.selectedCategory === 'All' || item.category === state.selectedCategory;
+
+                if (!matchesCategory) return false;
+                if (!query) return true;
+
+                return (
+                    item.name.toLowerCase().includes(query) ||
+                    item.code.toLowerCase().includes(query)
+                );
+            });
+
+            // Update Centered Serif Catalog Heading & Footer Count
+            const catalogHeading = document.getElementById('catalogHeading');
+            const catalogFooterStatus = document.getElementById('catalogFooterStatus');
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (catalogHeading) {
+                catalogHeading.textContent = state.selectedCategory === 'All'
+                    ? 'All Published Products'
+                    : state.selectedCategory;
+            }
+            if (catalogFooterStatus) {
+                catalogFooterStatus.textContent = `CATALOG ARCHIVE · ${filtered.length} ${filtered.length === 1 ? 'ITEM' : 'ITEMS'}`;
+            }
+
+            if (!grid || !emptyState) return;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const cardsHtml = [];
+
+            filtered.forEach((product, idx) => {
+                cardsHtml.push(`
+                    <article data-product-id="${product.id}" class="editorial-product-card group cursor-pointer flex flex-col items-center text-center">
+                        <!-- Clean Square Product Photography Frame -->
+                        <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[#12141c] border border-[#1c1915]/15 shadow-lg mb-4">
+                            ${createCleanProductImage(product)}
+                        </div>
+
+                        <!-- Category Eyebrow -->
+                        <span class="font-mono-editorial text-[10px] tracking-[0.14em] uppercase text-[#8a6314] font-semibold mb-1">
+                            ${product.category}
+                        </span>
+
+                        <!-- Product Name -->
+                        <h3 class="font-serif-editorial text-xl font-bold text-[#181512] group-hover:text-[#8a6314] transition leading-snug mb-1.5">
+                            ${product.name}
+                        </h3>
+
+                        <!-- Price -->
+                        <div class="font-serif-editorial text-lg font-semibold text-[#1c1915] mb-2">
+                            $${product.price.toFixed(2)}
+                        </div>
+
+                        <!-- Product Code Label at the End of Card -->
+                        <div class="mt-auto pt-1">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f1e8] border border-[#1c1915]/15 font-mono-code text-[11px] font-medium text-[#1c1915] tracking-wider shadow-xs">
+                                <span class="text-[#8a6314] text-[9px] uppercase font-semibold">CODE</span>
+                                <span>${product.code}</span>
+                            </span>
+                        </div>
+                    </article>
+                `);
+
+                // Reserved Ad Banner Slot directly after the 6th product card
+                if (idx === 5) {
+                    cardsHtml.push(`
+                        <div class="col-span-1 sm:col-span-2 lg:col-span-4 my-2 rounded-2xl bg-[#f5f1e8]/90 border border-dashed border-[#8a6314]/40 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+                            <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                                <div class="w-12 h-12 rounded-full bg-[#8a6314]/15 border border-[#8a6314]/30 text-[#8a6314] flex items-center justify-center font-serif-editorial font-bold text-xl shrink-0">
+                                    ✦
+                                </div>
+                                <div>
+                                    <div class="inline-flex items-center gap-2 mb-1.5">
+                                        <span class="font-mono-editorial text-[9px] tracking-[0.16em] uppercase px-2.5 py-0.5 rounded-full bg-[#8a6314]/15 text-[#8a6314] border border-[#8a6314]/25 font-semibold">
+                                            Advertisement · Reserved
+                                        </span>
+                                        <span class="font-mono-editorial text-[9px] tracking-[0.12em] uppercase text-[#1c1915]/50">
+                                            Leaderboard Banner Slot
+                                        </span>
+                                    </div>
+                                    <h4 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#181512] leading-snug">
+                                        Reserved Ad Space
+                                    </h4>
+                                    <p class="text-xs sm:text-sm text-[#1c1915]/65 max-w-2xl mt-1">
+                                        Dedicated sponsor placement positioned after the first six products for featured hardware, security suites, or partner announcements.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="shrink-0">
+                                <span class="inline-block px-5 py-2.5 rounded-full bg-[#1c1915] text-[#f5f1e8] font-mono-editorial text-[10px] font-bold uppercase tracking-[0.14em] shadow">
+                                    Sponsor Slot
+                                </span>
+                            </div>
+                        </div>
+                    `);
+                }
+            });
+
+            grid.innerHTML = cardsHtml.join('');
+
+            // Attach click listeners to open full-screen product detail page
+            grid.querySelectorAll('.editorial-product-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const id = Number(card.dataset.productId);
+                    const found = PRODUCTS.find((p) => p.id === id);
+                    if (found) openProductPage(found);
+                });
+            });
+        }
+
+        function resetAllFilters() {
+            state.selectedCategory = 'All';
+            state.searchQuery = '';
+            const searchInput = document.getElementById('searchInput');
+            const detailSearchInput = document.getElementById('detailSearchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            if (searchInput) searchInput.value = '';
+            if (detailSearchInput) detailSearchInput.value = '';
+            if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+            selectCategory('All', false);
+        }
+
+        // Bind Floating Search Input & Detail Page Controls
+        function setupSearchAndControls() {
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const detailSearchInput = document.getElementById('detailSearchInput');
+
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                if (detailSearchInput) detailSearchInput.value = state.searchQuery;
+                clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+                updateUIAndRenderProducts();
+            });
+
+            // Smooth scroll to catalog if user presses Enter inside search bar
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const catalogEl = document.getElementById('catalogSection');
+                    if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                searchInput.value = '';
+                if (detailSearchInput) detailSearchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                searchInput.focus();
+                updateUIAndRenderProducts();
+            });
+
+            const emptyResetBtn = document.getElementById('emptyResetBtn');
+            if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+
+            // Product Detail Page Listeners
+            const backToCatalogBtn = document.getElementById('backToCatalogBtn');
+            if (backToCatalogBtn) backToCatalogBtn.addEventListener('click', closeProductPage);
+
+            if (detailSearchInput) {
+                detailSearchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        state.searchQuery = detailSearchInput.value;
+                        searchInput.value = state.searchQuery;
+                        clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+                        updateUIAndRenderProducts();
+                        closeProductPage();
+                        const catalogEl = document.getElementById('catalogSection');
+                        if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+
+            const detailWatchReelBtn = document.getElementById('detailWatchReelBtn');
+            if (detailWatchReelBtn) {
+                detailWatchReelBtn.addEventListener('click', () => {
+                    if (!currentDetailProduct) return;
+                    renderDetailMediaStage(currentDetailProduct, currentDetailProduct.image, !isShowingReelInDetail);
+                });
+            }
+
+            const detailBuyBtn = document.getElementById('detailBuyBtn');
+            if (detailBuyBtn) {
+                detailBuyBtn.addEventListener('click', () => {
+                    if (!currentDetailProduct) return;
+                    if (currentDetailProduct.buyUrl) {
+                        window.open(currentDetailProduct.buyUrl, '_blank', 'noopener,noreferrer');
+                    } else {
+                        showDetailFeedback(`Added ${currentDetailProduct.code} to order`);
+                    }
+                });
+            }
+
+            const detailPcodeBtn = document.getElementById('detailPcodeBtn');
+            if (detailPcodeBtn) {
+                detailPcodeBtn.addEventListener('click', () => {
+                    if (!currentDetailProduct) return;
+                    const tempInput = document.createElement('input');
+                    tempInput.value = currentDetailProduct.code;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try { document.execCommand('copy'); } catch (err) {}
+                    document.body.removeChild(tempInput);
+                    showDetailFeedback(`Copied ${currentDetailProduct.code}`);
+                });
+            }
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeProductPage();
+            });
+        }
+
+        function onWindowResize() {
+            positionOrbitBubbles();
+
+            const container = document.getElementById('canvas-container');
+            if (!renderer || !camera || !container) return;
+
+            const width = container.clientWidth || window.innerWidth;
+            const height = container.clientHeight || window.innerHeight;
+            camera.aspect = width / height;
+            updateCameraDistance();
+            camera.updateProjectionMatrix();
+
+            const dpr = Math.min(window.devicePixelRatio, 1.5);
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(dpr);
+            if (particleMaterial) particleMaterial.uniforms.uPixelRatio.value = dpr;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (!renderer || !scene || !camera) return;
+
+            const elapsedTime = clock.getElapsedTime();
+            particleMaterial.uniforms.uTime.value = elapsedTime;
+
+            bubbleGroup.rotation.y += 0.0022;
+            bubbleGroup.position.y = Math.sin(elapsedTime * 1.1) * 0.04;
+
+            renderer.render(scene, camera);
+        }
+
+        /**
+         * =====================================================================
+         * SUPABASE DATABASE INTEGRATION (CATEGORIES, PRODUCTS & DETAIL FIELDS)
+         * =====================================================================
+         * Configure your Supabase project URL & Anon Key below (or set
+         * `window.SUPABASE_URL` & `window.SUPABASE_ANON_KEY` externally).
+         *
+         * Expected Supabase `products` table columns:
+         *   - id (int8 / uuid)
+         *   - title or name (text)
+         *   - price (numeric)
+         *   - code or pcode (text)
+         *   - category (text)
+         *   - image_url or image (text)
+         *   - gallery_images (text[] / jsonb, optional)
+         *   - description (text)
+         *   - reel_url (text - MP4, YouTube, or external reel URL)
+         *   - buy_url (text, optional checkout link)
+         *   - specs (jsonb: { arch, speed, deploy, warranty }, optional)
+         *   - pros (text[] / jsonb, optional)
+         *   - cons (text[] / jsonb, optional)
+         */
+        const SUPABASE_CONFIG = {
+            url: window.SUPABASE_URL || '',
+            anonKey: window.SUPABASE_ANON_KEY || '',
+            productsTable: 'products',
+            categoriesTable: 'categories' // Optional: if present, merges with product categories
+        };
+        window.__PRODUCTS_SUPABASE_CONFIG = SUPABASE_CONFIG;
+
+        function normalizeSupabaseProduct(row, index) {
+            return {
+                id: row.id ?? index + 1,
+                name: row.name || row.title || `Product #${index + 1}`,
+                category: (row.category || row.category_name || 'General').trim(),
+                price: Number(row.price ?? 0),
+                code: (row.code || row.pcode || row.product_code || `PRD-${1001 + index}`).trim(),
+                image: row.image_url || row.image || `https://placehold.co/700x700/12141c/d4af37?text=${encodeURIComponent(row.code || 'ITEM')}`,
+                galleryImages: Array.isArray(row.gallery_images) ? row.gallery_images : null,
+                description: row.description || row.details || '',
+                reelUrl: row.reel_url || row.watch_reel || row.video_url || '',
+                buyUrl: row.buy_url || row.checkout_url || '',
+                specs: row.specs || null,
+                pros: Array.isArray(row.pros) ? row.pros : null,
+                cons: Array.isArray(row.cons) ? row.cons : null
+            };
+        }
+
+        function rebuildCategoriesFromData(productsList, explicitCategories = []) {
+            const uniqueSet = new Set();
+            explicitCategories.forEach(c => {
+                const label = typeof c === 'string' ? c : (c.name || c.title || c.label);
+                if (label && label.toLowerCase() !== 'all' && label.toLowerCase() !== 'all products') {
+                    uniqueSet.add(label.trim());
+                }
+            });
+            productsList.forEach(p => {
+                if (p.category && p.category.toLowerCase() !== 'all' && p.category.toLowerCase() !== 'all products') {
+                    uniqueSet.add(p.category.trim());
+                }
+            });
+
+            const dynamicLabels = ['All Products', ...Array.from(uniqueSet)];
+            const totalBubbles = dynamicLabels.length;
+
+            // Automatically space N category bubbles evenly around the 3D sphere (-90 deg top start)
+            CATEGORIES.length = 0;
+            dynamicLabels.forEach((label, idx) => {
+                const angleDeg = -90 + (360 / totalBubbles) * idx;
+                CATEGORIES.push({
+                    id: idx === 0 ? 'All' : label,
+                    label: label,
+                    angleDeg
+                });
+            });
+
+            renderOrbitBubbles();
+        }
+
+        async function hydrateFromSupabase() {
+            if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey || !window.supabase) {
+                // Keep built-in fallback catalog & categories active until Supabase keys are supplied
+                rebuildCategoriesFromData(PRODUCTS);
+                updateUIAndRenderProducts();
+                return;
+            }
+
+            try {
+                const client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+
+                const [productsRes, categoriesRes] = await Promise.all([
+                    client.from(SUPABASE_CONFIG.productsTable).select('*').order('id', { ascending: true }),
+                    client.from(SUPABASE_CONFIG.categoriesTable).select('*').order('id', { ascending: true })
+                ]);
+
+                const dbCategories = (!categoriesRes.error && Array.isArray(categoriesRes.data))
+                    ? categoriesRes.data
+                    : [];
+
+                if (!productsRes.error && Array.isArray(productsRes.data) && productsRes.data.length > 0) {
+                    const normalized = productsRes.data.map((row, idx) => normalizeSupabaseProduct(row, idx));
+                    PRODUCTS.length = 0;
+                    PRODUCTS.push(...normalized);
+                }
+
+                rebuildCategoriesFromData(PRODUCTS, dbCategories);
+                selectCategory('All', false);
+            } catch (err) {
+                console.warn('Supabase sync skipped, using local catalog:', err);
+                rebuildCategoriesFromData(PRODUCTS);
+                updateUIAndRenderProducts();
+            }
+        }
+
+        // Public helper to connect Supabase or inject records dynamically at runtime
+        window.AetherCatalogDB = {
+            connectSupabase(supabaseUrl, supabaseAnonKey, options = {}) {
+                SUPABASE_CONFIG.url = supabaseUrl;
+                SUPABASE_CONFIG.anonKey = supabaseAnonKey;
+                if (options.productsTable) SUPABASE_CONFIG.productsTable = options.productsTable;
+                if (options.categoriesTable) SUPABASE_CONFIG.categoriesTable = options.categoriesTable;
+                return hydrateFromSupabase();
+            },
+            setData(rawProducts, rawCategories = []) {
+                if (Array.isArray(rawProducts) && rawProducts.length > 0) {
+                    const normalized = rawProducts.map((row, idx) => normalizeSupabaseProduct(row, idx));
+                    PRODUCTS.length = 0;
+                    PRODUCTS.push(...normalized);
+                }
+                rebuildCategoriesFromData(PRODUCTS, rawCategories);
+                selectCategory('All', false);
+            }
+        };
+
+        /* ------------------------------------------------------------------ */
+/*  URL Parameter Handling — Deep Link from Home Page                 */
+/* ------------------------------------------------------------------ */
+        function handleUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('id');
+            if (productId) {
+                // Wait for products to load, then open the product
+                const checkAndOpen = () => {
+                    const found = PRODUCTS.find(p => String(p.name) === String(productId) || String(p.code) === String(productId) || String(p.id) === String(productId));
+                    if (found && typeof openProductPage === 'function') {
+                        openProductPage(found);
+                        return true;
+                    }
+                    return false;
+                };
+                if (!checkAndOpen()) {
+                    // Retry after a short delay if products not loaded yet
+                    setTimeout(checkAndOpen, 500);
+                }
+            }
+        }
+
+        /* ------------------------------------------------------------------ */
+        /*  Real-time Subscription for Live Inventory Updates                  */
+        /* ------------------------------------------------------------------ */
+        function subscribeToProductRealtime() {
+            if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey || !window.supabase) {
+                return;
+            }
+            try {
+                const client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+                client
+                    .channel('products-catalog-realtime')
+                    .on(
+                        'postgres_changes',
+                        { event: '*', schema: 'public', table: SUPABASE_CONFIG.productsTable },
+                        (payload) => {
+                            console.log('[catalog] Real-time product update:', payload.eventType, payload.new?.name || payload.old?.name);
+                            const idx = PRODUCTS.findIndex(p => String(p.id) === String(payload.new?.id || payload.old?.id));
+                            if (payload.eventType === 'INSERT') {
+                                const normalized = normalizeSupabaseProduct(payload.new, PRODUCTS.length);
+                                PRODUCTS.unshift(normalized);
+                            } else if (payload.eventType === 'UPDATE' && idx >= 0) {
+                                PRODUCTS[idx] = normalizeSupabaseProduct(payload.new, idx);
+                                // If detail page is open for this product, refresh it
+                                if (currentDetailProduct && String(currentDetailProduct.id) === String(payload.new.id)) {
+                                    openProductPage(PRODUCTS[idx]);
+                                }
+                            } else if (payload.eventType === 'DELETE' && idx >= 0) {
+                                PRODUCTS.splice(idx, 1);
+                            }
+                            rebuildCategoriesFromData(PRODUCTS);
+                            updateUIAndRenderProducts();
+                        }
+                    )
+                    .subscribe();
+                console.log('[catalog] Real-time subscription active');
+            } catch (err) {
+                console.warn('[catalog] Real-time subscription failed:', err);
+            }
+        }
+
+        window.onload = function () {
+            initThreeScene();
+            setupSearchAndControls();
+            hydrateFromSupabase();
+            handleUrlParams();
+            subscribeToProductRealtime();
+
+            // Initialize Notifications UI
+            if (typeof initNotifications === 'function') {
+                const bellContainer = document.getElementById('notification-bell-container');
+                if (bellContainer) {
+                    initNotifications(bellContainer);
+                }
+            }
+
+            animate();
+        };
+    </script>
+
+    <!-- Notifications UI Module -->
+    <script type="module" src="js/lib/notifications-ui.js"></script>
+</body>
+</html>

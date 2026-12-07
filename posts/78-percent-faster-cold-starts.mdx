@@ -1,0 +1,39 @@
+---
+title: "78% FASTER COLD STARTS"
+subtitle: "EDGE RUNTIME"
+date: "2026-02-03"
+coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85"
+tags: ["performance", "edge", "runtime"]
+---
+
+# 78% Faster Cold Starts
+
+An architectural deep dive into isolate snapshotting and distributed memory pooling across 42 edge regions.
+
+## The Problem
+
+Cold starts have been the persistent challenge of serverless edge platforms. When a function hasn't been invoked recently, the runtime must initialize from scratch, adding hundreds of milliseconds of latency.
+
+## The Solution
+
+We introduced isolate snapshotting — a technique that captures the memory state of a warmed isolate and restores it instantly on invocation. Combined with distributed memory pooling across our edge regions, this reduces cold starts by 78%.
+
+### Isolate Snapshotting
+
+Instead of starting from zero, each isolate is periodically snapshotted. On invocation, we restore the snapshot and resume execution. This is transparent to your code and works with any JavaScript/TypeScript workload.
+
+### Distributed Memory Pooling
+
+Memory is pre-allocated across all 42 edge regions, so your function always has a warm pool ready regardless of which region receives the request.
+
+## Results
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Average cold start | 420ms | 95ms |
+| P99 cold start | 1.2s | 280ms |
+| Warm invocation | 12ms | 8ms |
+
+---
+
+*Published February 3, 2026 · Platform Team*

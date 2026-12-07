@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Supabase configuration (set these or use Cloudflare Pages env vars) -->
+  <meta name="supabase-url" content="https://lsvpaeutmylidfdpcvfb.supabase.co" />
+  <meta name="supabase-anon-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew" />
+  <meta name="github-owner" content="RanaS97" />
+  <meta name="github-repo" content="prism-spectrum" />
+  <meta name="github-branch" content="main" />
+  <!-- Live config: Supabase + GitHub (anon key is the public client key) -->
+  <script>
+    window.SUPABASE_URL = 'https://lsvpaeutmylidfdpcvfb.supabase.co';
+    window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew';
+    window.GITHUB_OWNER = 'RanaS97';
+    window.GITHUB_REPO = 'prism-spectrum';
+    window.GITHUB_BRANCH = 'main';
+  </script>
+  <title>EDITORIAL PRESS — Interactive 3D Blog Bookshelf</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-studio: #090b10;
+      --bg-studio-dark: #050609;
+      --ink-cream: #f1efe9;
+      --ink-muted: rgba(241, 239, 233, 0.52);
+      --divider-line: rgba(241, 239, 233, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      background-color: var(--bg-studio);
+      color: var(--ink-cream);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Sleek Dark Obsidian & Charcoal Studio Lighting for Hero Section */
+    .studio-backdrop {
+      background:
+        radial-gradient(ellipse 68% 52% at 50% 44%, #1c2233 0%, #111520 48%, #090b10 82%, #050609 100%);
+    }
+
+    /* Lightweight Ambient Vignette Overlay (replaces heavy SVG feTurbulence filter for 60fps) */
+    .studio-grain {
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0.28) 100%);
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar for Page */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c3345;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #434d66;
+    }
+
+    /* Clean Editorial Grid Card Hover */
+    .editorial-grid-card {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .editorial-grid-card:hover {
+      transform: translateY(-6px);
+    }
+    .editorial-grid-card img {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-grid-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Dark Classy Royal Green Backdrop for Below-the-Fold Archive */
+    .royal-green-section {
+      background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, #153328 0%, #0d211a 48%, #081510 100%);
+    }
+
+    .font-mono-editorial {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    }
+
+    /* Shelf Ground Ambient Occlusion & Cast Shadow */
+    .shelf-ground-shadow {
+      background: radial-gradient(ellipse 64% 50% at 50% 0%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 52%, rgba(0, 0, 0, 0) 84%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    /* 3D Bookshelf Viewport */
+    .shelf-viewport {
+      perspective: 2000px;
+      perspective-origin: 50% 48%;
+      touch-action: pan-y;
+      cursor: grab;
+      contain: layout style;
+    }
+
+    .shelf-viewport:active {
+      cursor: grabbing;
+    }
+
+    .shelf-track {
+      transform-style: preserve-3d;
+      will-change: transform;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+
+    /* Individual 3D Book Container */
+    .book-slot {
+      position: relative;
+      height: var(--book-h, 390px);
+      width: var(--spine-w, 54px);
+      margin: 0 3px;
+      flex-shrink: 0;
+      transform-style: preserve-3d;
+      will-change: width, margin, transform;
+      transition:
+        width 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+        margin 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .book-slot.is-open {
+      width: var(--cover-w, 266px);
+      margin: 0 18px;
+      z-index: 30;
+    }
+
+    .book-slot:not(.is-open):hover {
+      transform: translate3d(0, -8px, 14px);
+      z-index: 20;
+    }
+
+    /* 3D Rotating Book Object */
+    .book-3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(0, 0, 0) rotateY(0deg);
+    }
+
+    /* Rotate cleanly around Y so front cover faces viewer directly with zero Z-fighting */
+    .book-slot.is-open .book-3d {
+      transform: translate3d(0, -4px, 24px) rotateY(-90deg);
+    }
+
+    .book-slot:not(.is-open):hover .book-3d {
+      transform: translate3d(0, 0, 10px) rotateY(-14deg);
+    }
+
+    /* Book Faces */
+    .book-face {
+      position: absolute;
+      top: 0;
+      left: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 2px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* SPINE */
+    .book-spine {
+      width: var(--spine-w, 54px);
+      height: 100%;
+      transform: rotateY(0deg) translateZ(calc(var(--cover-w, 266px) / 2));
+      box-shadow:
+        inset 2px 0 4px rgba(255, 255, 255, 0.16),
+        inset -3px 0 6px rgba(0, 0, 0, 0.45),
+        0 20px 30px -8px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6px 14px 6px;
+      overflow: hidden;
+      border-radius: 2px 1px 1px 2px;
+    }
+
+    .book-texture {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 18%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.25) 100%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+      pointer-events: none;
+    }
+
+    .spine-hinge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 4px;
+      width: 1px;
+      background: rgba(0, 0, 0, 0.32);
+      box-shadow: 1px 0 0 rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    /* FRONT COVER */
+    .book-front {
+      width: var(--cover-w, 266px);
+      height: 100%;
+      left: calc((var(--spine-w, 54px) - var(--cover-w, 266px)) / 2);
+      transform: rotateY(90deg) translateZ(calc(var(--spine-w, 54px) / 2 + 0.5px));
+      box-shadow:
+        inset 3px 0 8px rgba(255, 255, 255, 0.18),
+        inset -2px 0 5px rgba(0, 0, 0, 0.35),
+        0 28px 46px -10px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      border-radius: 1px 4px 4px 1px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .blog-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .book-slot.is-open:hover .blog-cover-img {
+      transform: scale(1.03);
+    }
+
+    /* Transparent Glassmorphic Search Input */
+    .glass-search-bar {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-search-bar:focus-within {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-search-bar input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .cover-hinge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 9px;
+      width: 2px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.38), rgba(255,255,255,0.14));
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    /* BACK COVER */
+    .book-back {
+      width: var(--cover-w, 266px);
+      height: 100%;
+      left: calc((var(--spine-w, 54px) - var(--cover-w, 266px)) / 2);
+      transform: rotateY(-90deg) translateZ(calc(var(--spine-w, 54px) / 2 + 0.5px));
+      border-radius: 4px 1px 1px 4px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    /* PAGE EDGES */
+    .book-pages {
+      width: calc(var(--spine-w, 54px) - 6px);
+      height: calc(100% - 8px);
+      top: 4px;
+      left: 3px;
+      transform: rotateY(180deg) translateZ(calc(var(--cover-w, 266px) / 2 - 3px));
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #e8e0cf 0px,
+          #dfd5c0 1.5px,
+          #f2ecdf 3px
+        );
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* TOP PAGE EDGES */
+    .book-top-pages {
+      width: calc(var(--spine-w, 54px) - 4px);
+      height: calc(var(--cover-w, 266px) - 4px);
+      left: 2px;
+      top: calc((var(--book-h, 390px) - (var(--cover-w, 266px) - 4px)) / 2);
+      transform: rotateX(90deg) translateZ(calc(var(--book-h, 390px) / 2 - 2px));
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #e5dcc8 0px,
+          #d7ccb4 2px,
+          #efe9db 4px
+        );
+    }
+
+    /* Vertical Spine Text */
+    .spine-vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* Single Selected Book Title Overhead */
+    .selected-title-stage {
+      position: relative;
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .selected-title-text {
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .selected-title-text.is-switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Modal Reader Scrollbar */
+    .reader-scroll::-webkit-scrollbar {
+      width: 7px;
+    }
+    .reader-scroll::-webkit-scrollbar-track {
+      background: #f3eee6;
+    }
+    .reader-scroll::-webkit-scrollbar-thumb {
+      background: #d3c9b8;
+      border-radius: 4px;
+    }
+    .reader-scroll::-webkit-scrollbar-thumb:hover {
+      background: #b8ac98;
+    }
+
+    /* Rich Word Doc / Editorial Prose Styling */
+    .editorial-prose p {
+      margin-bottom: 1.5rem;
+    }
+    .editorial-prose h2, .editorial-prose h3 {
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      color: #161512;
+      margin-top: 2.25rem;
+      margin-bottom: 0.85rem;
+      line-height: 1.2;
+    }
+    .editorial-prose h2 {
+      font-size: 1.85rem;
+    }
+    .editorial-prose h3 {
+      font-size: 1.45rem;
+    }
+    .editorial-prose figure, .editorial-prose .doc-inline-figure {
+      margin: 2rem 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #f3ede2;
+      border: 1px solid #e3dbcd;
+      box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.08);
+    }
+    .editorial-prose img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+    .editorial-prose figcaption {
+      padding: 0.65rem 1rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6b6459;
+      border-top: 1px solid #e6dfd3;
+    }
+    .editorial-prose ul, .editorial-prose ol {
+      margin: 1.25rem 0 1.5rem 1.5rem;
+      list-style-type: disc;
+    }
+    .editorial-prose ol {
+      list-style-type: decimal;
+    }
+    .editorial-prose li {
+      margin-bottom: 0.5rem;
+    }
+    .editorial-prose blockquote {
+      margin: 1.75rem 0;
+      padding: 1.25rem 1.5rem;
+      border-left: 4px solid #153328;
+      background: #f3ede2;
+      border-radius: 0 0.75rem 0.75rem 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: #161512;
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --book-h: 310px;
+      }
+      .selected-title-stage {
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body class="relative select-none bg-[#081510]">
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: FULL-SCREEN 3D TRENDING BLOGS BOOKSHELF HERO               -->
+  <!-- ===================================================================== -->
+  <section id="trendingHeroSection" class="studio-backdrop relative w-full min-h-[100dvh] flex flex-col justify-between overflow-hidden text-[#f1efe9]">
+
+    <!-- Subtle Film Grain Overlay inside Hero -->
+    <div class="studio-grain absolute inset-0 z-0"></div>
+
+    <!-- TRANSPARENT TOP SEARCH BAR -->
+    <header class="relative z-30 w-full px-4 sm:px-8 pt-4 sm:pt-5 flex flex-col items-center justify-center">
+      <div class="flex w-full max-w-5xl items-center justify-between mb-2">
+        <div class="glass-search-bar relative w-full max-w-md rounded-full px-4 py-2 sm:py-2.5 flex items-center gap-2.5">
+        <!-- Search Icon -->
+        <svg class="w-4 h-4 text-[#f1efe9]/55 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+
+        <input
+          id="bookSearchInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Search trending & all blog posts..."
+          aria-label="Search books"
+          class="w-full bg-transparent text-xs sm:text-sm text-[#f4f2ec] placeholder-[#f1efe9]/40 focus:outline-none tracking-[0.01em]"
+        />
+
+        <!-- Clear Search Button -->
+        <button
+          id="clearSearchBtn"
+          type="button"
+          aria-label="Clear search"
+          class="hidden text-[#f1efe9]/55 hover:text-[#f4f2ec] transition p-0.5 rounded-full"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Notification Bell Container -->
+      <div id="notification-bell-container" class="flex-shrink-0"></div>
+    </div>
+
+      <!-- Subtle Search Status Feedback -->
+      <div id="searchStatusHint" class="h-4 mt-1.5 font-mono-editorial text-[10px] tracking-[0.12em] uppercase text-[#f1efe9]/50 transition-opacity duration-200 opacity-0">
+        No matching books found
+      </div>
+    </header>
+
+    <!-- MAIN CENTER STAGE: SELECTED BOOK TITLE + INFINITE 3D BOOKSHELF -->
+    <main class="relative z-20 flex-1 flex flex-col items-center justify-center w-full overflow-hidden py-1">
+
+      <!-- Trending Pill & Overhead Title: Displays ONLY the blog title when a book is opened -->
+      <div class="selected-title-stage flex-col gap-1.5 mb-2 sm:mb-4">
+        <div id="selectedTrendBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.1] font-mono-editorial text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-amber-300/90">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="selectedTrendRank">Trending #01</span>
+        </div>
+        <h1 id="selectedBookTitle" class="selected-title-text font-serif-editorial text-[26px] sm:text-[38px] font-medium tracking-[-0.01em] text-[#f4f2ec] leading-tight">
+          The Art of Marbled Synthesis
+        </h1>
+      </div>
+
+      <!-- 3D Bookshelf Viewport -->
+      <div id="shelfViewport" class="shelf-viewport relative w-full flex items-center justify-start py-3 overflow-visible">
+        <div id="shelfTrack" class="shelf-track">
+          <!-- 3D Infinite Loop Books injected via JS -->
+        </div>
+      </div>
+
+      <!-- Shelf Ground Contact Shadow -->
+      <div class="shelf-ground-shadow w-[92%] max-w-5xl h-7 -mt-3 rounded-full"></div>
+
+    </main>
+
+    <!-- BOTTOM CENTERED CONTROLS: PREV | READ POST | NEXT + SCROLL PROMPT -->
+    <footer class="relative z-30 w-full px-4 sm:px-8 pb-4 sm:pb-5 flex flex-col items-center justify-center gap-3 font-mono-editorial text-xs tracking-[0.1em]">
+      <div class="flex items-center justify-center gap-2.5 sm:gap-3.5">
+        <!-- Left: Prev Button -->
+        <button id="prevBookBtn" aria-label="Previous book" class="px-4 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.1] active:scale-95 text-[#f1efe9] transition flex items-center gap-1.5">
+          <span>←</span>
+          <span>Prev</span>
+        </button>
+
+        <!-- Center: Read Post Button -->
+        <button id="readOpenBookBtn" class="px-6 py-2.5 rounded-full bg-[#f1efe9] hover:bg-white text-[#0c0e14] font-medium shadow-xl active:scale-95 transition flex items-center gap-2 uppercase tracking-[0.12em]">
+          <span>Read Post</span>
+          <span class="text-xs opacity-70">→</span>
+        </button>
+
+        <!-- Right: Next Button -->
+        <button id="nextBookBtn" aria-label="Next book" class="px-4 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.1] active:scale-95 text-[#f1efe9] transition flex items-center gap-1.5">
+          <span>Next</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- Scroll Down Trigger to Remaining Blogs Grid -->
+      <a href="#remainingBlogsSection" class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[#f1efe9]/45 hover:text-[#f1efe9]/85 transition pt-0.5">
+        <span>Scroll for All Articles</span>
+        <svg class="w-3 h-3 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: REMAINING BLOGS GRID (DARK CLASSY ROYAL GREEN THEME)       -->
+  <!-- ===================================================================== -->
+  <section id="remainingBlogsSection" class="royal-green-section relative z-20 w-full text-[#f3efe6] py-16 sm:py-24 px-5 sm:px-10 lg:px-16 border-t border-[#d4af37]/20">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Centered Header + Botanical Gold Leaf Divider -->
+      <div class="flex flex-col items-center text-center mb-10 sm:mb-14">
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-[-0.01em] text-[#f7f3ea]">
+          All Published Essays
+        </h2>
+
+        <!-- Botanical Leaf Sprig SVG Ornament in Warm Champagne Gold & Emerald -->
+        <div class="mt-3.5 mb-6" aria-hidden="true">
+          <svg class="w-16 h-6" viewBox="0 0 80 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 18C26 15 48 13 70 11" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M22 16C19 10 13 8 11 10C10 12 14 16 22 16Z" fill="#e5c76b"/>
+            <path d="M35 14C32 7 25 5 23 7C22 9 27 14 35 14Z" fill="#c5a032"/>
+            <path d="M49 12C46 6 39 4 37 6C36 8 41 12 49 12Z" fill="#e5c76b"/>
+            <path d="M62 11C59 6 53 4 51 6C50 8 55 11 62 11Z" fill="#c5a032"/>
+            <path d="M27 16C26 22 20 25 18 23C17 21 21 17 27 16Z" fill="#c5a032"/>
+            <path d="M41 14C40 20 34 23 32 21C31 19 35 15 41 14Z" fill="#e5c76b"/>
+            <path d="M55 12C54 18 48 21 46 19C45 17 49 13 55 12Z" fill="#c5a032"/>
+          </svg>
+        </div>
+
+        <!-- Minimalist Category Filter Pills -->
+        <div id="gridCategoryFilters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <!-- Category buttons injected dynamically -->
+        </div>
+      </div>
+
+      <!-- 4-Column Responsive Grid matching the exact card proportion & centered metadata -->
+      <div id="remainingBlogsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-12">
+        <!-- Remaining blog cards injected via JS -->
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="gridEmptyState" class="hidden text-center py-16">
+        <p class="font-serif-editorial text-2xl text-[#f3efe6]/65">No essays match your current filter.</p>
+        <button id="resetGridFiltersBtn" class="mt-4 px-5 py-2 rounded-full bg-[#d4af37] text-[#081510] font-semibold font-mono-editorial text-xs uppercase tracking-[0.12em] hover:bg-[#e5c76b] transition">
+          Show All Essays
+        </button>
+      </div>
+
+      <!-- Back to 3D Bookshelf Footer Bar -->
+      <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-editorial text-xs text-[#f3efe6]/55">
+        <span>EDITORIAL PRESS ARCHIVE</span>
+        <a href="#trendingHeroSection" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#143327] hover:bg-[#1c4636] border border-[#d4af37]/30 text-[#f7f3ea] transition uppercase tracking-[0.12em]">
+          <span>↑</span>
+          <span>Back to 3D Bookshelf</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-PAGE CREAM WHITE EDITORIAL BLOG READING INTERFACE                -->
+  <!-- ===================================================================== -->
+  <div id="articleModal" class="fixed inset-0 z-50 hidden flex-col bg-[#faf7f2] text-[#1c1b18] transition-opacity duration-300 opacity-0">
+    
+    <!-- Top Reading Progress Line -->
+    <div class="w-full h-[3px] bg-[#ebe4d8] flex-shrink-0">
+      <div id="readingProgressBar" class="h-full bg-[#153328] transition-all duration-150" style="width: 0%;"></div>
+    </div>
+
+    <!-- Sticky Cream-White Editorial Navigation Header -->
+    <header class="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-10 py-3.5 bg-[#faf7f2]/95 backdrop-blur-md border-b border-[#e6dfd3]">
+      <button id="closeModalBtn" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.1em] uppercase transition">
+        <span>←</span>
+        <span>Back</span>
+      </button>
+
+      <div class="hidden md:flex items-center gap-2 font-mono-editorial text-[11px] tracking-[0.14em] uppercase text-[#6e685f]">
+        <span>EDITORIAL PRESS</span>
+        <span>·</span>
+        <span id="modalCategory" class="text-[#153328] font-semibold">ESSAY</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="bookmarkArticleBtn" type="button" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition flex items-center gap-1.5">
+          <span id="bookmarkIcon">☆</span>
+          <span id="bookmarkLabel">Save</span>
+        </button>
+        <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
+          Share
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Fresh Cream-White Reading Page Body -->
+    <div id="modalScrollArea" class="reader-scroll flex-1 overflow-y-auto">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-12">
+
+        <!-- 1. TOP FULL-WIDTH BLOG COVER PICTURE BANNER -->
+        <figure class="mb-8 sm:mb-10">
+          <div id="modalCoverPreview" class="relative w-full h-[240px] sm:h-[340px] lg:h-[400px] rounded-3xl overflow-hidden bg-[#ebe4d8] border border-[#dfd6c5] shadow-md"></div>
+          <figcaption id="modalImageCaption" class="mt-2.5 flex items-center justify-between font-mono-editorial text-[10px] tracking-[0.1em] uppercase text-[#7a7368]">
+            <span>Editorial Cover Plate · Archived Edition</span>
+            <span id="modalDate">OCTOBER 2026</span>
+          </figcaption>
+        </figure>
+
+        <!-- 2. MIDDLE TWO-COLUMN SECTION: LEFT BLOG & CONTENT (4 PARTS) + RIGHT VERTICAL AD RAIL (1 PART) -->
+        <div class="grid grid-cols-1 md:grid-cols-[4fr_1fr] gap-6 lg:gap-8 items-stretch mb-10 sm:mb-12">
+
+          <!-- LEFT: MAIN BLOG POST & OTHER CONTENT (4x WIDTH) -->
+          <article class="min-w-0 rounded-3xl bg-white/75 border border-[#e5ded1] p-6 sm:p-10 shadow-sm">
+            <!-- Article Header Meta & Title -->
+            <div class="mb-7 pb-6 border-b border-[#ebe4d8]">
+              <div class="flex flex-wrap items-center gap-2 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[#153328] font-semibold mb-2.5">
+                <span id="modalAuthor">BY AUTHOR</span>
+              </div>
+              <h1 id="modalTitle" class="font-serif-editorial text-3xl sm:text-5xl font-bold leading-[1.1] tracking-[-0.015em] text-[#161512] mb-3"></h1>
+              <p id="modalSubtitle" class="font-serif-editorial italic text-xl sm:text-2xl text-[#57524a] leading-relaxed"></p>
+            </div>
+
+            <!-- Rich Cream-Paper Article Prose (Supports Inline Images & Word .docx HTML) -->
+            <div id="modalBody" class="editorial-prose text-[18px] sm:text-[19px] leading-[1.85] text-[#262420] font-normal">
+              <!-- Article content & inline figures injected here -->
+            </div>
+
+            <!-- Pull Quote Highlight Box -->
+            <blockquote class="mt-9 p-6 sm:p-7 rounded-2xl bg-[#f3ede2] border-l-4 border-[#153328]">
+              <p id="modalPullQuote" class="font-serif-editorial italic text-xl sm:text-2xl text-[#161512] leading-snug"></p>
+              <footer id="modalPullQuoteAuthor" class="mt-2.5 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[#6b6459]"></footer>
+            </blockquote>
+          </article>
+
+          <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH) -->
+          <aside class="min-w-0 flex flex-col">
+            <div id="sidebarAdSlot" class="md:sticky md:top-6 flex-1 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 flex flex-col justify-between min-h-[340px] md:min-h-[540px]">
+              <div class="flex flex-col items-center gap-1 mb-3 text-center">
+                <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#e6decb] text-[#5e574c]">
+                  Ad · Reserved
+                </span>
+                <span class="font-mono-editorial text-[8px] text-[#8c8477]">Vertical Slot</span>
+              </div>
+
+              <div class="flex-1 rounded-2xl bg-[#faf7f2] border border-[#e3dbcd] p-4 flex flex-col items-center justify-center text-center shadow-inner">
+                <div class="w-10 h-10 rounded-full bg-[#153328]/10 text-[#153328] flex items-center justify-center font-serif-editorial font-bold text-lg mb-3">
+                  ✦
+                </div>
+                <h4 class="font-serif-editorial text-lg font-bold text-[#161512] leading-snug mb-2">
+                  Reserved Ad Space
+                </h4>
+                <p class="text-[11px] text-[#696257] leading-relaxed mb-4">
+                  Vertical placement reserved for sponsor banners or partner promotions.
+                </p>
+                <span class="inline-block px-3 py-1.5 rounded-full bg-[#153328] text-[#faf7f2] font-mono-editorial text-[9px] uppercase tracking-[0.12em]">
+                  Sponsor Slot
+                </span>
+              </div>
+
+              <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">
+                Partner Network
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 3. FULL-WIDTH BOTTOM FOOTER SECTION: SUMMARIES, MORE STORIES & PREV/NEXT -->
+        <footer class="rounded-3xl bg-[#f3ede2] border border-[#e2d9c8] p-6 sm:p-10 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Essay Summary / Key Takeaways -->
+            <div class="lg:col-span-5 bg-[#faf7f2] rounded-2xl border border-[#e5ded1] p-6">
+              <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-3.5">
+                Essay Summary & Key Takeaways
+              </div>
+              <ul id="modalTakeawaysList" class="space-y-3 text-sm text-[#3b3832] leading-relaxed">
+                <!-- Key takeaways injected dynamically -->
+              </ul>
+            </div>
+
+            <!-- More From The Shelf -->
+            <div class="lg:col-span-7 bg-[#faf7f2] rounded-2xl border border-[#e5ded1] p-6">
+              <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#7a7368] mb-4">
+                More From The Shelf
+              </div>
+              <div id="sidebarUpNextList" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Related stories injected dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Previous / Next Essay Bar -->
+          <div class="pt-6 border-t border-[#e0d7c6] flex flex-wrap items-center justify-between gap-4 font-mono-editorial text-xs">
+            <button id="modalPrevArticleBtn" class="px-5 py-2.5 rounded-full bg-[#faf7f2] hover:bg-[#e8e0d0] border border-[#dcd3c2] text-[#1c1b18] transition flex items-center gap-2">
+              <span>←</span>
+              <span>Previous Essay</span>
+            </button>
+            <button id="modalNextArticleBtn" class="px-5 py-2.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] transition flex items-center gap-2">
+              <span>Next Essay</span>
+              <span>→</span>
+            </button>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/lib/supabase-client.js"></script>
+  <script type="module" src="js/blogs.js"></script>
+  <script type="module" src="js/lib/notifications-ui.js"></script>
+
+  <script>
+    /**
+     * =========================================================================
+     * DYNAMIC BACKEND-READY BLOG DATA & TEMPLATE ENGINE
+     * =========================================================================
+     * Designed for seamless integration with any REST/GraphQL/CMS backend.
+     *
+     * Expected Backend Post Schema:
+     * {
+     *   id: string | number,
+     *   slug?: string,
+     *   trendRank?: number,
+     *   isTrending?: boolean,
+     *   isNew?: boolean,
+     *   title: string,
+     *   subtitle?: string,
+     *   author: string,
+     *   publishedAt: string,             // e.g. "JANUARY 14, 2026" or ISO date
+     *   category: string,
+     *   coverImage: string,              // URL from backend storage/CDN
+     *   coverCaption?: string,
+     *   contentHtml?: string,            // Rich HTML converted from Word/CMS in backend
+     *   paragraphs?: string[],           // Optional fallback plain paragraphs
+     *   inlineImages?: Array<{ url: string, caption?: string }>,
+     *   pullQuote?: string,
+     *   takeaways?: string[],
+     *   bookTheme?: {                    // Optional; auto-assigned if omitted by DB
+     *     spineWidth?: number,
+     *     spineBg?: string,
+     *     spineText?: string,
+     *     coverBg?: string,
+     *     coverText?: string,
+     *     artType?: string
+     *   }
+     * }
+     *
+     * Runtime Public API (window.EditorialBlogApp):
+     *   - EditorialBlogApp.setPosts(postsArray)
+     *   - EditorialBlogApp.loadFromEndpoint('/api/posts')
+     *   - EditorialBlogApp.setAdContent(htmlString)
+     *   - EditorialBlogApp.openPostById(postId)
+     */
+
+    const DEFAULT_BOOK_PALETTES = [
+      { spineWidth: 46, spineBg: '#9a958d', spineText: '#23211e', coverBg: '#23211e', coverText: '#f4f2ec', artType: 'bauhaus-grid' },
+      { spineWidth: 64, spineBg: '#1e3996', spineText: '#dbe4ff', coverBg: '#1e3996', coverText: '#f4f7ff', artType: 'cobalt-waves' },
+      { spineWidth: 42, spineBg: '#c9233b', spineText: '#ffe8ec', coverBg: '#c9233b', coverText: '#fff5f7', artType: 'crimson-typography' },
+      { spineWidth: 68, spineBg: '#7b7875', spineText: '#1e1d1b', coverBg: '#3a3836', coverText: '#f5f2eb', artType: 'monolith-circles' },
+      { spineWidth: 60, spineBg: '#2f343b', spineText: '#55c2a6', coverBg: '#2f343b', coverText: '#e9f5f1', artType: 'emerald-isometric' },
+      { spineWidth: 44, spineBg: 'linear-gradient(180deg, #e5b7b4 0%, #c8d5c0 48%, #22251e 49%, #181b15 100%)', spineText: '#1e201b', coverBg: '#20241c', coverText: '#f3e5e2', artType: 'botanical-horizon' },
+      { spineWidth: 62, spineBg: '#1c5a57', spineText: '#e8c47c', coverBg: '#194d4a', coverText: '#f7efe0', artType: 'turkish-marble' },
+      { spineWidth: 50, spineBg: '#b8ad99', spineText: '#2b2721', coverBg: '#3a352c', coverText: '#f4efe6', artType: 'architectural-arch' },
+      { spineWidth: 66, spineBg: '#3e4234', spineText: '#d9d3be', coverBg: '#3e4234', coverText: '#f2ede0', artType: 'compass-optics' },
+      { spineWidth: 58, spineBg: '#323842', spineText: '#cdd5e0', coverBg: '#323842', coverText: '#f0f4fa', artType: 'constellation-nodes' },
+      { spineWidth: 56, spineBg: '#d8c373', spineText: '#292416', coverBg: '#3b3319', coverText: '#f8f2dc', artType: 'ochre-lattice' },
+      { spineWidth: 56, spineBg: '#1c5394', spineText: '#dce9f9', coverBg: '#1c5394', coverText: '#f4f8ff', artType: 'blueprint-draft' },
+      { spineWidth: 46, spineBg: '#232220', spineText: '#d6d1c7', coverBg: '#232220', coverText: '#f2ede4', artType: 'dieter-dial' }
+    ];
+
+    const INITIAL_SEED_POSTS = window.__BLOGS_POSTS__ || [
+      {
+        id: 'letters-to-a-young-builder',
+        trendRank: 1,
+        isTrending: true,
+        title: 'Letters to a Young Builder',
+        subtitle: 'Notes on craft, patience, and enduring software architecture',
+        author: 'CLARA VANCE',
+        publishedAt: 'JANUARY 14, 2026',
+        category: 'CRAFT & SYSTEMS',
+        coverImage: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 1.1 — Clean architectural workspace & modular system schematics'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 1.2 — Minimalist codebase structure designed for decade-long legibility'
+          }
+        ],
+        paragraphs: [
+          'Every lasting system begins not with a grand blueprint, but with a small, honest tool built to solve an immediate friction. When we look back at the tools that survived three decades of computing upheaval, their defining trait is rarely cleverness—it is restraint.',
+          'Young builders often mistake complexity for rigor. Yet the hardest engineering discipline is removing moving parts until the remaining structure feels inevitable. Write code as though the person maintaining it ten years from now is a tired version of yourself.',
+          'Treat every interface, error message, and documentation paragraph as part of the core product. When craft permeates the unseen corners of a project, users sense the care immediately.'
+        ]
+      },
+      {
+        id: 'the-electric-commons',
+        trendRank: 2,
+        isTrending: true,
+        title: 'The Electric Commons',
+        subtitle: 'How open protocols and public infrastructure power modern cities',
+        author: 'MARCUS HOLT',
+        publishedAt: 'FEBRUARY 03, 2026',
+        category: 'INFRASTRUCTURE',
+        coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 2.1 — High-voltage interconnect corridors spanning regional energy grids'
+          }
+        ],
+        paragraphs: [
+          'Beneath every thriving metropolis lies an invisible choreography of grids, conduits, and shared standards. We rarely notice the electrical grid until a storm severs a transmission line—and digital infrastructure operates by the exact same rule.',
+          'When protocols remain open and legible, small independent workshops can innovate alongside global institutions. Closure may yield short-term efficiency, but openness compounds across generations.',
+          'Designing for the commons requires thinking in decades rather than quarters, building foundations sturdy enough for strangers to build upon.'
+        ]
+      },
+      {
+        id: 'crimson-signal',
+        trendRank: 3,
+        isTrending: true,
+        title: 'Anatomies of Print',
+        subtitle: 'Typography, paper grain, and the tactile memory of reading',
+        author: 'ELENA ROSTOVA',
+        publishedAt: 'FEBRUARY 21, 2026',
+        category: 'DESIGN & TYPOGRAPHY',
+        coverImage: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 3.1 — Classic editorial margins and cotton-rag bookbinding proportions'
+          }
+        ],
+        paragraphs: [
+          'A physical book remembers where you paused. Its spine creases slightly at the chapter you reread three times; its paper absorbs the light of the room you sat in. Digital interfaces, by contrast, often feel weightless and forgettable.',
+          'Bringing editorial dignity back to the web does not mean imitating paper blindly—it means honoring proportion, rhythm, and deliberate pacing. Generous margins give an idea room to breathe.',
+          'When typography is set with conviction, even a single paragraph on a screen carries the quiet authority of lead type pressed into cotton rag.'
+        ]
+      },
+      {
+        id: 'the-dream-machine',
+        trendRank: 4,
+        isTrending: true,
+        title: 'The Quiet Machine',
+        subtitle: 'Human-computer symbiosis and tools for augmented thought',
+        author: 'M. MITCHELL WALDROP',
+        publishedAt: 'MARCH 11, 2026',
+        category: 'COMPUTING HISTORY',
+        coverImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 4.1 — Early interactive display loops and symbolic reasoning interfaces'
+          }
+        ],
+        paragraphs: [
+          'Long before personal computers sat on every desk, a small circle of researchers envisioned machines not as automated calculators, but as intimate partners in human reasoning.',
+          'They asked a deceptively simple question: what happens when the feedback loop between a human thought and a visual display shrinks to milliseconds? The answer reshaped science, art, and daily communication.',
+          'Today, as algorithms grow ever more autonomous, preserving human agency inside the loop remains our most urgent design challenge.'
+        ]
+      },
+      {
+        id: 'high-growth-handbook',
+        trendRank: 5,
+        isTrending: true,
+        title: 'Built to Grow',
+        subtitle: 'Organizational clarity when small teams scale into institutions',
+        author: 'ELAD GIL',
+        publishedAt: 'APRIL 02, 2026',
+        category: 'ORGANIZATIONS',
+        coverImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 5.1 — Autonomous studio teams collaborating around written architectural memos'
+          }
+        ],
+        paragraphs: [
+          'Every organization breaks at predictable thresholds: fifteen people, fifty people, two hundred people. What worked through informal hallway conversations suddenly stalls without shared written context.',
+          'The best leaders treat company structure as a living product. They write crisp memos, clarify ownership without bureaucracy, and protect the small autonomous teams where breakthroughs actually happen.',
+          'Growth is never purely mechanical; it is the art of keeping curiosity alive while raising the bar for execution.'
+        ]
+      },
+      {
+        id: 'natural-luxury',
+        trendRank: 6,
+        isTrending: true,
+        title: 'Natural Luxury',
+        subtitle: 'Biomaterials, slow manufacturing, and ecological aesthetics',
+        author: 'KAIJA VANE',
+        publishedAt: 'APRIL 19, 2026',
+        category: 'MATERIAL SCIENCE',
+        coverImage: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 6.1 — Cultivated botanical pigments and regenerative architectural textures'
+          }
+        ],
+        paragraphs: [
+          'For a century, industrial progress meant replacing living materials with synthetic uniformity. Now the frontier has inverted: laboratories are cultivating mycelium leather, algae pigments, and structural timber stronger than steel.',
+          'True luxury in the twenty-first century is defined by provenance and time—objects that age gracefully, repair cleanly, and return harmlessly to the soil.',
+          'When material science collaborates with ecology, aesthetics emerge directly from physical honesty.'
+        ]
+      },
+      {
+        id: 'marbled-synthesis',
+        trendRank: 7,
+        isTrending: true,
+        title: 'The Art of Marbled Synthesis',
+        subtitle: 'Fluid dynamics, emergent patterns, and creative serendipity',
+        author: 'STEPHANIE TULLOCH',
+        publishedAt: 'MAY 08, 2026',
+        category: 'DESIGN & CRAFT',
+        coverImage: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 7.1 — Mineral pigment dispersion and fluid-boundary surface tension'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 7.2 — Archival studio studies pairing geometry with organic intuition'
+          }
+        ],
+        paragraphs: [
+          'In traditional Ebru paper marbling, mineral pigments float delicately atop thickened water. A single sweep of a horsehair brush transforms chaotic droplets into symmetrical, feather-like plumes that can never be duplicated twice.',
+          'Creative breakthroughs in research and writing follow a remarkably similar physics. You gather disparate observations—a historical footnote, a mathematical proof, an architectural sketch—and suspend them in a shared medium until unexpected currents connect them.',
+          'When we allow structure and spontaneity to coexist, the resulting work carries both deliberate geometry and living warmth.'
+        ]
+      },
+      {
+        id: 'where-is-my-flying-car',
+        trendRank: 8,
+        isTrending: true,
+        title: 'Maintenance Of Everything',
+        subtitle: 'Why stewardship and repair matter more than endless novelty',
+        author: 'J. STORRS HALL',
+        publishedAt: 'MAY 27, 2026',
+        category: 'TECHNOLOGY & SOCIETY',
+        coverImage: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 8.1 — Precision structural inspection and long-horizon civic stewardship'
+          }
+        ],
+        paragraphs: [
+          'Our culture celebrates the ribbon-cutting ceremony while ignoring the quiet heroism of Tuesday morning maintenance. Yet civilizations stand or fall on how faithfully they tend what already exists.',
+          'From suspension bridges to open-source cryptographic libraries, the invisible labor of inspection, refactoring, and care prevents silent decay.',
+          'To become a serious builder is to fall in love with stewardship—to take pride in leaving every foundation stronger than you found it.'
+        ]
+      },
+      {
+        id: 'the-scout-mindset',
+        trendRank: 9,
+        isTrending: true,
+        title: 'The Scout Mindset',
+        subtitle: 'Why some people see things clearly and others do not',
+        author: 'JULIA GALEF',
+        publishedAt: 'JUNE 14, 2026',
+        category: 'EPISTEMOLOGY',
+        coverImage: 'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1502920514313-52581002a659?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 9.1 — Topographic cartography and calibration under uncertainty'
+          }
+        ],
+        paragraphs: [
+          'Most of our reasoning resembles a soldier defending a fortress: we marshal arguments to protect beliefs we already identify with, treating counter-evidence as an enemy ambush.',
+          'A scout, by contrast, rides out ahead of the camp simply to map the terrain as it actually is. Discovering an obstacle isn’t a defeat for the scout; it is the entire purpose of the journey.',
+          'Cultivating scout habits—saying “I might be wrong” out loud, rewarding updates, and separating identity from hypothesis—unlocks rare intellectual clarity.'
+        ]
+      },
+      {
+        id: 'working-in-public',
+        trendRank: 10,
+        isTrending: true,
+        title: 'Working in Public',
+        subtitle: 'The making and maintenance of open digital communities',
+        author: 'NADIA EGHBAL',
+        publishedAt: 'JULY 01, 2026',
+        category: 'DIGITAL CULTURE',
+        coverImage: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 10.1 — Open-source maintainer networks and distributed collaboration'
+          }
+        ],
+        paragraphs: [
+          'Over the past decade, digital creation shifted from sprawling anonymous collectives to solo creators maintaining high-leverage projects in full view of the world.',
+          'Publishing unfinished notes, prototypes, and essays invites serendipitous collaborators who resonate with your exact wavelength. Your public archive becomes a beacon.',
+          'The secret to sustaining public work is setting clear boundaries—sharing generously without letting external noise dictate your internal compass.'
+        ]
+      },
+      {
+        id: 'poor-charlies-almanack',
+        trendRank: 11,
+        isTrending: true,
+        isNew: true,
+        title: 'Mental Models & Lattices',
+        subtitle: 'Multidisciplinary wisdom across physics, economics, and biology',
+        author: 'PETER D. KAUFMAN',
+        publishedAt: 'JULY 22, 2026',
+        category: 'DECISION MAKING',
+        coverImage: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 11.1 — Cross-disciplinary reading rooms and interconnected mental lattices'
+          }
+        ],
+        paragraphs: [
+          'To a person with only a hammer, every problem looks like a nail. Relying on a single academic discipline guarantees blind spots whenever reality refuses to stay inside departmental borders.',
+          'By mastering the big ideas from physics, evolutionary biology, psychology, and accounting, you weave a mental latticework where new facts hang naturally in place.',
+          'Inversion—asking what would guarantee failure before chasing success—remains one of the sharpest tools in that kit.'
+        ]
+      },
+      {
+        id: 'pieces-of-the-action',
+        trendRank: 12,
+        isTrending: true,
+        isNew: true,
+        title: 'Pieces of the Action',
+        subtitle: 'Wartime science, invention, and the art of institution building',
+        author: 'VANNEVAR BUSH',
+        publishedAt: 'AUGUST 09, 2026',
+        category: 'SCIENCE POLICY',
+        coverImage: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 12.1 — Applied laboratory instrumentation and rapid experimental prototyping'
+          }
+        ],
+        paragraphs: [
+          'Great breakthroughs rarely happen because a committee wrote a five-year plan. They happen when someone with deep technical intuition clears away red tape and trusts small groups of obsessive builders.',
+          'Whether designing early analog differential analyzers or coordinating national research laboratories, the principle holds: pair clear missions with radical autonomy.',
+          'Optimism is not naivety; it is the practical conviction that difficult problems yield to disciplined experimentation.'
+        ]
+      },
+      {
+        id: 'time-of-design',
+        trendRank: 13,
+        isTrending: true,
+        isNew: true,
+        title: 'Time of Quiet Objects',
+        subtitle: 'Minimalist industrial design and calm technology',
+        author: 'DIETER & STUDIO',
+        publishedAt: 'AUGUST 28, 2026',
+        category: 'INDUSTRIAL DESIGN',
+        coverImage: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=85',
+        inlineImages: [
+          {
+            url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=85',
+            caption: 'FIG 13.1 — Tactile analog dials and calm industrial ergonomics'
+          }
+        ],
+        paragraphs: [
+          'Good design is as little design as possible. Less, but better—because it concentrates on the essential aspects, and the products are not burdened with non-essentials.',
+          'Our daily environments are saturated with notifications demanding fragmented attention. Quiet objects recede politely until needed, honoring human stillness.',
+          'Back to purity, back to simplicity: every line should justify its existence.'
+        ]
+      }
+    ];
+
+    /**
+     * Normalizes raw database records into uniform book/blog objects so backend entries
+     * never need manual styling fields unless desired.
+     */
+    function normalizePostRecord(rawPost, index) {
+      const palette = DEFAULT_BOOK_PALETTES[index % DEFAULT_BOOK_PALETTES.length];
+      const theme = rawPost.bookTheme || {};
+      const paragraphs = Array.isArray(rawPost.paragraphs) && rawPost.paragraphs.length
+        ? rawPost.paragraphs
+        : (rawPost.excerpt ? [rawPost.excerpt] : ['']);
+
+      return {
+        id: String(rawPost.id ?? `post-${index + 1}`),
+        slug: rawPost.slug || String(rawPost.id ?? `post-${index + 1}`),
+        trendRank: Number(rawPost.trendRank ?? index + 1),
+        isTrending: rawPost.isTrending !== undefined ? Boolean(rawPost.isTrending) : true,
+        isNew: rawPost.isNew !== undefined ? Boolean(rawPost.isNew) : false,
+        title: rawPost.title || 'Untitled Essay',
+        subtitle: rawPost.subtitle || '',
+        author: (rawPost.author || 'EDITORIAL DESK').toUpperCase(),
+        date: (rawPost.publishedAt || rawPost.date || '').toUpperCase(),
+        category: (rawPost.category || 'ESSAY').toUpperCase(),
+        coverImage: rawPost.coverImage || '',
+        coverCaption: rawPost.coverCaption || 'Editorial Cover Plate · Archived Edition',
+        contentHtml: rawPost.contentHtml || '',
+        paragraphs,
+        inlineImages: Array.isArray(rawPost.inlineImages) ? rawPost.inlineImages : [],
+        pullQuote: rawPost.pullQuote || '',
+        takeaways: Array.isArray(rawPost.takeaways) ? rawPost.takeaways : [],
+        spineWidth: Number(theme.spineWidth ?? rawPost.spineWidth ?? palette.spineWidth),
+        spineBg: theme.spineBg ?? rawPost.spineBg ?? palette.spineBg,
+        spineText: theme.spineText ?? rawPost.spineText ?? palette.spineText,
+        coverBg: theme.coverBg ?? rawPost.coverBg ?? palette.coverBg,
+        coverText: theme.coverText ?? rawPost.coverText ?? palette.coverText,
+        artType: theme.artType ?? rawPost.artType ?? palette.artType
+      };
+    }
+
+    let BOOKS = INITIAL_SEED_POSTS.map((post, idx) => normalizePostRecord(post, idx));
+    window.__BLOGS_BOOKS_REF = BOOKS;
+
+    /**
+     * Generates bespoke editorial SVG cover artwork for each book
+     */
+    function generateCoverArtSVG(artType, bg, fg) {
+      switch (artType) {
+        case 'turkish-marble':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+              <defs>
+                <radialGradient id="marbleGlow" cx="45%" cy="55%" r="65%">
+                  <stop offset="0%" stop-color="#e5b45b" stop-opacity="0.95"/>
+                  <stop offset="38%" stop-color="#287c76" stop-opacity="0.9"/>
+                  <stop offset="75%" stop-color="#174744" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#102e2c" stop-opacity="1"/>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="440" fill="url(#marbleGlow)"/>
+              <g fill="none" stroke-linecap="round">
+                <path d="M20,420 C65,310 15,210 115,120 C175,65 245,145 215,245 C190,325 255,375 285,430" stroke="#123634" stroke-width="26" opacity="0.85"/>
+                <path d="M35,430 C85,300 45,195 130,115 C185,65 235,155 200,255 C175,330 235,385 265,435" stroke="#2c847d" stroke-width="18" opacity="0.9"/>
+                <path d="M55,435 C105,295 70,190 142,120 C190,72 225,165 188,265 C160,340 215,390 245,435" stroke="#d99b43" stroke-width="11" opacity="0.92"/>
+                <path d="M75,435 C120,295 92,195 150,132 C188,90 212,175 176,272 C148,348 195,395 220,435" stroke="#f3d48c" stroke-width="5.5" opacity="0.95"/>
+                <path d="M95,435 C132,300 112,205 156,148 C184,112 198,185 165,280 C138,355 178,400 198,435" stroke="#9b4a2c" stroke-width="6" opacity="0.8"/>
+                <path d="M-10,270 C50,240 85,150 145,155 C205,160 235,245 310,220" stroke="#246c67" stroke-width="16" opacity="0.72"/>
+                <path d="M-10,285 C55,255 90,168 148,172 C202,176 232,260 310,238" stroke="#e4b35a" stroke-width="6" opacity="0.78"/>
+                <path d="M-10,330 C65,300 105,215 152,220 C198,225 225,305 310,290" stroke="#153e3b" stroke-width="14" opacity="0.8"/>
+                <path d="M-10,344 C68,315 108,232 154,236 C196,240 222,318 310,304" stroke="#f1cf82" stroke-width="4.5" opacity="0.85"/>
+                <path d="M148,95 Q152,260 144,435" stroke="#f7e3b2" stroke-width="2.5" opacity="0.75"/>
+                <path d="M135,110 Q118,265 104,435" stroke="#d58f38" stroke-width="3" opacity="0.7"/>
+                <path d="M164,115 Q182,270 196,435" stroke="#2f8e86" stroke-width="4" opacity="0.75"/>
+              </g>
+              <rect y="290" width="300" height="150" fill="url(#bottomShade)" opacity="0.55"/>
+              <defs>
+                <linearGradient id="bottomShade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0f2927" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#0b1f1e" stop-opacity="0.9"/>
+                </linearGradient>
+              </defs>
+            </svg>`;
+        case 'cobalt-waves':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#1e3996"/>
+              <g stroke="#5c82ff" stroke-width="1.5" fill="none" opacity="0.55">
+                ${Array.from({ length: 18 }, (_, i) => `<path d="M-20,${90 + i * 16} Q75,${55 + i * 16} 150,${90 + i * 16} T320,${90 + i * 16}" />`).join('')}
+              </g>
+              <circle cx="150" cy="215" r="68" fill="#dbe4ff" opacity="0.14"/>
+              <circle cx="150" cy="215" r="42" stroke="#dbe4ff" stroke-width="1.5" fill="none"/>
+            </svg>`;
+        case 'crimson-typography':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#c9233b"/>
+              <rect x="28" y="32" width="244" height="376" fill="none" stroke="#ffd6dd" stroke-width="1" opacity="0.4"/>
+              <circle cx="150" cy="210" r="82" fill="#9c1428"/>
+              <path d="M95,265 L150,135 L205,265 Z" fill="none" stroke="#ffe8ec" stroke-width="2"/>
+              <line x1="80" y1="210" x2="220" y2="210" stroke="#ffe8ec" stroke-width="1.2" opacity="0.7"/>
+            </svg>`;
+        case 'bauhaus-grid':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#9a958d"/>
+              <rect x="35" y="95" width="110" height="110" fill="#23211e" opacity="0.85"/>
+              <circle cx="200" cy="150" r="55" fill="#e6dfd3" opacity="0.8"/>
+              <rect x="35" y="220" width="220" height="45" fill="#c85a32" opacity="0.85"/>
+              <line x1="35" y1="80" x2="255" y2="80" stroke="#23211e" stroke-width="2"/>
+            </svg>`;
+        case 'monolith-circles':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#7b7875"/>
+              <circle cx="150" cy="195" r="95" fill="none" stroke="#f5f2eb" stroke-width="1.5" opacity="0.45"/>
+              <circle cx="150" cy="195" r="65" fill="none" stroke="#f5f2eb" stroke-width="1.5" opacity="0.65"/>
+              <circle cx="150" cy="195" r="35" fill="#22201e"/>
+            </svg>`;
+        case 'emerald-isometric':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#2f343b"/>
+              <g stroke="#55c2a6" stroke-width="1.5" fill="none" opacity="0.75">
+                <polygon points="150,95 230,140 150,185 70,140"/>
+                <polygon points="150,135 230,180 150,225 70,180"/>
+                <polygon points="150,175 230,220 150,265 70,220"/>
+                <line x1="150" y1="95" x2="150" y2="265"/>
+              </g>
+            </svg>`;
+        case 'botanical-horizon':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e5b7b4"/>
+                  <stop offset="100%" stop-color="#c8d5c0"/>
+                </linearGradient>
+              </defs>
+              <rect width="300" height="215" fill="url(#skyGrad)"/>
+              <rect y="215" width="300" height="225" fill="#1b1e17"/>
+              <circle cx="150" cy="215" r="46" fill="#f5e6d8" opacity="0.85"/>
+              <path d="M40,215 Q150,175 260,215" fill="none" stroke="#394432" stroke-width="3"/>
+            </svg>`;
+        case 'architectural-arch':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#b8ad99"/>
+              <path d="M70,310 L70,175 A80,80 0 0,1 230,175 L230,310 Z" fill="#2b2721" opacity="0.88"/>
+              <path d="M105,310 L105,180 A45,45 0 0,1 195,180 L195,310 Z" fill="#dfd5c2"/>
+            </svg>`;
+        case 'compass-optics':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#3e4234"/>
+              <circle cx="150" cy="195" r="88" stroke="#d9d3be" stroke-width="1.2" fill="none" opacity="0.5"/>
+              <line x1="150" y1="85" x2="150" y2="305" stroke="#d9d3be" stroke-width="1" opacity="0.45"/>
+              <line x1="40" y1="195" x2="260" y2="195" stroke="#d9d3be" stroke-width="1" opacity="0.45"/>
+              <polygon points="150,120 166,195 150,270 134,195" fill="#d9d3be" opacity="0.8"/>
+            </svg>`;
+        case 'constellation-nodes':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#323842"/>
+              <g stroke="#8da2c0" stroke-width="1.2" opacity="0.55">
+                <line x1="75" y1="125" x2="165" y2="105"/>
+                <line x1="165" y1="105" x2="225" y2="175"/>
+                <line x1="225" y1="175" x2="145" y2="245"/>
+                <line x1="145" y1="245" x2="75" y2="125"/>
+                <line x1="165" y1="105" x2="145" y2="245"/>
+              </g>
+              <circle cx="75" cy="125" r="6" fill="#f0f4fa"/>
+              <circle cx="165" cy="105" r="8" fill="#7aa2f7"/>
+              <circle cx="225" cy="175" r="6" fill="#f0f4fa"/>
+              <circle cx="145" cy="245" r="7" fill="#f0f4fa"/>
+            </svg>`;
+        case 'ochre-lattice':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#d8c373"/>
+              <g stroke="#292416" stroke-width="1.5" opacity="0.72">
+                ${Array.from({ length: 7 }, (_, i) => `<line x1="${45 + i * 35}" y1="85" x2="${45 + i * 35}" y2="285"/>`).join('')}
+                ${Array.from({ length: 6 }, (_, i) => `<line x1="45" y1="${85 + i * 40}" x2="255" y2="${85 + i * 40}"/>`).join('')}
+              </g>
+              <rect x="115" y="165" width="70" height="80" fill="#292416"/>
+            </svg>`;
+        case 'blueprint-draft':
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#1c5394"/>
+              <rect x="36" y="75" width="228" height="205" fill="none" stroke="#dce9f9" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65"/>
+              <circle cx="150" cy="178" r="62" fill="none" stroke="#dce9f9" stroke-width="1.5"/>
+              <line x1="36" y1="178" x2="264" y2="178" stroke="#dce9f9" stroke-width="1" opacity="0.6"/>
+              <line x1="150" y1="75" x2="150" y2="280" stroke="#dce9f9" stroke-width="1" opacity="0.6"/>
+            </svg>`;
+        default: // dieter-dial
+          return `
+            <svg viewBox="0 0 300 440" shape-rendering="geometricPrecision" class="w-full h-full">
+              <rect width="300" height="440" fill="#232220"/>
+              <circle cx="150" cy="185" r="76" fill="#2e2d2a" stroke="#d6d1c7" stroke-width="1.5"/>
+              <circle cx="150" cy="185" r="8" fill="#d95b38"/>
+              <line x1="150" y1="185" x2="195" y2="140" stroke="#f2ede4" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`;
+      }
+    }
+
+    /**
+     * Infinite Loop Configuration:
+     * We render 5 contiguous copies of BOOKS (total = 65 slots) and keep the active virtual index
+     * centered in the middle copy (index range [2*N .. 3*N - 1]). Whenever the user navigates past
+     * either boundary of the middle copy, we silently rebase the virtual index back into the middle
+     * copy without CSS transition so there is NEVER any empty space on either side.
+     */
+    const COPIES = 5;
+    const CENTER_COPY = 2;
+    let N = BOOKS.length;
+
+    const state = {
+      virtualIndex: CENTER_COPY * N + Math.min(6, Math.max(0, N - 1)),
+      isOpen: true,                      // Start with the center book flipped open
+      panOffset: 0,
+      isDragging: false,
+      dragStartX: 0,
+      dragStartPan: 0,
+      dragMoved: false,
+      lastDisplayedBookIdx: -1
+    };
+
+    // DOM Elements
+    const shelfViewport = document.getElementById('shelfViewport');
+    const shelfTrack = document.getElementById('shelfTrack');
+    const selectedBookTitle = document.getElementById('selectedBookTitle');
+    const selectedTrendBadge = document.getElementById('selectedTrendBadge');
+    const selectedTrendRank = document.getElementById('selectedTrendRank');
+    const readOpenBookBtn = document.getElementById('readOpenBookBtn');
+    const prevBookBtn = document.getElementById('prevBookBtn');
+    const nextBookBtn = document.getElementById('nextBookBtn');
+    const bookSearchInput = document.getElementById('bookSearchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchStatusHint = document.getElementById('searchStatusHint');
+    const remainingBlogsGrid = document.getElementById('remainingBlogsGrid');
+    const gridCategoryFilters = document.getElementById('gridCategoryFilters');
+    const gridEmptyState = document.getElementById('gridEmptyState');
+    const resetGridFiltersBtn = document.getElementById('resetGridFiltersBtn');
+
+    let activeGridCategory = 'ALL';
+
+    // Modal Elements
+    const articleModal = document.getElementById('articleModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalDate = document.getElementById('modalDate');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalAuthor = document.getElementById('modalAuthor');
+    const modalBody = document.getElementById('modalBody');
+    const modalCoverPreview = document.getElementById('modalCoverPreview');
+    const modalImageCaption = document.getElementById('modalImageCaption');
+    const modalPullQuote = document.getElementById('modalPullQuote');
+    const modalPullQuoteAuthor = document.getElementById('modalPullQuoteAuthor');
+    const modalTakeawaysList = document.getElementById('modalTakeawaysList');
+    const sidebarUpNextList = document.getElementById('sidebarUpNextList');
+    const sidebarAdSlot = document.getElementById('sidebarAdSlot');
+    const readingProgressBar = document.getElementById('readingProgressBar');
+    const bookmarkArticleBtn = document.getElementById('bookmarkArticleBtn');
+    const bookmarkIcon = document.getElementById('bookmarkIcon');
+    const bookmarkLabel = document.getElementById('bookmarkLabel');
+    const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
+    const modalPrevArticleBtn = document.getElementById('modalPrevArticleBtn');
+    const modalNextArticleBtn = document.getElementById('modalNextArticleBtn');
+    const modalScrollArea = document.getElementById('modalScrollArea');
+
+    const savedArticleIds = new Set();
+    let currentReadingIdx = 0;
+
+    function getTrendingBooks() {
+      const trending = BOOKS.filter(b => b.isTrending);
+      return trending.length > 0 ? trending : BOOKS;
+    }
+
+    function getRealIndex(vIdx = state.virtualIndex) {
+      if (N === 0) return 0;
+      return ((vIdx % N) + N) % N;
+    }
+
+    function getBookDimensions() {
+      const isMobile = window.innerWidth < 640;
+      const isTablet = window.innerWidth >= 640 && window.innerWidth < 1024;
+      // Ensure even integer dimensions so half-widths never create subpixel 3D raster blur
+      const bookHeight = isMobile ? 300 : isTablet ? 356 : 396;
+      const coverWidth = isMobile ? 204 : isTablet ? 242 : 268;
+      const spineScale = isMobile ? 0.78 : isTablet ? 0.9 : 1;
+      return { bookHeight, coverWidth, spineScale };
+    }
+
+    function getEvenSpineWidth(baseWidth, scale) {
+      const raw = Math.round(baseWidth * scale);
+      return raw % 2 === 0 ? raw : raw + 1;
+    }
+
+    let normalizeTimer = null;
+    const svgFallbackCache = new Map();
+
+    function getEncodedFallbackSVG(artType, coverBg, coverText) {
+      const key = `${artType}|${coverBg}|${coverText}`;
+      if (!svgFallbackCache.has(key)) {
+        svgFallbackCache.set(key, encodeURIComponent(generateCoverArtSVG(artType, coverBg, coverText)));
+      }
+      return svgFallbackCache.get(key);
+    }
+
+    /**
+     * Computes exact horizontal pan offset (px) so `targetVIdx` sits dead-center in the viewport.
+     */
+    function computeCenteredPanOffset(targetVIdx, isOpenState) {
+      const dims = getBookDimensions();
+      const viewportHalf = Math.round(shelfViewport.clientWidth / 2);
+
+      let leftOffset = 0;
+      for (let i = 0; i < targetVIdx; i++) {
+        const rIdx = i % N;
+        leftOffset += getEvenSpineWidth(BOOKS[rIdx].spineWidth, dims.spineScale) + 6;
+      }
+
+      const activeRIdx = targetVIdx % N;
+      const activeTotalW = isOpenState
+        ? dims.coverWidth + 36
+        : getEvenSpineWidth(BOOKS[activeRIdx].spineWidth, dims.spineScale) + 6;
+
+      return Math.round(viewportHalf - (leftOffset + activeTotalW / 2));
+    }
+
+    /**
+     * Applies horizontal translation to the 3D shelf track with optional smooth transition.
+     */
+    function applyTrackTransform(animate = true) {
+      shelfTrack.style.transition = animate
+        ? 'transform 0.56s cubic-bezier(0.16, 1, 0.3, 1)'
+        : 'none';
+      shelfTrack.style.transform = `translate3d(${Math.round(state.panOffset)}px, 0, 0)`;
+    }
+
+    /**
+     * Silently rebases `state.virtualIndex` back into the center copy [2*N .. 3*N - 1]
+     * so users can scroll infinitely left or right with zero empty gaps or visual jumps.
+     */
+    function normalizeVirtualIndexIfNeeded() {
+      const minCenter = CENTER_COPY * N;
+      const maxCenter = (CENTER_COPY + 1) * N - 1;
+      if (state.virtualIndex >= minCenter && state.virtualIndex <= maxCenter) {
+        return;
+      }
+
+      const realIdx = getRealIndex(state.virtualIndex);
+      state.virtualIndex = CENTER_COPY * N + realIdx;
+      updateBookshelfUI(false);
+    }
+
+    // Rebase immediately when the track's CSS transform transition finishes
+    shelfTrack.addEventListener('transitionend', (e) => {
+      if (e.target === shelfTrack && e.propertyName === 'transform' && !state.isDragging) {
+        clearTimeout(normalizeTimer);
+        normalizeVirtualIndexIfNeeded();
+      }
+    });
+
+    /**
+     * Crossfades the single centered overhead title & toggles the trending badge based on open state.
+     */
+    function updateOverheadTitle() {
+      const realIdx = getRealIndex();
+      const book = BOOKS[realIdx];
+      if (!book) return;
+
+      // Hide the trending header badge when a book is opened so only the title is visible at the top
+      if (selectedTrendBadge) {
+        selectedTrendBadge.classList.toggle('hidden', state.isOpen);
+      }
+
+      if (state.lastDisplayedBookIdx === realIdx) return;
+      state.lastDisplayedBookIdx = realIdx;
+
+      selectedBookTitle.classList.add('is-switching');
+      setTimeout(() => {
+        selectedTrendRank.textContent = `Trending #${String(realIdx + 1).padStart(2, '0')}`;
+        selectedBookTitle.textContent = book.title;
+        selectedBookTitle.classList.remove('is-switching');
+      }, 110);
+    }
+
+    /**
+     * Builds the markup for a book's 3D front cover with lazy/eager image prioritization.
+     */
+    function buildBlogCoverMarkup(book, realIdx, isNearCenter = false) {
+      const fallbackSvg = getEncodedFallbackSVG(book.artType, book.coverBg, book.coverText);
+      const loadingAttr = isNearCenter ? 'eager' : 'lazy';
+      const priorityAttr = isNearCenter ? 'fetchpriority="high"' : '';
+      return `
+        <div class="cover-hinge"></div>
+        <img
+          src="${book.coverImage}"
+          alt="${book.title}"
+          loading="${loadingAttr}"
+          decoding="async"
+          ${priorityAttr}
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';"
+          class="blog-cover-img absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/45 pointer-events-none"></div>
+        <div class="relative z-10 p-4 flex items-center justify-between">
+          <span class="px-2 py-0.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 font-mono-editorial text-[9px] tracking-[0.14em] uppercase text-amber-300">
+            #${String(realIdx + 1).padStart(2, '0')} Trending
+          </span>
+          <span class="font-mono-editorial text-[9px] tracking-[0.12em] uppercase text-white/75">
+            ${book.category.split(' ')[0]}
+          </span>
+        </div>
+        <div class="relative z-10 p-4 pt-8 text-left">
+          <div class="font-mono-editorial text-[9px] tracking-[0.14em] uppercase text-white/70 mb-1">
+            ${book.author}
+          </div>
+          <h3 class="font-serif-editorial text-xl sm:text-2xl font-bold leading-tight text-white drop-shadow">
+            ${book.title}
+          </h3>
+        </div>
+      `;
+    }
+
+    /**
+     * Renders all 5 copies of the 3D hardcover volumes into the infinite bookshelf track.
+     */
+    function buildBookshelf() {
+      const dims = getBookDimensions();
+      const fragment = document.createDocumentFragment();
+
+      const totalSlots = COPIES * N;
+      for (let vIdx = 0; vIdx < totalSlots; vIdx++) {
+        const realIdx = vIdx % N;
+        const book = BOOKS[realIdx];
+        const spineW = getEvenSpineWidth(book.spineWidth, dims.spineScale);
+        const isNearCenter = Math.abs(vIdx - state.virtualIndex) <= 3;
+
+        const slot = document.createElement('div');
+        slot.className = 'book-slot';
+        slot.dataset.vindex = String(vIdx);
+        slot.dataset.rindex = String(realIdx);
+        slot.style.setProperty('--book-h', `${dims.bookHeight}px`);
+        slot.style.setProperty('--spine-w', `${spineW}px`);
+        slot.style.setProperty('--cover-w', `${dims.coverWidth}px`);
+
+        const spineBgStyle = book.spineBg.startsWith('linear-gradient')
+          ? `background: ${book.spineBg};`
+          : `background-color: ${book.spineBg};`;
+
+        const coverMarkup = buildBlogCoverMarkup(book, realIdx, isNearCenter);
+
+        slot.innerHTML = `
+          <div class="book-3d">
+            <!-- SPINE -->
+            <div class="book-face book-spine" style="${spineBgStyle} color: ${book.spineText};">
+              <div class="book-texture"></div>
+              <div class="spine-hinge"></div>
+              <span class="font-mono-editorial text-[9px] tracking-[0.14em] opacity-75">
+                ${String(realIdx + 1).padStart(2, '0')}
+              </span>
+              <span class="spine-vertical-text font-serif-editorial text-sm sm:text-base font-semibold tracking-wide truncate max-h-[68%]">
+                ${book.title}
+              </span>
+              <span class="w-1.5 h-1.5 rounded-full opacity-60" style="background-color: ${book.spineText};"></span>
+            </div>
+
+            <!-- 3D FRONT COVER -->
+            <div class="book-face book-front" style="background-color: ${book.coverBg}; color: ${book.coverText};">
+              ${coverMarkup}
+            </div>
+
+            <!-- BACK COVER -->
+            <div class="book-face book-back" style="background-color: ${book.coverBg};"></div>
+
+            <!-- PAGE EDGES -->
+            <div class="book-face book-pages"></div>
+            <div class="book-face book-top-pages"></div>
+          </div>
+        `;
+
+        slot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (state.dragMoved) return;
+
+          clearTimeout(normalizeTimer);
+          if (vIdx === state.virtualIndex) {
+            if (state.isOpen) {
+              openArticleModal(realIdx);
+            } else {
+              state.isOpen = true;
+              updateBookshelfUI(true);
+            }
+          } else {
+            state.virtualIndex = vIdx;
+            state.isOpen = true;
+            updateBookshelfUI(true);
+            normalizeTimer = setTimeout(() => {
+              normalizeVirtualIndexIfNeeded();
+            }, 600);
+          }
+        });
+
+        fragment.appendChild(slot);
+      }
+
+      shelfTrack.innerHTML = '';
+      shelfTrack.appendChild(fragment);
+    }
+
+    /**
+     * Synchronizes open/closed states, centering transform, and overhead title without layer flicker.
+     */
+    function updateBookshelfUI(animate = true) {
+      const slots = shelfTrack.children;
+      for (let i = 0; i < slots.length; i++) {
+        const slot = slots[i];
+        const vIdx = Number(slot.dataset.vindex);
+        const isCurrentOpen = vIdx === state.virtualIndex && state.isOpen;
+        slot.classList.toggle('is-open', isCurrentOpen);
+      }
+
+      state.panOffset = computeCenteredPanOffset(state.virtualIndex, state.isOpen);
+      applyTrackTransform(animate);
+      updateOverheadTitle();
+    }
+
+    /**
+     * Steps forward or backward by `step` books in the infinite carousel.
+     */
+    function navigateBooks(step) {
+      clearTimeout(normalizeTimer);
+      normalizeVirtualIndexIfNeeded();
+      state.virtualIndex += step;
+      state.isOpen = true;
+      updateBookshelfUI(true);
+      normalizeTimer = setTimeout(() => {
+        normalizeVirtualIndexIfNeeded();
+      }, 600);
+    }
+
+    /**
+     * Renders category filter pills for the lower Royal Green archive section.
+     */
+    function renderCategoryFilters() {
+      const categories = ['ALL', ...new Set(BOOKS.map(b => b.category))];
+      gridCategoryFilters.innerHTML = categories.map(cat => {
+        const isActive = cat === activeGridCategory;
+        return `
+          <button
+            type="button"
+            data-cat="${cat}"
+            class="grid-cat-pill px-3.5 py-1.5 rounded-full font-mono-editorial text-[10px] tracking-[0.12em] uppercase transition ${
+              isActive
+                ? 'bg-[#d4af37] text-[#081510] font-semibold shadow'
+                : 'bg-[#122b22] text-[#f3efe6]/75 hover:bg-[#193b2f] border border-[#d4af37]/20'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      gridCategoryFilters.querySelectorAll('.grid-cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeGridCategory = btn.dataset.cat;
+          renderCategoryFilters();
+          renderRemainingBlogsGrid(bookSearchInput.value);
+        });
+      });
+    }
+
+    /**
+     * Renders the 4-column centered editorial cards in the lower Royal Green section.
+     */
+    function renderRemainingBlogsGrid(rawQuery = '') {
+      const query = rawQuery.trim().toLowerCase();
+
+      const filtered = BOOKS.map((book, idx) => ({ book, idx })).filter(({ book }) => {
+        const matchesCat = activeGridCategory === 'ALL' || book.category === activeGridCategory;
+        const matchesQuery = !query ||
+          book.title.toLowerCase().includes(query) ||
+          book.author.toLowerCase().includes(query) ||
+          book.category.toLowerCase().includes(query) ||
+          book.subtitle.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        remainingBlogsGrid.innerHTML = '';
+        gridEmptyState.classList.remove('hidden');
+        return;
+      }
+
+      gridEmptyState.classList.add('hidden');
+      const cardsMarkup = [];
+      filtered.forEach(({ book, idx }, listPos) => {
+        const fallbackSvg = getEncodedFallbackSVG(book.artType, book.coverBg, book.coverText);
+        const isNew = Boolean(book.isNew);
+
+        cardsMarkup.push(`
+          <article data-grid-idx="${idx}" class="editorial-grid-card group cursor-pointer flex flex-col items-center text-center">
+            <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[#122b22] border border-[#d4af37]/25 shadow-lg mb-4">
+              <img
+                src="${book.coverImage}"
+                alt="${book.title}"
+                loading="lazy"
+                decoding="async"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';"
+                class="w-full h-full object-cover"
+              />
+              ${isNew ? `
+                <span class="absolute top-3 right-3 w-10 h-10 rounded-full bg-[#d4af37] text-[#081510] font-mono-editorial text-[10px] font-bold uppercase flex items-center justify-center shadow-md">
+                  New!
+                </span>
+              ` : ''}
+            </div>
+
+            <span class="font-mono-editorial text-[10px] tracking-[0.14em] uppercase text-[#d4af37]/85 mb-1">
+              ${book.category}
+            </span>
+
+            <h3 class="font-serif-editorial text-xl font-bold text-[#f7f3ea] group-hover:text-[#e5c76b] transition leading-snug mb-1.5">
+              ${book.title}
+            </h3>
+
+            <div class="text-[#d4af37] text-xs tracking-widest mb-1" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+
+            <p class="font-mono-editorial text-[10px] tracking-[0.08em] text-[#f3efe6]/55 uppercase">
+              ${book.author} · ${book.date.split(',')[0]}
+            </p>
+          </article>
+        `);
+
+        // Insert a full-width reserved advertisement banner right after the 6th blog card
+        if (listPos === 5) {
+          cardsMarkup.push(`
+            <div id="gridInlineAdSlot" data-grid-ad-slot="true" class="col-span-1 sm:col-span-2 lg:col-span-4 my-2 rounded-2xl bg-[#0e261d]/90 border border-dashed border-[#d4af37]/40 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+              <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                <div class="w-12 h-12 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[#e5c76b] flex items-center justify-center font-serif-editorial font-bold text-xl flex-shrink-0">
+                  ✦
+                </div>
+                <div>
+                  <div class="inline-flex items-center gap-2 mb-1.5">
+                    <span class="font-mono-editorial text-[9px] tracking-[0.16em] uppercase px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 text-[#e5c76b] border border-[#d4af37]/25">
+                      Advertisement · Reserved
+                    </span>
+                    <span class="font-mono-editorial text-[9px] tracking-[0.12em] uppercase text-[#f3efe6]/45">
+                      Leaderboard Banner Slot
+                    </span>
+                  </div>
+                  <h4 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#f7f3ea] leading-snug">
+                    Reserved Sponsor & Partner Placement
+                  </h4>
+                  <p class="text-xs sm:text-sm text-[#f3efe6]/65 max-w-2xl mt-1">
+                    Full-width editorial showcase banner positioned after the first six essays for brand campaigns, book launches, or partner promotions.
+                  </p>
+                </div>
+              </div>
+              <div class="flex-shrink-0">
+                <span class="inline-block px-5 py-2.5 rounded-full bg-[#d4af37] text-[#081510] font-mono-editorial text-[10px] font-bold uppercase tracking-[0.14em] shadow">
+                  Sponsor Slot
+                </span>
+              </div>
+            </div>
+          `);
+        }
+      });
+
+      remainingBlogsGrid.innerHTML = cardsMarkup.join('');
+
+      if (window._customGridAdHtml) {
+        const gridAdEl = document.getElementById('gridInlineAdSlot');
+        if (gridAdEl) gridAdEl.innerHTML = window._customGridAdHtml;
+      }
+
+      remainingBlogsGrid.querySelectorAll('.editorial-grid-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const targetIdx = Number(card.dataset.gridIdx);
+          openArticleModal(targetIdx);
+        });
+      });
+    }
+
+    resetGridFiltersBtn.addEventListener('click', () => {
+      activeGridCategory = 'ALL';
+      bookSearchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchStatusHint.classList.add('opacity-0');
+      renderCategoryFilters();
+      renderRemainingBlogsGrid('');
+    });
+
+    /**
+     * Open & Close Full-Screen Cream-White Editorial Blog Reading Page
+     */
+    function updateBookmarkButtonUI(bookId) {
+      const isSaved = savedArticleIds.has(bookId);
+      bookmarkIcon.textContent = isSaved ? '★' : '☆';
+      bookmarkLabel.textContent = isSaved ? 'Saved' : 'Save';
+    }
+
+    function openArticleModal(realIndex) {
+      currentReadingIdx = realIndex;
+      const book = BOOKS[realIndex];
+      if (!book) return;
+
+      const fallbackSvg = getEncodedFallbackSVG(book.artType, book.coverBg, book.coverText);
+      modalCategory.textContent = book.category;
+      modalDate.textContent = book.date;
+      modalTitle.textContent = book.title;
+      modalSubtitle.textContent = book.subtitle;
+      modalAuthor.textContent = `BY ${book.author}`;
+
+      modalCoverPreview.innerHTML = `
+        <img
+          src="${book.coverImage}"
+          alt="${book.title}"
+          decoding="async"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none"></div>
+        <div class="absolute bottom-4 left-5 sm:left-7 right-5 flex items-center justify-between text-white">
+          <span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 font-mono-editorial text-[10px] tracking-[0.14em] uppercase">
+            ${book.category}
+          </span>
+          <span class="font-mono-editorial text-[10px] tracking-[0.12em] uppercase text-white/85">
+            ${book.author}
+          </span>
+        </div>
+      `;
+
+      const captionSpan = modalImageCaption.querySelector('span:first-child');
+      if (captionSpan) {
+        captionSpan.textContent = book.coverCaption || 'Editorial Cover Plate · Archived Edition';
+      }
+
+      // Render fresh cream-white typography from backend HTML (`contentHtml`) or structured paragraphs + inlineImages
+      const inlineImgs = book.inlineImages || [];
+      if (book.contentHtml && book.contentHtml.trim().length > 0) {
+        modalBody.innerHTML = book.contentHtml;
+        const firstPara = modalBody.querySelector('p');
+        if (firstPara && !firstPara.className) {
+          firstPara.className = 'first-letter:font-serif-editorial first-letter:text-6xl first-letter:font-bold first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[#153328]';
+        }
+      } else {
+        const bodyChunks = [];
+        book.paragraphs.forEach((p, i) => {
+          const dropCapClass = i === 0
+            ? 'first-letter:font-serif-editorial first-letter:text-6xl first-letter:font-bold first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[#153328]'
+            : '';
+          bodyChunks.push(`<p class="${dropCapClass}">${p}</p>`);
+
+          // Insert inline editorial image between paragraphs
+          if (inlineImgs[i]) {
+            const imgData = inlineImgs[i];
+            bodyChunks.push(`
+              <figure class="doc-inline-figure">
+                <img
+                  src="${imgData.url}"
+                  alt="${imgData.caption || book.title}"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';"
+                />
+                ${imgData.caption ? `<figcaption>${imgData.caption}</figcaption>` : ''}
+              </figure>
+            `);
+          }
+        });
+        modalBody.innerHTML = bodyChunks.join('');
+      }
+
+      // Pull quote & takeaways derived from backend fields or fallback paragraphs
+      const derivedTextBlocks = book.paragraphs.length && book.paragraphs[0]
+        ? book.paragraphs
+        : Array.from(modalBody.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean);
+
+      modalPullQuote.textContent = `“${book.pullQuote || derivedTextBlocks[1] || derivedTextBlocks[0] || book.subtitle}”`;
+      modalPullQuoteAuthor.textContent = `— ${book.author}, ${book.title}`;
+
+      const takeawayItems = book.takeaways && book.takeaways.length
+        ? book.takeaways
+        : derivedTextBlocks.slice(0, 3).map(p => `${p.split('.')[0]}.`);
+
+      modalTakeawaysList.innerHTML = takeawayItems
+        .slice(0, 3)
+        .map((item, idx) => `
+          <li class="flex items-start gap-2.5">
+            <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">0${idx + 1}</span>
+            <span>${item}</span>
+          </li>
+        `)
+        .join('');
+
+      // Render up to 3 Up-Next stories in the footer card
+      const upNextCount = Math.min(3, Math.max(0, BOOKS.length - 1));
+      const upNextIndices = Array.from({ length: upNextCount }, (_, idx) => (realIndex + idx + 1) % BOOKS.length);
+      sidebarUpNextList.innerHTML = upNextIndices.map(nextIdx => {
+        const nextBook = BOOKS[nextIdx];
+        const nextFallback = getEncodedFallbackSVG(nextBook.artType, nextBook.coverBg, nextBook.coverText);
+        return `
+          <div data-upnext-idx="${nextIdx}" class="sidebar-upnext-item group flex flex-col gap-2.5 cursor-pointer">
+            <div class="w-full aspect-[16/10] rounded-xl overflow-hidden bg-[#ebe4d8] border border-[#e3dbcd]">
+              <img
+                src="${nextBook.coverImage}"
+                alt="${nextBook.title}"
+                loading="lazy"
+                decoding="async"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${nextFallback}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#7a7368] truncate">
+                ${nextBook.category}
+              </div>
+              <div class="font-serif-editorial text-base font-bold text-[#161512] group-hover:text-[#153328] leading-snug line-clamp-2">
+                ${nextBook.title}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      sidebarUpNextList.querySelectorAll('.sidebar-upnext-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const targetIdx = Number(item.dataset.upnextIdx);
+          clearTimeout(normalizeTimer);
+          normalizeVirtualIndexIfNeeded();
+          const currentRealIdx = getRealIndex();
+          let delta = targetIdx - currentRealIdx;
+          if (delta > N / 2) delta -= N;
+          if (delta < -N / 2) delta += N;
+          state.virtualIndex += delta;
+          state.isOpen = true;
+          updateBookshelfUI(false);
+          openArticleModal(targetIdx);
+        });
+      });
+
+      updateBookmarkButtonUI(book.id);
+      modalScrollArea.scrollTop = 0;
+      readingProgressBar.style.width = '0%';
+      document.body.style.overflow = 'hidden';
+
+      articleModal.classList.remove('hidden');
+      articleModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        articleModal.classList.remove('opacity-0');
+        articleModal.classList.add('opacity-100');
+      });
+    }
+
+    function closeArticleModal() {
+      articleModal.classList.remove('opacity-100');
+      articleModal.classList.add('opacity-0');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        articleModal.classList.add('hidden');
+        articleModal.classList.remove('flex');
+      }, 260);
+    }
+
+    // Update top reading progress bar as user scrolls the cream reading page
+    modalScrollArea.addEventListener('scroll', () => {
+      const maxScroll = modalScrollArea.scrollHeight - modalScrollArea.clientHeight;
+      if (maxScroll <= 0) {
+        readingProgressBar.style.width = '100%';
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (modalScrollArea.scrollTop / maxScroll) * 100));
+      readingProgressBar.style.width = `${pct}%`;
+    });
+
+    bookmarkArticleBtn.addEventListener('click', () => {
+      const book = BOOKS[currentReadingIdx];
+      if (!book) return;
+      if (savedArticleIds.has(book.id)) {
+        savedArticleIds.delete(book.id);
+      } else {
+        savedArticleIds.add(book.id);
+      }
+      updateBookmarkButtonUI(book.id);
+    });
+
+    copyShareLinkBtn.addEventListener('click', () => {
+      const book = BOOKS[currentReadingIdx];
+      const tempInput = document.createElement('input');
+      tempInput.value = `${book ? book.title : 'Editorial Press'} — ${window.location.href}`;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {}
+      document.body.removeChild(tempInput);
+
+      const originalText = copyShareLinkBtn.textContent;
+      copyShareLinkBtn.textContent = 'Copied!';
+      setTimeout(() => {
+        copyShareLinkBtn.textContent = originalText;
+      }, 1600);
+    });
+
+    /**
+     * Touch Swipe & Mouse Drag Scroll Handlers for the 3D Bookshelf
+     */
+    function updateClosestVirtualIndexFromPan() {
+      const dims = getBookDimensions();
+      const viewportHalf = shelfViewport.clientWidth / 2;
+      let bestVIdx = state.virtualIndex;
+      let minDist = Infinity;
+
+      let cursorX = state.panOffset;
+      const totalSlots = COPIES * N;
+      for (let i = 0; i < totalSlots; i++) {
+        const rIdx = i % N;
+        const slotW = (i === state.virtualIndex && state.isOpen)
+          ? dims.coverWidth + 36
+          : getEvenSpineWidth(BOOKS[rIdx].spineWidth, dims.spineScale) + 6;
+        const center = cursorX + slotW / 2;
+        const dist = Math.abs(center - viewportHalf);
+        if (dist < minDist) {
+          minDist = dist;
+          bestVIdx = i;
+        }
+        cursorX += slotW;
+      }
+
+      if (bestVIdx !== state.virtualIndex) {
+        state.virtualIndex = bestVIdx;
+        updateOverheadTitle();
+      }
+    }
+
+    function handlePointerDown(clientX) {
+      clearTimeout(normalizeTimer);
+      state.isDragging = true;
+      state.dragMoved = false;
+      state.dragStartX = clientX;
+      state.dragStartPan = state.panOffset;
+      shelfTrack.style.transition = 'none';
+    }
+
+    function handlePointerMove(clientX) {
+      if (!state.isDragging) return;
+      const dx = clientX - state.dragStartX;
+      if (Math.abs(dx) > 6) {
+        state.dragMoved = true;
+      }
+      state.panOffset = state.dragStartPan + dx;
+      applyTrackTransform(false);
+      updateClosestVirtualIndexFromPan();
+    }
+
+    function handlePointerUp() {
+      if (!state.isDragging) return;
+      state.isDragging = false;
+      updateBookshelfUI(true);
+      normalizeTimer = setTimeout(() => {
+        normalizeVirtualIndexIfNeeded();
+      }, 640);
+      setTimeout(() => {
+        state.dragMoved = false;
+      }, 60);
+    }
+
+    /**
+     * Transparent Top Search Bar Logic:
+     * Live-searches title, subtitle, author, and category, smoothly centering & flipping
+     * the closest matching volume in the infinite shelf.
+     */
+    function handleSearchQuery(rawQuery) {
+      const query = rawQuery.trim().toLowerCase();
+
+      // Always keep the below-the-fold grid filtered in sync
+      renderRemainingBlogsGrid(rawQuery);
+
+      if (query.length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+        searchStatusHint.classList.add('opacity-0');
+        return;
+      }
+
+      const matches = BOOKS
+        .map((book, idx) => ({ book, idx }))
+        .filter(({ book }) =>
+          book.title.toLowerCase().includes(query) ||
+          book.author.toLowerCase().includes(query) ||
+          book.category.toLowerCase().includes(query) ||
+          book.subtitle.toLowerCase().includes(query)
+        );
+
+      if (matches.length === 0) {
+        searchStatusHint.textContent = 'No matching books found';
+        searchStatusHint.classList.remove('opacity-0');
+        return;
+      }
+
+      searchStatusHint.textContent = `${matches.length} ${matches.length === 1 ? 'match' : 'matches'} found`;
+      searchStatusHint.classList.remove('opacity-0');
+
+      // Find nearest virtual copy of the first matching book so shelf glides smoothly
+      const targetRealIdx = matches[0].idx;
+      const currentRealIdx = getRealIndex();
+      let delta = targetRealIdx - currentRealIdx;
+      if (delta > N / 2) delta -= N;
+      if (delta < -N / 2) delta += N;
+
+      clearTimeout(normalizeTimer);
+      normalizeVirtualIndexIfNeeded();
+      state.virtualIndex += delta;
+      state.isOpen = true;
+      updateBookshelfUI(true);
+
+      normalizeTimer = setTimeout(() => {
+        normalizeVirtualIndexIfNeeded();
+      }, 640);
+    }
+
+    bookSearchInput.addEventListener('input', (e) => {
+      handleSearchQuery(e.target.value);
+    });
+
+    bookSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        bookSearchInput.value = '';
+        handleSearchQuery('');
+        bookSearchInput.blur();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        openArticleModal(getRealIndex());
+      }
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      bookSearchInput.value = '';
+      handleSearchQuery('');
+      bookSearchInput.focus();
+    });
+
+    // Mouse Drag Listeners
+    shelfViewport.addEventListener('mousedown', (e) => {
+      handlePointerDown(e.clientX);
+    });
+    window.addEventListener('mousemove', (e) => {
+      handlePointerMove(e.clientX);
+    });
+    window.addEventListener('mouseup', () => {
+      handlePointerUp();
+    });
+
+    // Touch Swipe Listeners
+    shelfViewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        handlePointerDown(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    shelfViewport.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1) {
+        handlePointerMove(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    shelfViewport.addEventListener('touchend', () => {
+      handlePointerUp();
+    });
+
+    // Mouse Wheel / Trackpad Horizontal Scroll with Center Snap
+    // Only intercepts wheel when pointer is directly over the 3D shelf viewport so vertical page scroll works smoothly
+    let wheelSnapTimeout = null;
+    shelfViewport.addEventListener('wheel', (e) => {
+      const isHorizontalIntent = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+      if (!isHorizontalIntent) {
+        // Allow normal vertical page scrolling to reach the remaining blogs section below
+        return;
+      }
+      e.preventDefault();
+      clearTimeout(normalizeTimer);
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      state.panOffset -= delta * 0.85;
+      applyTrackTransform(false);
+      updateClosestVirtualIndexFromPan();
+
+      clearTimeout(wheelSnapTimeout);
+      wheelSnapTimeout = setTimeout(() => {
+        updateBookshelfUI(true);
+        normalizeTimer = setTimeout(() => {
+          normalizeVirtualIndexIfNeeded();
+        }, 640);
+      }, 130);
+    }, { passive: false });
+
+    // Clicking empty dark backdrop flips the centered book closed back to its spine
+    document.getElementById('trendingHeroSection').addEventListener('click', (e) => {
+      if (e.target.id === 'trendingHeroSection' || e.target.tagName === 'MAIN' || e.target === shelfViewport) {
+        if (state.isOpen && !state.dragMoved) {
+          state.isOpen = false;
+          updateBookshelfUI(true);
+        }
+      }
+    });
+
+    // Keyboard Navigation (Left / Right Arrows, Space to Flip, Enter to Read, Escape to Close)
+    window.addEventListener('keydown', (e) => {
+      // Ignore global shortcuts while typing in the search bar
+      if (document.activeElement === bookSearchInput) return;
+
+      const isModalOpen = !articleModal.classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (isModalOpen) {
+          closeArticleModal();
+        } else if (state.isOpen) {
+          state.isOpen = false;
+          updateBookshelfUI(true);
+        }
+        return;
+      }
+
+      if (isModalOpen) {
+        if (e.key === 'ArrowLeft') {
+          navigateBooks(-1);
+          openArticleModal(getRealIndex());
+        } else if (e.key === 'ArrowRight') {
+          navigateBooks(1);
+          openArticleModal(getRealIndex());
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        navigateBooks(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        navigateBooks(1);
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        state.isOpen = !state.isOpen;
+        updateBookshelfUI(true);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!state.isOpen) {
+          state.isOpen = true;
+          updateBookshelfUI(true);
+        } else {
+          openArticleModal(getRealIndex());
+        }
+      }
+    });
+
+    // Button Controls
+    prevBookBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigateBooks(-1);
+    });
+
+    nextBookBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigateBooks(1);
+    });
+
+    readOpenBookBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openArticleModal(getRealIndex());
+    });
+
+    closeModalBtn.addEventListener('click', closeArticleModal);
+    articleModal.addEventListener('click', (e) => {
+      if (e.target === articleModal) closeArticleModal();
+    });
+
+    modalPrevArticleBtn.addEventListener('click', () => {
+      navigateBooks(-1);
+      openArticleModal(getRealIndex());
+    });
+
+    modalNextArticleBtn.addEventListener('click', () => {
+      navigateBooks(1);
+      openArticleModal(getRealIndex());
+    });
+
+    // Debounced Viewport Resize via requestAnimationFrame to prevent layout thrashing
+    let resizeRaf = null;
+    window.addEventListener('resize', () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        buildBookshelf();
+        updateBookshelfUI(false);
+      });
+    }, { passive: true });
+
+    /**
+     * Public Dynamic Backend Bridge (`window.EditorialBlogApp`):
+     * Allows your backend/CMS/router to hydrate posts from a database,
+     * inject dynamic ad creatives, or open a specific post via URL/route.
+     */
+    window.EditorialBlogApp = {
+      /**
+       * Replaces the entire dataset with records fetched from your database.
+       * @param {Array<Object>} rawPosts
+       * @param {Object} options - { activeIndex?: number, openCover?: boolean }
+       */
+      setPosts(rawPosts, options = {}) {
+        if (!Array.isArray(rawPosts) || rawPosts.length === 0) return;
+        BOOKS = rawPosts.map((post, idx) => normalizePostRecord(post, idx));
+        N = BOOKS.length;
+        const defaultFocus = Math.min(Math.floor(N / 2), N - 1);
+        const focusIdx = typeof options.activeIndex === 'number'
+          ? Math.max(0, Math.min(N - 1, options.activeIndex))
+          : defaultFocus;
+
+        state.virtualIndex = CENTER_COPY * N + focusIdx;
+        state.isOpen = options.openCover !== undefined ? Boolean(options.openCover) : true;
+        state.lastDisplayedBookIdx = -1;
+        activeGridCategory = 'ALL';
+
+        buildBookshelf();
+        updateBookshelfUI(false);
+        renderCategoryFilters();
+        renderRemainingBlogsGrid(bookSearchInput.value);
+      },
+
+      /**
+       * Fetches posts JSON from a backend REST endpoint and hydrates the UI.
+       * Supports responses shaped as `[...]` or `{ posts: [...] }` / `{ data: [...] }`.
+       */
+      async loadFromEndpoint(url, fetchOptions = {}) {
+        const response = await fetch(url, fetchOptions);
+        if (!response.ok) {
+          throw new Error(`Failed to load posts from ${url}: ${response.status}`);
+        }
+        const payload = await response.json();
+        const records = Array.isArray(payload)
+          ? payload
+          : (payload.posts || payload.data || []);
+        this.setPosts(records);
+        return records;
+      },
+
+      /**
+       * Injects custom HTML/banner creative from your ad server into the right-side vertical ad slot.
+       */
+      setAdContent(htmlString) {
+        if (sidebarAdSlot && typeof htmlString === 'string') {
+          sidebarAdSlot.innerHTML = htmlString;
+        }
+      },
+
+      /**
+       * Injects custom HTML/banner creative into the reserved ad block after the 6th blog in the archive grid.
+       */
+      setGridAdContent(htmlString) {
+        if (typeof htmlString === 'string') {
+          window._customGridAdHtml = htmlString;
+          const gridAdEl = document.getElementById('gridInlineAdSlot');
+          if (gridAdEl) {
+            gridAdEl.innerHTML = htmlString;
+          }
+        }
+      },
+
+      getPosts() {
+        return BOOKS.slice();
+      }
+    };
+
+    /* ------------------------------------------------------------------ */
+    /*  URL Parameter Handling — Deep Link from Home Page                 */
+    /* ------------------------------------------------------------------ */
+    function handleUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || params.get('id');
+      if (slug) {
+        const checkAndOpen = () => {
+          const found = BOOKS.find(b => String(b.slug) === String(slug) || String(b.id) === String(slug));
+          if (found && typeof openArticleModal === 'function') {
+            const idx = BOOKS.indexOf(found);
+            openArticleModal(idx);
+            return true;
+          }
+          return false;
+        };
+        if (!checkAndOpen()) {
+          setTimeout(checkAndOpen, 500);
+        }
+      }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Real-time Subscription for Live Blog Updates                      */
+    /* ------------------------------------------------------------------ */
+    function subscribeToBlogRealtime() {
+      if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) {
+        return;
+      }
+      try {
+        const client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+        client
+          .channel('blogs-catalog-realtime')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'blog_posts' },
+            (payload) => {
+              console.log('[blogs] Real-time blog update:', payload.eventType, payload.new?.title || payload.old?.title);
+              if (payload.eventType === 'INSERT') {
+                // Use the toPostShape function from blogs.js if available
+                if (typeof window.__BLOGS_TO_POST_SHAPE__ === 'function') {
+                  const newPost = window.__BLOGS_TO_POST_SHAPE__(payload.new, BOOKS.length);
+                  BOOKS.unshift(newPost);
+                }
+              } else if (payload.eventType === 'UPDATE') {
+                const idx = BOOKS.findIndex(b => String(b.id) === String(payload.new.id));
+                if (idx >= 0 && typeof window.__BLOGS_TO_POST_SHAPE__ === 'function') {
+                  BOOKS[idx] = window.__BLOGS_TO_POST_SHAPE__(payload.new, idx);
+                }
+              } else if (payload.eventType === 'DELETE') {
+                const idx = BOOKS.findIndex(b => String(b.id) === String(payload.old.id));
+                if (idx >= 0) BOOKS.splice(idx, 1);
+              }
+              // Re-render
+              if (typeof buildBookshelf === 'function') buildBookshelf();
+              if (typeof updateBookshelfUI === 'function') updateBookshelfUI(false);
+              if (typeof renderCategoryFilters === 'function') renderCategoryFilters();
+              if (typeof renderRemainingBlogsGrid === 'function') renderRemainingBlogsGrid('');
+            }
+          )
+          .subscribe();
+        console.log('[blogs] Real-time subscription active');
+      } catch (err) {
+        console.warn('[blogs] Real-time subscription failed:', err);
+      }
+    }
+
+    // Initialize on Window Load (supports optional preloaded `window.__INITIAL_BLOG_POSTS__` from SSR/backend)
+    window.onload = function () {
+      if (Array.isArray(window.__INITIAL_BLOG_POSTS__) && window.__INITIAL_BLOG_POSTS__.length > 0) {
+        window.EditorialBlogApp.setPosts(window.__INITIAL_BLOG_POSTS__);
+      } else {
+        buildBookshelf();
+        updateBookshelfUI(false);
+        renderCategoryFilters();
+        renderRemainingBlogsGrid('');
+      }
+      handleUrlParams();
+      subscribeToBlogRealtime();
+
+      // Initialize Notifications UI
+      if (typeof initNotifications === 'function') {
+        const bellContainer = document.getElementById('notification-bell-container');
+        if (bellContainer) {
+          initNotifications(bellContainer);
+        }
+      }
+    };
+  </script>
+</body>
+</html>

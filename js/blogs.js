@@ -1,0 +1,117 @@
+/**
+ * =============================================================================
+ * BLOGS PAGE — Dynamic Data Wiring
+ * =============================================================================
+ * Fetches blog posts from Supabase. The `BOOKS` array in the inline script is
+ * built at parse time from `INITIAL_SEED_POSTS`, so we expose a mutable
+ * reference (`window.__BLOGS_BOOKS_REF`) that the module fills after fetching,
+ * then re-renders the bookshelf and archive grid.
+ *
+ * Long-form article bodies are fetched from GitHub MDX on demand when a post
+ * is opened in the reader modal.
+ *
+ * If Supabase is not configured, the static seed posts are used unchanged.
+ * =============================================================================
+
+import {
+  fetchBlogPosts,
+} from './js/lib/api-helpers.js';
+import { fetchBlogContent } from './js/lib/github-fetcher.js';
+import { formatDate, resolveImageUrl } from './js/lib/utils.js';
+
+/* ------------------------------------------------------------------ */
+/*  Default palettes (mirror of inline DEFAULT_BOOK_PALETTES)         */
+/* ------------------------------------------------------------------ */
+const DEFAULT_BOOK_PALETTES = [
+  { spineWidth: 46, spineBg: '#9a958d', spineText: '#23211e', coverBg: '#23211e', coverText: '#f4f2ec', artType: 'bauhaus-grid' },
+  { spineWidth: 64, spineBg: '#1e3996', spineText: '#dbe4ff', coverBg: '#1e3996', coverText: '#f4f7ff', artType: 'cobalt-waves' },
+  { spineWidth: 42, spineBg: '#c9233b', spineText: '#ffe8ec', coverBg: '#c9233b', coverText: '#fff5f7', artType: 'crimson-typography' },
+  { spineWidth: 68, spineBg: '#7b7875', spineText: '#1e1d1b', coverBg: '#3a3836', coverText: '#f5f2eb', artType: 'monolith-circles' },
+  { spineWidth: 60, spineBg: '#2f343b', spineText: '#55c2a6', coverBg: '#2f343b', coverText: '#e9f5f1', artType: 'emerald-isometric' },
+  { spineWidth: 44, spineBg: 'linear-gradient(180deg, #e5b7b4 0%, #c8d5c0 48%, #22251e 49%, #181b15 100%)', spineText: '#1e201b', coverBg: '#20241c', coverText: '#f3e5e2', artType: 'botanical-horizon' },
+  { spineWidth: 62, spineBg: '#1c5a57', spineText: '#e8c47c', coverBg: '#194d4a', coverText: '#f7efe0', artType: 'turkish-marble' },
+  { spineWidth: 50, spineBg: '#b8ad99', spineText: '#2b2721', coverBg: '#3a352c', coverText: '#f4efe6', artType: 'architectural-arch' },
+  { spineWidth: 66, spineBg: '#3e4234', spineText: '#d9d3be', coverBg: '#3e4234', coverText: '#f2ede0', artType: 'compass-optics' },
+  { spineWidth: 58, spineBg: '#323842', spineText: '#cdd5e0', coverBg: '#323842', coverText: '#f0f4fa', artType: 'constellation-nodes' },
+  { spineWidth: 56, spineBg: '#d8c373', spineText: '#292416', coverBg: '#3b3319', coverText: '#f8f2dc', artType: 'ochre-lattice' },
+  { spineWidth: 56, spineBg: '#1c5394', spineText: '#dce9f9', coverBg: '#1c5394', coverText: '#f4f8ff', artType: 'blueprint-draft' },
+  { spineWidth: 46, spineBg: '#232220', spineText: '#d6d1c7', coverBg: '#232220', coverText: '#f2ede4', artType: 'dieter-dial' },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Map Supabase blog row → bookshelf/post shape                      */
+/* ------------------------------------------------------------------ */
+function toPostShape(row, idx) {
+  const palette = DEFAULT_BOOK_PALETTES[idx % DEFAULT_BOOK_PALETTES.length];
+  const paragraphs = row.excerpt ? [row.excerpt] : [`${row.title}. ${row.subtitle || ''}`];
+
+  return {
+    id: String(row.id ?? `post-${idx + 1}`),
+    slug: row.slug || String(row.id ?? `post-${idx + 1}`),
+    trendRank: Number(row.sort_order ?? idx + 1),
+    isTrending: Boolean(row.is_trending),
+    isNew: false,
+    title: row.title || 'Untitled Essay',
+    subtitle: row.subtitle || '',
+    author: (row.author || 'EDITORIAL DESK').toUpperCase(),
+    date: formatDate(row.published_at),
+    category: (row.category || 'ESSAY').toUpperCase(),
+    coverImage: resolveImageUrl(row.cover_image_url, `https://placehold.co/700x700/0b120e/d4af37?text=${encodeURIComponent(row.title)}`),
+    coverCaption: 'Editorial Cover Plate · Archived Edition',
+    contentHtml: '', // filled from GitHub on open
+    paragraphs,
+    inlineImages: [],
+    pullQuote: row.excerpt || row.subtitle || '',
+    takeaways: [],
+    spineWidth: palette.spineWidth,
+    spineBg: palette.spineBg,
+    spineText: palette.spineText,
+    coverBg: palette.coverBg,
+    coverText: palette.coverText,
+    artType: palette.artType,
+    github_content_path: row.github_content_path || '',
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/*  Init                                                              */
+/* ------------------------------------------------------------------ */
+(async function init() {
+  const { data: posts } = await fetchBlogPosts({ publishedOnly: true });
+
+  if (posts && posts.length) {
+    const normalized = posts.map((p, i) => toPostShape(p, i));
+
+    // Mutate the exposed reference (same array object as inline `BOOKS`)
+    const ref = window.__BLOGS_BOOKS_REF;
+    if (ref) {
+      ref.length = 0;
+      ref.push(...normalized);
+    }
+
+    // Re-render everything: bookshelf, category filters, archive grid
+    if (typeof window.buildBookshelf === 'function') {
+      window.buildBookshelf();
+    }
+    if (typeof window.updateBookshelfUI === 'function') {
+      window.updateBookshelfUI(false);
+    }
+    if (typeof window.renderCategoryFilters === 'function') {
+      window.renderCategoryFilters();
+    }
+    if (typeof window.renderRemainingBlogsGrid === 'function') {
+      window.renderRemainingBlogsGrid('');
+    }
+  }
+
+  // Expose GitHub MDX fetcher for the inline script's article reader
+  window.__BLOGS_FETCH_CONTENT__ = async (post) => {
+    const result = await fetchBlogContent(post);
+    return result;
+  };
+
+  // Expose toPostShape for real-time updates from blogs.html
+  window.__BLOGS_TO_POST_SHAPE__ = toPostShape;
+
+  window.dispatchEvent(new CustomEvent('prism:blogs-ready'));
+})();

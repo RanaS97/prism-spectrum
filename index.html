@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Supabase configuration (set these or use Cloudflare Pages env vars) -->
+  <meta name="supabase-url" content="https://lsvpaeutmylidfdpcvfb.supabase.co" />
+  <meta name="supabase-anon-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew" />
+  <meta name="github-owner" content="RanaS97" />
+  <meta name="github-repo" content="prism-spectrum" />
+  <meta name="github-branch" content="main" />
+  <!-- Live config: Supabase + GitHub (anon key is the public client key) -->
+  <script>
+    window.SUPABASE_URL = 'https://lsvpaeutmylidfdpcvfb.supabase.co';
+    window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew';
+    window.GITHUB_OWNER = 'RanaS97';
+    window.GITHUB_REPO = 'prism-spectrum';
+    window.GITHUB_BRANCH = 'main';
+  </script>
+  <title>Dynamic without Limits — Interactive 3D Prism Home</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts: Inter (Bold Display Sans) + JetBrains Mono (Technical Telemetry) -->
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    #prism-canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Large Metallic Gradient Display Headline (Layered behind/through prism glow) */
+    .hero-headline {
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.02;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(160, 168, 180, 0.22) 65%, rgba(80, 85, 95, 0.14) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+      pointer-events: none;
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Glass Section Cards */
+    .spectrum-card {
+      background: rgba(12, 12, 15, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .spectrum-card:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Royal Emerald & Warm Amber/Gold Editorial Theme for Products & Blogs */
+    .products-emerald-theme {
+      background: radial-gradient(ellipse 80% 55% at 50% 0%, #102a22 0%, #091814 55%, #050d0b 100%);
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      will-change: transform, opacity;
+      transform-origin: center top;
+    }
+
+    .blogs-royal-theme {
+      background: radial-gradient(ellipse 75% 55% at 50% 50%, rgba(20, 49, 38, 0.78) 0%, rgba(10, 25, 20, 0.82) 60%, rgba(6, 15, 12, 0.86) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 -28px 80px rgba(0, 0, 0, 0.92);
+    }
+
+    #blogs-helix-container {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    #blogs-helix-container:active {
+      cursor: grabbing;
+    }
+
+    /* Dual-Row Continuous Product Marquee with Center-Bold / Edge-Fade Optics */
+    .product-marquee-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 12px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+    }
+
+    .product-marquee-track {
+      position: relative;
+      height: 156px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .product-marquee-track {
+        height: 180px;
+      }
+    }
+
+    .product-marquee-card {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 192px;
+      height: 138px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      will-change: transform, opacity;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      background: #0d211a;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.78);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .product-marquee-card {
+        width: 234px;
+        height: 158px;
+      }
+    }
+
+    .product-marquee-card:hover {
+      border-color: rgba(229, 199, 107, 0.78);
+      box-shadow: 0 22px 46px rgba(212, 175, 55, 0.22);
+      z-index: 30 !important;
+    }
+
+    .product-marquee-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-marquee-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .product-marquee-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 17, 13, 0.16) 0%, rgba(5, 14, 11, 0.72) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .product-marquee-word {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #f7f3ea;
+      text-transform: uppercase;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.96), 0 1px 4px rgba(0, 0, 0, 0.9);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+    }
+
+    .product-marquee-card:hover .product-marquee-word {
+      transform: scale(1.06);
+      color: #fde68a;
+    }
+
+    @media (min-width: 640px) {
+      .product-marquee-word {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-300 selection:text-black">
+
+  <!-- Fullscreen WebGL 3D Prism & Volumetric Spectrum Canvas (HOME UNTOUCHED) -->
+  <div id="prism-canvas-container"></div>
+
+  <!-- =====================================================================
+       1. HERO SECTION (HOME - UNTOUCHED 3D PRISM & HEADLINE)
+       ===================================================================== -->
+  <section id="home" class="relative z-10 min-h-screen w-full flex flex-col justify-between px-5 py-6 sm:px-9 sm:py-8">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full flex items-center justify-between gap-4">
+      <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-2 bg-zinc-950/65 backdrop-blur-md border border-white/10 rounded-full p-1.5 shadow-lg">
+        <a href="#home" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-white bg-white/10 transition">
+          Home
+        </a>
+        <a href="#about" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+          About
+        </a>
+        <a href="products.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+          Products
+        </a>
+        <a href="blogs.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+          Blogs
+        </a>
+        <a href="#contact" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+          Contact
+        </a>
+      </nav>
+
+      <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white hover:text-black text-xs font-medium text-zinc-200 transition">
+        <span>Get Started</span>
+        <span>&rarr;</span>
+      </a>
+
+      <!-- Notification Bell -->
+      <div id="notification-bell-container" class="hidden sm:flex"></div>
+    </header>
+
+    <!-- Center-Upper Oversized Metallic Display Headline -->
+    <div id="hero-headline-wrapper" class="fixed inset-x-0 top-[21%] sm:top-[19%] z-[2] flex flex-col items-center text-center px-4 pointer-events-none transition-opacity duration-300">
+      <h1 class="hero-headline text-4xl sm:text-6xl md:text-7xl lg:text-[84px] max-w-5xl px-2">
+        Dynamic without Limits
+      </h1>
+    </div>
+
+    <!-- Bottom Scroll Cue -->
+    <div class="w-full flex justify-center pb-2 sm:pb-4">
+      <a href="#about" aria-label="Scroll to About" class="text-zinc-500 hover:text-white transition">
+        <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- =====================================================================
+       2. ABOUT SECTION (NEWLY ADDED RIGHT AFTER HOME)
+       ===================================================================== -->
+  <section id="about" class="relative z-10 py-24 sm:py-32 px-5 sm:px-9 border-t border-white/10 bg-gradient-to-b from-black/80 via-zinc-950/95 to-[#060f0c]">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-amber-300">
+          About Us
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.1]">
+          Refracting Complexity into Clarity.
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+          We build high-precision digital primitives, real-time rendering engines, and editorial publishing systems engineered for speed, resilience, and timeless aesthetic craft.
+        </p>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Just like optical glass splits a single beam into its purest wavelengths, our architecture decomposes heavy infrastructure into lightweight, composable modules that run effortlessly anywhere in the world.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a href="products.html" class="px-5 py-2.5 rounded-full bg-amber-300 text-black font-semibold text-xs sm:text-sm hover:bg-amber-200 transition">
+            Explore Products &rarr;
+          </a>
+          <a href="blogs.html" class="px-5 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-medium text-xs sm:text-sm transition">
+            Read Our Blogs
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="spectrum-card rounded-2xl p-6">
+          <div class="font-mono-tech text-xs text-amber-300 mb-2">ARCHITECTURE</div>
+          <h3 class="text-lg font-bold text-white mb-2">Zero-Latency Core</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Sub-millisecond edge execution and GPU-accelerated pipelines designed for instant responsiveness across every screen.
+          </p>
+        </div>
+
+        <div class="spectrum-card rounded-2xl p-6">
+          <div class="font-mono-tech text-xs text-emerald-300 mb-2">CRAFTSMANSHIP</div>
+          <h3 class="text-lg font-bold text-white mb-2">Editorial Precision</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Every surface, shader, and typographic scale is calibrated for visual legibility, tactile motion, and enduring elegance.
+          </p>
+        </div>
+
+        <div class="spectrum-card rounded-2xl p-6">
+          <div class="font-mono-tech text-xs text-amber-300 mb-2">GLOBAL EDGE</div>
+          <h3 class="text-lg font-bold text-white mb-2">42+ Edge Regions</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Distributed compute and instant state replication keep your applications and publications synchronized worldwide.
+          </p>
+        </div>
+
+        <div class="spectrum-card rounded-2xl p-6">
+          <div class="font-mono-tech text-xs text-emerald-300 mb-2">RELIABILITY</div>
+          <h3 class="text-lg font-bold text-white mb-2">99.999% Uptime</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Cryptographically audited infrastructure with automatic multi-region failover built into the foundation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. PRODUCTS SECTION (ROYAL EMERALD & GOLD SCHEME + PHOTO CARDS WITH WORD)
+       ===================================================================== -->
+  <section id="products" class="products-emerald-theme relative z-10 py-24 sm:py-32">
+    <div class="max-w-6xl mx-auto px-5 sm:px-9 mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-amber-300">
+            Products
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#f7f3ea] mt-2">
+            Engineered for Pure Velocity.
+          </h2>
+        </div>
+        <p class="text-sm text-[#d6dfd9]/75 max-w-md leading-relaxed">
+          Modular tools designed to split complex workflows into clean, high-speed primitives across web, cloud, and edge.
+        </p>
+      </div>
+    </div>
+
+    <!-- Dual-Row Continuous Moving Product Photo Cards with Overlaid Word -->
+    <div id="product-marquee-container" class="product-marquee-viewport space-y-2 sm:space-y-3">
+      <div id="product-marquee-row-1" class="product-marquee-track"></div>
+      <div id="product-marquee-row-2" class="product-marquee-track"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. BLOGS SECTION (FORMERLY NEWS - 3D SPIRAL HELIX WITH PHOTO CARDS & TITLES)
+       ===================================================================== -->
+  <section id="blogs" class="blogs-royal-theme relative z-10 py-24 sm:py-32 px-5 sm:px-9">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-amber-300">
+            Blogs
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#f7f3ea] mt-1">
+            Trending
+          </h2>
+        </div>
+
+        <!-- Enhanced Active Blog Info Pill -->
+        <button
+          id="blogs-active-pill"
+          type="button"
+          class="group flex items-center gap-3.5 bg-[#0d221b]/85 hover:bg-[#133026] backdrop-blur-xl border border-amber-300/25 hover:border-amber-300/60 rounded-2xl px-4 py-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.75)] transition self-start sm:self-auto text-left"
+        >
+          <span class="relative flex h-2.5 w-2.5 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-300"></span>
+          </span>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="blogs-active-index" class="font-mono-tech text-[11px] font-semibold tracking-wider text-amber-300">
+                01 / 12
+              </span>
+              <span class="text-white/20">&bull;</span>
+              <span id="blogs-active-subtitle" class="font-mono-tech text-[10px] uppercase tracking-widest text-emerald-200/70 truncate max-w-[140px] sm:max-w-[180px]">
+                CORE ENGINE
+              </span>
+            </div>
+            <div id="blogs-active-title" class="text-xs sm:text-sm font-semibold text-[#f7f3ea] tracking-wide truncate max-w-[200px] sm:max-w-[280px] mt-0.5">
+              SPECTRUM 4.2 RELEASE
+            </div>
+          </div>
+
+          <span class="font-mono-tech text-xs text-amber-300/80 group-hover:text-amber-200 group-hover:translate-x-0.5 transition shrink-0 pl-1">
+            &nearr;
+          </span>
+        </button>
+      </div>
+
+      <!-- Seamless Full-Bleed 3D Spiral Helix Stage -->
+      <div class="relative w-full h-[480px] sm:h-[580px] overflow-hidden bg-transparent">
+        <div id="blogs-helix-container" class="w-full h-full bg-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. CONTACT SECTION
+       ===================================================================== -->
+  <section id="contact" class="relative z-10 py-24 sm:py-32 px-5 sm:px-9 border-t border-white/10 bg-black">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5">
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-amber-300">
+          Contact
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mt-2">
+          Start a Conversation.
+        </h2>
+        <p class="text-sm text-zinc-400 mt-4 leading-relaxed">
+          Have a question about enterprise deployments, custom integrations, or upcoming blog publications? Reach out to our team directly.
+        </p>
+
+        <div class="mt-8 space-y-3 font-mono-tech text-xs text-zinc-400">
+          <div>hello@prism.dev</div>
+          <div>San Francisco &bull; London &bull; Tokyo</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form id="contact-form" class="spectrum-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="contact-name" class="block font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-2">
+                Name
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                required
+                placeholder="Ada Lovelace"
+                class="w-full rounded-xl bg-black/70 border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-300/50 transition"
+              />
+            </div>
+
+            <div>
+              <label for="contact-email" class="block font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-2">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                required
+                placeholder="ada@example.com"
+                class="w-full rounded-xl bg-black/70 border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-300/50 transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-message" class="block font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-2">
+              Message
+            </label>
+            <textarea
+              id="contact-message"
+              rows="4"
+              required
+              placeholder="Tell us about what you're building..."
+              class="w-full rounded-xl bg-black/70 border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-300/50 transition resize-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+            <span id="contact-status" class="font-mono-tech text-xs text-amber-300"></span>
+            <button
+              type="submit"
+              class="px-6 py-3 rounded-full bg-white text-black text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition self-start sm:self-auto"
+            >
+              Send Message &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. EXPANDED EDITORIAL FOOTER (NEWSLETTER + ABOUT, CONTACT, PRIVACY, TERMS, DISCLOSURE)
+       ===================================================================== -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#040807] px-5 pt-16 pb-10 sm:px-9">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand & Newsletter Signup Column -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="font-mono-tech text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold">
+            PRISM SPECTRUM
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            Subscribe to the Editorial Dispatch
+          </h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-md">
+            Get weekly essays on optical graphics, edge architecture, and product releases delivered straight to your inbox.
+          </p>
+
+          <form id="footer-newsletter-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-md pt-1">
+            <input
+              id="footer-newsletter-email"
+              type="email"
+              required
+              placeholder="you@domain.com"
+              aria-label="Email address for newsletter"
+              class="flex-1 rounded-full bg-white/[0.05] border border-white/15 px-4 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-300/60 transition"
+            />
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-full bg-amber-300 hover:bg-amber-200 text-black font-semibold text-xs sm:text-sm transition shrink-0"
+            >
+              Subscribe &rarr;
+            </button>
+          </form>
+          <p id="footer-newsletter-status" class="font-mono-tech text-[11px] text-emerald-400 min-h-[16px]"></p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <div class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-zinc-300 font-semibold">
+            Explore
+          </div>
+          <ul class="space-y-2 text-xs text-zinc-400">
+            <li><a href="#home" class="hover:text-amber-300 transition">Home</a></li>
+            <li><a href="#about" class="hover:text-amber-300 transition">About</a></li>
+            <li><a href="products.html" class="hover:text-amber-300 transition">Products</a></li>
+            <li><a href="blogs.html" class="hover:text-amber-300 transition">Blogs</a></li>
+            <li><a href="#contact" class="hover:text-amber-300 transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Disclosure Links -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <div class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-zinc-300 font-semibold">
+            Policies & Legal
+          </div>
+          <ul class="space-y-2 text-xs text-zinc-400">
+            <li><button type="button" data-legal="privacy" class="legal-modal-trigger hover:text-amber-300 transition text-left">Privacy</button></li>
+            <li><button type="button" data-legal="terms" class="legal-modal-trigger hover:text-amber-300 transition text-left">Terms</button></li>
+            <li><button type="button" data-legal="disclosure" class="legal-modal-trigger hover:text-amber-300 transition text-left">Disclosure</button></li>
+            <li><button type="button" data-legal="cookies" class="legal-modal-trigger hover:text-amber-300 transition text-left">Cookies</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Direct Links Strip: About, Contact, Privacy, Terms, Disclosure -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+          <a href="#about" class="hover:text-amber-300 transition">About</a>
+          <a href="#contact" class="hover:text-amber-300 transition">Contact</a>
+          <button type="button" data-legal="privacy" class="legal-modal-trigger hover:text-amber-300 transition">Privacy</button>
+          <button type="button" data-legal="terms" class="legal-modal-trigger hover:text-amber-300 transition">Terms</button>
+          <button type="button" data-legal="disclosure" class="legal-modal-trigger hover:text-amber-300 transition">Disclosure</button>
+        </div>
+
+        <div class="font-mono-tech text-[11px] text-zinc-500">
+          &copy; 2026 Prism Technologies Inc.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Legal Policy Modal (Privacy Policy, Cookies, Terms, Security) -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xl p-4">
+    <div class="relative w-full max-w-lg rounded-3xl bg-zinc-950 border border-amber-300/25 p-7 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.95)]">
+      <button id="btn-close-legal" type="button" aria-label="Close legal modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition text-xs">
+        ✕
+      </button>
+
+      <span id="legal-modal-tag" class="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-amber-300 block mb-2">
+        COMPLIANCE
+      </span>
+      <h3 id="legal-modal-title" class="text-2xl font-bold tracking-tight text-white mb-3">
+        Privacy Policy
+      </h3>
+      <p id="legal-modal-body" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+        We respect your privacy and collect only essential telemetry required to deliver fast, reliable edge performance.
+      </p>
+
+      <button id="btn-accept-legal" type="button" class="mt-6 w-full py-3 rounded-full bg-amber-300 text-black font-semibold text-xs sm:text-sm hover:bg-amber-200 transition">
+        Acknowledge & Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Access Pass Confirmation Modal -->
+  <div id="pass-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xl p-4">
+    <div class="relative w-full max-w-md rounded-3xl bg-zinc-950 border border-white/15 p-7 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.95)] overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gradient-to-tr from-purple-600/30 via-cyan-400/25 to-orange-500/30 blur-2xl pointer-events-none"></div>
+
+      <button id="btn-close-pass" type="button" aria-label="Close pass modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition text-xs">
+        ✕
+      </button>
+
+      <span class="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-cyan-400 block mb-2">
+        Access Confirmed
+      </span>
+      <h3 class="text-2xl font-bold tracking-tight text-white">
+        Welcome to the Spectrum
+      </h3>
+      <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+        Your invitation has been registered for <span id="pass-email-display" class="text-white font-medium">developer@domain.com</span>.
+      </p>
+
+      <div class="mt-6 p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+        <div>
+          <span class="font-mono-tech text-[10px] uppercase tracking-widest text-zinc-500 block">Pass ID</span>
+          <span id="pass-id-code" class="font-mono-tech text-sm font-medium text-white">#PRM-8492</span>
+        </div>
+        <div class="text-right">
+          <span class="font-mono-tech text-[10px] uppercase tracking-widest text-zinc-500 block">Tier</span>
+          <span class="font-mono-tech text-xs text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-orange-400 font-semibold">
+            ALL-ACCESS
+          </span>
+        </div>
+      </div>
+
+      <button id="btn-continue-pass" type="button" class="mt-6 w-full py-3 rounded-full bg-white text-black font-semibold text-xs sm:text-sm hover:bg-zinc-200 transition">
+        Continue Exploring
+      </button>
+    </div>
+  </div>
+
+  <!-- Blog Plate Lightbox Modal -->
+  <div id="blogs-lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xl p-4 sm:p-8">
+    <div class="relative w-full max-w-2xl bg-[#0b1c16] border border-amber-300/25 rounded-3xl overflow-hidden shadow-[0_25px_90px_rgba(0,0,0,0.95)]">
+      <button id="blogs-lightbox-close" type="button" aria-label="Close blog post" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-amber-300 hover:text-black border border-white/15 flex items-center justify-center text-white transition">
+        ✕
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-6 bg-[#07130f] flex items-center justify-center p-4 sm:p-6">
+          <img id="blogs-lightbox-img" src="" alt="Blog Cover" class="w-full h-auto max-h-[52vh] object-contain rounded-xl shadow-lg" />
+        </div>
+        <div class="md:col-span-6 p-6 sm:p-7 flex flex-col justify-between border-t md:border-t-0 md:border-l border-amber-300/15">
+          <div>
+            <span id="blogs-lightbox-tag" class="inline-block font-mono-tech text-[10px] tracking-[0.2em] uppercase px-2.5 py-1 rounded-full bg-amber-300/15 text-amber-300 mb-3">
+              BLOG 01
+            </span>
+            <h3 id="blogs-lightbox-title" class="text-xl sm:text-2xl font-bold text-[#f7f3ea] tracking-tight mb-3">
+              SPECTRUM 4.2 RELEASE
+            </h3>
+            <p id="blogs-lightbox-desc" class="text-xs sm:text-sm text-[#d6dfd9]/80 leading-relaxed">
+              Full blog details.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-amber-300/15 flex items-center justify-between font-mono-tech text-[11px] text-amber-300/75 uppercase tracking-widest">
+            <span id="blogs-lightbox-date">CORE ENGINE</span>
+            <span>EDITORIAL BLOG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/lib/supabase-client.js"></script>
+  <script type="module" src="js/lib/notifications-ui.js"></script>
+  <script type="module" src="js/home.js"></script>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. HOME 3D PRISM & VOLUMETRIC RAINBOW CAUSTICS ENGINE (UNTOUCHED)
+     * =========================================================================
+     */
+    window.addEventListener('load', () => {
+      const container = document.getElementById('prism-canvas-container');
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x000000);
+
+      const camera = new THREE.PerspectiveCamera(
+        40,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+      );
+      camera.position.set(0, 0.15, 7.6);
+      camera.lookAt(0, -0.1, 0);
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+      container.appendChild(renderer.domElement);
+
+      const uniforms = {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0.0, 0.15) },
+        uSpread: { value: 1.0 }
+      };
+
+      const incidentShaderMat = new THREE.ShaderMaterial({
+        uniforms,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          varying vec2 vUv;
+
+          void main() {
+            float distFromCenter = abs(vUv.y - 0.5) * 2.0;
+            float core = exp(-distFromCenter * distFromCenter * 55.0);
+            float halo = exp(-distFromCenter * distFromCenter * 8.0) * 0.35;
+
+            float lengthFade = smoothstep(0.0, 0.92, vUv.x);
+            float impactFlare = pow(smoothstep(0.75, 1.0, vUv.x), 2.0) * exp(-distFromCenter * 5.0) * 1.4;
+
+            float pulse = 0.92 + 0.08 * sin(uTime * 3.0 - vUv.x * 8.0);
+            float intensity = (core + halo + impactFlare) * lengthFade * pulse;
+
+            vec3 beamColor = vec3(0.95, 0.97, 1.0) * intensity;
+            gl_FragColor = vec4(beamColor, clamp(intensity, 0.0, 1.0));
+          }
+        `
+      });
+
+      const incidentBeamGeo = new THREE.PlaneGeometry(6.8, 0.55);
+      const incidentBeamMesh = new THREE.Mesh(incidentBeamGeo, incidentShaderMat);
+      incidentBeamMesh.position.set(-4.05, 0.08, -0.05);
+      incidentBeamMesh.rotation.z = -0.14;
+      scene.add(incidentBeamMesh);
+
+      const impactGlowMat = new THREE.ShaderMaterial({
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          varying vec2 vUv;
+          void main() {
+            float d = length(vUv - 0.5) * 2.0;
+            float glow = exp(-d * d * 7.5);
+            gl_FragColor = vec4(vec3(1.0, 0.98, 0.96) * glow * 1.5, glow);
+          }
+        `
+      });
+      const impactFlareMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), impactGlowMat);
+      impactFlareMesh.position.set(-0.74, -0.35, 0.35);
+      scene.add(impactFlareMesh);
+
+      const spectrumBeamMat = new THREE.ShaderMaterial({
+        uniforms,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform vec2 uMouse;
+          varying vec2 vUv;
+
+          vec3 getSpectrumColor(float t) {
+            vec3 violet = vec3(0.58, 0.22, 0.98);
+            vec3 cobalt = vec3(0.16, 0.58, 1.00);
+            vec3 cyan   = vec3(0.22, 0.88, 0.95);
+            vec3 amber  = vec3(1.00, 0.74, 0.24);
+            vec3 coral  = vec3(0.96, 0.34, 0.18);
+
+            vec3 col = mix(coral, amber, smoothstep(0.08, 0.34, t));
+            col = mix(col, cyan, smoothstep(0.34, 0.58, t));
+            col = mix(col, cobalt, smoothstep(0.58, 0.78, t));
+            col = mix(col, violet, smoothstep(0.78, 0.96, t));
+            return col;
+          }
+
+          float causticBokeh(vec2 uv, float time) {
+            float acc = 0.0;
+            for (int i = 0; i < 4; i++) {
+              float fi = float(i);
+              float speed = 0.25 + fi * 0.06;
+              vec2 center = vec2(
+                fract(0.22 + fi * 0.17 + time * speed * 0.35),
+                0.22 + 0.56 * fract(sin(fi * 78.233) * 43758.5453 + sin(time * 0.4 + fi) * 0.08)
+              );
+              vec2 diff = (uv - center) * vec2(2.4, 1.0);
+              float r = 0.14 + 0.05 * sin(fi * 2.1 + time);
+              float disc = smoothstep(r, r * 0.35, length(diff));
+              acc += disc * (0.28 + 0.12 * sin(time * 1.4 + fi));
+            }
+            return acc;
+          }
+
+          void main() {
+            float fanHalfWidth = mix(0.11, 0.50, pow(vUv.x, 0.88));
+            float signedY = (vUv.y - 0.5) / fanHalfWidth;
+
+            if (abs(signedY) > 1.15) discard;
+
+            float bandT = clamp(signedY * 0.5 + 0.5, 0.0, 1.0);
+            float striation = 0.88 + 0.12 * sin(bandT * 22.0 + uTime * 1.4 - vUv.x * 5.0);
+            vec3 specColor = getSpectrumColor(bandT) * striation;
+
+            float bottomFade = smoothstep(-1.12, -0.58, signedY);
+            float topFade = 1.0 - smoothstep(0.65, 1.08, signedY);
+            float edgeSoftness = bottomFade * topFade;
+
+            float originBlend = smoothstep(0.0, 0.06, vUv.x);
+            float exitBoost = exp(-vUv.x * 1.15) * 0.95 + 0.38;
+            float farFade = 1.0 - smoothstep(0.72, 1.0, vUv.x);
+
+            float bokeh = causticBokeh(vec2(vUv.x, bandT), uTime) * smoothstep(0.15, 0.65, vUv.x);
+
+            vec3 finalColor = specColor * (exitBoost + bokeh * 1.1) * edgeSoftness * originBlend * farFade;
+            float alpha = clamp((exitBoost * 0.85 + bokeh * 0.55) * edgeSoftness * originBlend * farFade, 0.0, 1.0);
+
+            gl_FragColor = vec4(finalColor, alpha);
+          }
+        `
+      });
+
+      const spectrumGeo = new THREE.PlaneGeometry(8.8, 3.6, 16, 8);
+      spectrumGeo.translate(4.4, 0, 0);
+
+      const spectrumMesh = new THREE.Mesh(spectrumGeo, spectrumBeamMat);
+      spectrumMesh.position.set(0.12, -0.14, -0.06);
+      spectrumMesh.rotation.z = 0.36;
+      scene.add(spectrumMesh);
+
+      const prismGroup = new THREE.Group();
+      prismGroup.position.set(0, -0.22, 0);
+      scene.add(prismGroup);
+
+      const prismGeo = new THREE.ConeGeometry(1.38, 1.78, 3, 1);
+      prismGeo.computeVertexNormals();
+
+      const prismGlassMat = new THREE.ShaderMaterial({
+        uniforms,
+        transparent: true,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          varying vec3 vLocalPos;
+          void main() {
+            vLocalPos = position;
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            vViewPosition = -mvPosition.xyz;
+            vNormal = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform vec2 uMouse;
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          varying vec3 vLocalPos;
+
+          void main() {
+            vec3 normal = normalize(vNormal);
+            vec3 viewDir = normalize(vViewPosition);
+
+            float fresnel = pow(1.0 - abs(dot(normal, viewDir)), 2.6);
+
+            float diag1 = sin(vLocalPos.x * 3.8 + vLocalPos.y * 2.6 + uTime * 0.7);
+            float diag2 = cos(vLocalPos.z * 4.2 - vLocalPos.y * 3.1 - uTime * 0.5);
+
+            vec3 cyanPocket   = vec3(0.15, 0.78, 1.00) * smoothstep(0.25, 0.95, diag1);
+            vec3 orangePocket = vec3(1.00, 0.38, 0.14) * smoothstep(0.30, 0.95, diag2);
+            vec3 violetPocket = vec3(0.62, 0.24, 0.98) * smoothstep(0.20, 0.90, -diag1 * diag2);
+
+            vec3 baseGlass = vec3(0.025, 0.028, 0.035);
+            vec3 internalRefraction = (cyanPocket + orangePocket + violetPocket) * (0.42 + fresnel * 0.75);
+            vec3 rimLight = vec3(0.85, 0.92, 1.0) * fresnel * 0.85;
+
+            vec3 color = baseGlass + internalRefraction + rimLight;
+            gl_FragColor = vec4(color, 0.94);
+          }
+        `
+      });
+
+      const prismMesh = new THREE.Mesh(prismGeo, prismGlassMat);
+      prismGroup.add(prismMesh);
+
+      const edgesGeo = new THREE.EdgesGeometry(prismGeo);
+      const edgesMat = new THREE.LineBasicMaterial({
+        color: 0xdbeafe,
+        transparent: true,
+        opacity: 0.42
+      });
+      const prismEdges = new THREE.LineSegments(edgesGeo, edgesMat);
+      prismGroup.add(prismEdges);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+      keyLight.position.set(-4, 3, 5);
+      scene.add(keyLight);
+
+      const spectrumBackLight = new THREE.PointLight(0x38bdf8, 2.2, 8);
+      spectrumBackLight.position.set(1.6, 0.6, 1.2);
+      scene.add(spectrumBackLight);
+
+      const autoOrbit = new THREE.Vector2(0.0, 0.12);
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+        camera.position.z = window.innerWidth < 640 ? 9.4 : 7.6;
+      });
+      if (window.innerWidth < 640) {
+        camera.position.z = 9.4;
+      }
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+        uniforms.uTime.value = elapsed;
+
+        autoOrbit.x = Math.sin(elapsed * 0.55) * 0.42;
+        autoOrbit.y = Math.cos(elapsed * 0.38) * 0.28;
+        uniforms.uMouse.value.copy(autoOrbit);
+
+        prismGroup.rotation.y = 0.42 + autoOrbit.x * 0.36 + Math.sin(elapsed * 0.4) * 0.06;
+        prismGroup.rotation.x = 0.16 - autoOrbit.y * 0.18;
+        prismGroup.position.y = -0.22 + Math.sin(elapsed * 1.1) * 0.035;
+
+        spectrumMesh.rotation.z = 0.36 + autoOrbit.y * 0.14;
+        incidentBeamMesh.rotation.z = -0.14 - autoOrbit.y * 0.06;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      // =====================================================================
+      // 2. MODALS, SCROLL FADE & LEGAL POLICY HANDLERS
+      // =====================================================================
+      const passModal = document.getElementById('pass-modal');
+      const btnClosePass = document.getElementById('btn-close-pass');
+      const btnContinuePass = document.getElementById('btn-continue-pass');
+      const canvasContainer = document.getElementById('prism-canvas-container');
+      const heroHeadlineWrapper = document.getElementById('hero-headline-wrapper');
+      const productsSectionEl = document.getElementById('products');
+      const blogsSectionEl = document.getElementById('blogs');
+      const contactForm = document.getElementById('contact-form');
+      const contactStatus = document.getElementById('contact-status');
+
+      // Softly dim fixed 3D prism canvas & apply smooth over-page depth scale between Products & Blogs
+      window.addEventListener('scroll', () => {
+        const scrollRatio = Math.min(1, window.scrollY / (window.innerHeight * 0.75));
+        canvasContainer.style.opacity = String(1 - scrollRatio * 0.65);
+
+        if (heroHeadlineWrapper) {
+          const headlineOpacity = Math.max(0, 1 - scrollRatio * 1.45);
+          heroHeadlineWrapper.style.opacity = String(headlineOpacity);
+          heroHeadlineWrapper.style.visibility = headlineOpacity <= 0.01 ? 'hidden' : 'visible';
+        }
+
+        if (productsSectionEl && blogsSectionEl) {
+          const blogsRect = blogsSectionEl.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          if (blogsRect.top < vh && blogsRect.top > 0) {
+            const overlap = 1 - blogsRect.top / vh;
+            const scale = 1 - overlap * 0.035;
+            const opacity = 1 - overlap * 0.35;
+            productsSectionEl.style.transform = `scale(${scale.toFixed(4)})`;
+            productsSectionEl.style.opacity = opacity.toFixed(3);
+          } else if (blogsRect.top >= vh) {
+            productsSectionEl.style.transform = 'scale(1)';
+            productsSectionEl.style.opacity = '1';
+          }
+        }
+      }, { passive: true });
+
+      function closePassModal() {
+        passModal.classList.add('hidden');
+        passModal.classList.remove('flex');
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          contactStatus.textContent = 'Message received — we will reply shortly.';
+          contactForm.reset();
+          setTimeout(() => {
+            contactStatus.textContent = '';
+          }, 4000);
+        });
+      }
+
+      const footerNewsletterForm = document.getElementById('footer-newsletter-form');
+      const footerNewsletterStatus = document.getElementById('footer-newsletter-status');
+      if (footerNewsletterForm) {
+        footerNewsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailVal = document.getElementById('footer-newsletter-email').value.trim();
+          if (!emailVal) return;
+          footerNewsletterStatus.textContent = `Subscribed (${emailVal}) — check your inbox for confirmation.`;
+          footerNewsletterForm.reset();
+          setTimeout(() => {
+            footerNewsletterStatus.textContent = '';
+          }, 4500);
+        });
+      }
+
+      btnClosePass.addEventListener('click', closePassModal);
+      btnContinuePass.addEventListener('click', closePassModal);
+      passModal.addEventListener('click', (e) => {
+        if (e.target === passModal) closePassModal();
+      });
+
+      // Legal Modal (Privacy, Terms, Disclosure, Cookies)
+      const LEGAL_DOCS = {
+        privacy: {
+          tag: 'PRIVACY POLICY',
+          title: 'Privacy & Data Protection',
+          body: 'We collect only minimal, anonymized telemetry required to operate and secure our edge network. We never sell personal data, and all newsletter or contact submissions are encrypted in transit and at rest.'
+        },
+        terms: {
+          tag: 'TERMS OF SERVICE',
+          title: 'Terms & Acceptable Use',
+          body: 'All platform APIs, visual shaders, and editorial blog publications are provided under our standard commercial and developer license agreements.'
+        },
+        disclosure: {
+          tag: 'EDITORIAL & AFFILIATE DISCLOSURE',
+          title: 'Transparency & Disclosure',
+          body: 'Some articles, product showcases, or partner links featured on Prism Spectrum may include sponsored placements or affiliate partnerships. All editorial reviews and engineering benchmarks remain independent and unbiased.'
+        },
+        cookies: {
+          tag: 'COOKIE PREFERENCES',
+          title: 'Cookie Policy',
+          body: 'Essential session cookies keep navigation preferences and security tokens active. Optional performance cookies help us measure WebGL frame smoothness across devices.'
+        }
+      };
+
+      const legalModal = document.getElementById('legal-modal');
+      const btnCloseLegal = document.getElementById('btn-close-legal');
+      const btnAcceptLegal = document.getElementById('btn-accept-legal');
+
+      document.querySelectorAll('.legal-modal-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const doc = LEGAL_DOCS[btn.dataset.legal] || LEGAL_DOCS.privacy;
+          document.getElementById('legal-modal-tag').textContent = doc.tag;
+          document.getElementById('legal-modal-title').textContent = doc.title;
+          document.getElementById('legal-modal-body').textContent = doc.body;
+          legalModal.classList.remove('hidden');
+          legalModal.classList.add('flex');
+        });
+      });
+
+      function closeLegalModal() {
+        legalModal.classList.add('hidden');
+        legalModal.classList.remove('flex');
+      }
+
+      btnCloseLegal.addEventListener('click', closeLegalModal);
+      btnAcceptLegal.addEventListener('click', closeLegalModal);
+      legalModal.addEventListener('click', (e) => {
+        if (e.target === legalModal) closeLegalModal();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePassModal();
+          closeBlogsLightbox();
+          closeLegalModal();
+        }
+      });
+
+      // Initialize Notifications UI (bell in header)
+      if (typeof initNotifications === 'function') {
+        const bellContainer = document.getElementById('notification-bell-container');
+        if (bellContainer) {
+          initNotifications(bellContainer);
+        }
+      }
+
+      // =====================================================================
+      // 3. DUAL-ROW PRODUCT CARDS WITH PHOTO IMAGES & OVERLAID WORD
+      // =====================================================================
+      const PRODUCT_CATEGORIES = (window.__HOME_PRODUCTs_DATA__ && window.__HOME_PRODUCTs_DATA__.length > 0)
+        ? window.__HOME_PRODUCTs_DATA__
+        : [
+          { word: "Runtime", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80", palette: ["#38bdf8", "#0b192c"] },
+        { word: "Optics", image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80", palette: ["#818cf8", "#12132e"] },
+        { word: "Storage", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80", palette: ["#fb923c", "#261308"] },
+        { word: "Shaders", image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=600&q=80", palette: ["#c084fc", "#1c0d2b"] },
+        { word: "Edge", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", palette: ["#2dd4bf", "#081f1e"] },
+        { word: "Vectors", image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80", palette: ["#f43f5e", "#260910"] },
+        { word: "Neural", image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80", palette: ["#60a5fa", "#0c182e"] },
+        { word: "Streams", image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80", palette: ["#34d399", "#082117"] },
+        { word: "Canvas", image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80", palette: ["#fbbf24", "#241907"] },
+        { word: "Compute", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80", palette: ["#a855f7", "#190b29"] },
+        { word: "Mesh", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80", palette: ["#22d3ee", "#071d24"] },
+        { word: "Security", image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80", palette: ["#f472b6", "#240a18"] },
+        { word: "Analytics", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80", palette: ["#4ade80", "#092112"] },
+        { word: "Deploy", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80", palette: ["#94a3b8", "#11161d"] },
+        { word: "Sync", image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80", palette: ["#38bdf8", "#091829"] },
+        { word: "Studio", image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=600&q=80", palette: ["#f97316", "#241106"] }
+      ];
+      window.__HOME_PRODUCTS_REF = PRODUCT_CATEGORIES;
+
+      function generateFallbackCoverUrl(c1, c2, variant) {
+        const c = document.createElement('canvas');
+        c.width = 440;
+        c.height = 300;
+        const ctx = c.getContext('2d');
+        const bg = ctx.createLinearGradient(0, 0, 440, 300);
+        bg.addColorStop(0, c2);
+        bg.addColorStop(1, '#06120e');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 440, 300);
+
+        const glow = ctx.createRadialGradient(220, 150, 16, 220, 150, 195);
+        glow.addColorStop(0, c1 + 'cc');
+        glow.addColorStop(0.55, c1 + '33');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 440, 300);
+        return c.toDataURL('image/png');
+      }
+
+      const productMarqueeContainer = document.getElementById('product-marquee-container');
+      const productRow1El = document.getElementById('product-marquee-row-1');
+      const productRow2El = document.getElementById('product-marquee-row-2');
+
+      const buildProductMarqueeRow = (trackEl, items, offsetIdx) => {
+        const doubled = [...items, ...items];
+        return doubled.map((item, i) => {
+          const card = document.createElement('div');
+          card.className = 'product-marquee-card';
+          const fallbackUrl = generateFallbackCoverUrl(item.palette[0], item.palette[1], i + offsetIdx);
+          card.innerHTML = `
+            <img src="${item.image}" alt="${item.word}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
+            <div class="product-marquee-overlay">
+              <span class="product-marquee-word">${item.word}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            // Use product ID if available, otherwise fall back to word
+            const navId = item.id || item.word;
+            window.location.href = `products.html?id=${encodeURIComponent(navId)}`;
+          });
+          trackEl.appendChild(card);
+          return { el: card };
+        });
+      };
+
+      const prodRow1Cards = buildProductMarqueeRow(productRow1El, PRODUCT_CATEGORIES.slice(0, 8), 0);
+      const prodRow2Cards = buildProductMarqueeRow(productRow2El, PRODUCT_CATEGORIES.slice(8, 16), 8);
+
+      // Expose rebuild function for real-time updates from home.js
+      window.__REBUILD_PRODUCT_MARQUEE__ = (newProducts) => {
+        // Clear existing cards
+        productRow1El.innerHTML = '';
+        productRow2El.innerHTML = '';
+        // Rebuild with new data
+        const newRow1Cards = buildProductMarqueeRow(productRow1El, newProducts.slice(0, 8), 0);
+        const newRow2Cards = buildProductMarqueeRow(productRow2El, newProducts.slice(8, 16), 8);
+        // Update the animated arrays by reference
+        prodRow1Cards.length = 0;
+        prodRow1Cards.push(...newRow1Cards);
+        prodRow2Cards.length = 0;
+        prodRow2Cards.push(...newRow2Cards);
+        console.log('[home] Product marquee rebuilt with', newProducts.length, 'items');
+      };
+
+      let prodMarqueePaused = false;
+      productMarqueeContainer.addEventListener('mouseenter', () => { prodMarqueePaused = true; });
+      productMarqueeContainer.addEventListener('mouseleave', () => { prodMarqueePaused = false; });
+
+      let prodOffset1 = 0;
+      let prodOffset2 = 0;
+      let prodLastTime = performance.now();
+
+      function smoothstepProd(e0, e1, x) {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function animateProductMarquee(now) {
+        const dt = Math.min(0.05, (now - prodLastTime) / 1000);
+        prodLastTime = now;
+
+        const isMobile = window.innerWidth < 640;
+        const cardW = isMobile ? 192 : 234;
+        const gap = isMobile ? 16 : 22;
+        const step = cardW + gap;
+        const stripW = prodRow1Cards.length * step;
+        const viewW = productMarqueeContainer.clientWidth || window.innerWidth;
+        const centerX = viewW / 2;
+
+        const speed = prodMarqueePaused ? 16 : 48;
+        prodOffset1 = (prodOffset1 + speed * dt) % stripW;
+        prodOffset2 = (prodOffset2 - (speed * 0.96) * dt + stripW) % stripW;
+
+        const updateCards = (cards, offset) => {
+          for (let i = 0; i < cards.length; i++) {
+            const x = ((i * step + offset + stripW) % stripW) - step;
+            const cardCenter = x + cardW / 2;
+            const dist = Math.abs(cardCenter - centerX);
+            const norm = Math.min(1, dist / (viewW * 0.52));
+            const focus = 1.0 - smoothstepProd(0.14, 0.98, norm);
+            const opacity = Math.pow(focus, 1.35);
+            const scale = 0.85 + 0.20 * focus;
+
+            cards[i].el.style.opacity = opacity.toFixed(3);
+            cards[i].el.style.transform = `translate3d(${x.toFixed(1)}px, -50%, 0) scale(${scale.toFixed(3)})`;
+            cards[i].el.style.zIndex = String(Math.round(focus * 20));
+            cards[i].el.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
+          }
+        };
+
+        updateCards(prodRow1Cards, prodOffset1);
+        updateCards(prodRow2Cards, prodOffset2);
+        requestAnimationFrame(animateProductMarquee);
+      }
+
+      requestAnimationFrame(animateProductMarquee);
+
+      // =====================================================================
+      // 4. 3D SPIRAL HELIX FOR BLOGS SECTION (PHOTO IMAGES + TITLE ON CARD)
+      // =====================================================================
+      const BLOG_ITEMS = (window.__HOME_BLOGS_DATA__ && window.__HOME_BLOGS_DATA__.length > 0)
+        ? window.__HOME_BLOGS_DATA__
+        : [
+          { title: "SPECTRUM 4.2 RELEASE", subtitle: "CORE ENGINE", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=640&q=85", palette: ["#d4af37", "#153328", "#07130f"], desc: "Introducing zero-config edge streaming, sub-millisecond state sync, and native GPU shader pipelines across all global nodes.", slug: "the-dream-machine", id: "the-dream-machine" },
+        { title: "78% FASTER COLD STARTS", subtitle: "EDGE RUNTIME", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=640&q=85", palette: ["#e5c76b", "#1b4332", "#081712"], desc: "Architectural deep dive into isolate snapshotting and distributed memory pooling across 42 edge regions.", slug: "the-electric-commons", id: "the-electric-commons" },
+        { title: "KEYNOTE RECAP", subtitle: "SPECIAL EVENT", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=640&q=85", palette: ["#f59e0b", "#14362a", "#07140f"], desc: "Highlights from our annual developer showcase featuring live 3D web demos, spatial UI primitives, and community awards.", slug: "letters-to-a-young-builder", id: "letters-to-a-young-builder" },
+        { title: "OPTIC CANVAS ENGINE", subtitle: "WEBGL GRAPHICS", image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=640&q=85", palette: ["#34d399", "#0f3d2e", "#061410"], desc: "Hardware-accelerated scene graph rendering with automatic instancing, post-processing bloom, and mobile thermal throttling.", slug: "marbled-synthesis", id: "marbled-synthesis" },
+        { title: "RAY MESH DB LAUNCH", subtitle: "DATA FABRIC", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=640&q=85", palette: ["#fbbf24", "#183d30", "#081510"], desc: "Distributed relational and vector storage with instant copy-on-write database branching for every preview deployment.", slug: "high-growth-handbook", id: "high-growth-handbook" },
+        { title: "ZERO-LATENCY COLLAB", subtitle: "REAL-TIME SYNC", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=85", palette: ["#2dd4bf", "#12382b", "#061410"], desc: "Conflict-free replicated data types built directly into the runtime layer for effortless multiplayer editing.", slug: "natural-luxury", id: "natural-luxury" },
+        { title: "GLSL SHADER TOOLKIT", subtitle: "SHADER STUDIO", image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=640&q=85", palette: ["#d4af37", "#16382b", "#071410"], desc: "A curated library of composable noise, dispersion, and volumetric lighting modules ready for production.", slug: "where-is-my-flying-car", id: "where-is-my-flying-car" },
+        { title: "ENTERPRISE SLA 99.999%", subtitle: "CLOUD INFRA", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=640&q=85", palette: ["#e5c76b", "#133327", "#06120e"], desc: "Multi-region active-active failover with automated traffic shifting and cryptographic audit logs.", slug: "the-scout-mindset", id: "the-scout-mindset" },
+        { title: "EDGE MODEL INFERENCE", subtitle: "NEURAL COMPUTE", image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=640&q=85", palette: ["#34d399", "#153b2d", "#071410"], desc: "Run quantized embedding and vision models directly alongside your API routes with zero cold-boot overhead.", slug: "crimson-signal", id: "crimson-signal" },
+        { title: "OPEN SOURCE GRANTS", subtitle: "COMMUNITY", image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=640&q=85", palette: ["#fbbf24", "#193d2f", "#081510"], desc: "Funding 25 independent creative coders and open-source maintainers pushing the boundaries of web graphics.", slug: "letters-to-a-young-builder", id: "letters-to-a-young-builder-2" },
+        { title: "NEXT-GEN CLI 5.0", subtitle: "DEVELOPER TOOLS", image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=640&q=85", palette: ["#2dd4bf", "#113327", "#06120e"], desc: "Instant local tunnel previews, real-time flamegraphs, and one-command rollbacks from your terminal.", slug: "the-electric-commons", id: "the-electric-commons-2" },
+        { title: "DESIGN SYSTEM TOKENS", subtitle: "INTERFACE KIT", image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=640&q=85", palette: ["#d4af37", "#183b2e", "#071410"], desc: "Unified contrast scales, kinetic motion curves, and accessible keyboard primitives for editorial web apps.", slug: "the-dream-machine", id: "the-dream-machine-2" }
+      ];
+      window.__HOME_BLOGS_REF = BLOG_ITEMS;
+
+      function drawBlogCardCanvas(canvas, ctx, item, index, imgElement = null) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const [c1, c2, bg] = item.palette;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Top Image Frame inside the 3D Spiral Card
+        const pad = 22;
+        const imgBoxH = h - 166;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, w - pad * 2, imgBoxH, 16);
+        ctx.clip();
+
+        if (imgElement) {
+          // Cover-crop the loaded photograph cleanly into the card artwork frame
+          const boxW = w - pad * 2;
+          const imgRatio = imgElement.width / imgElement.height;
+          const boxRatio = boxW / imgBoxH;
+          let drawW = boxW;
+          let drawH = imgBoxH;
+          let offsetX = pad;
+          let offsetY = pad;
+
+          if (imgRatio > boxRatio) {
+            drawW = imgBoxH * imgRatio;
+            offsetX = pad - (drawW - boxW) / 2;
+          } else {
+            drawH = boxW / imgRatio;
+            offsetY = pad - (drawH - imgBoxH) / 2;
+          }
+          ctx.drawImage(imgElement, offsetX, offsetY, drawW, drawH);
+
+          // Subtle emerald/gold editorial vignette over image bottom
+          const imgShade = ctx.createLinearGradient(0, pad + imgBoxH * 0.45, 0, pad + imgBoxH);
+          imgShade.addColorStop(0, 'rgba(6, 18, 14, 0)');
+          imgShade.addColorStop(1, 'rgba(6, 18, 14, 0.78)');
+          ctx.fillStyle = imgShade;
+          ctx.fillRect(pad, pad, boxW, imgBoxH);
+        } else {
+          // Rich Emerald & Gold fallback gradient while photo streams in
+          const boxGrad = ctx.createLinearGradient(pad, pad, w - pad, pad + imgBoxH);
+          boxGrad.addColorStop(0, c2);
+          boxGrad.addColorStop(1, c1 + '88');
+          ctx.fillStyle = boxGrad;
+          ctx.fillRect(pad, pad, w - pad * 2, imgBoxH);
+        }
+
+        // Subtle gold inner border around photo
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pad, pad, w - pad * 2, imgBoxH);
+        ctx.restore();
+
+        // Editorial Blog Metadata & Title on Card
+        const num = String(index + 1).padStart(2, '0');
+        ctx.fillStyle = '#e5c76b';
+        ctx.font = '500 13px "JetBrains Mono", monospace';
+        ctx.fillText(`BLOG ${num} • ${item.subtitle}`, pad, h - 98);
+
+        // Word-wrap blog title cleanly up to 2 lines
+        ctx.fillStyle = '#f7f3ea';
+        ctx.font = '700 23px "Inter", sans-serif';
+        const maxTextW = w - pad * 2;
+        const words = item.title.split(' ');
+        const lines = [];
+        let currentLine = '';
+        for (const word of words) {
+          const testLine = currentLine ? `${currentLine} ${word}` : word;
+          if (ctx.measureText(testLine).width > maxTextW && currentLine) {
+            lines.push(currentLine);
+            currentLine = word;
+          } else {
+            currentLine = testLine;
+          }
+        }
+        if (currentLine) lines.push(currentLine);
+
+        lines.slice(0, 2).forEach((line, lIdx) => {
+          ctx.fillText(line, pad, h - 62 + lIdx * 28);
+        });
+
+        // Outer Royal Gold Card Border
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(1.5, 1.5, w - 3, h - 3, 20);
+        ctx.stroke();
+      }
+
+      function createBlogPlateTexture(item, index, onImageUpdated) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 480;
+        canvas.height = 620;
+        const ctx = canvas.getContext('2d');
+
+        // Draw immediate fallback frame first
+        drawBlogCardCanvas(canvas, ctx, item, index, null);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.needsUpdate = true;
+
+        // Asynchronously load the blog cover photo and refresh the 3D texture
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          drawBlogCardCanvas(canvas, ctx, item, index, img);
+          tex.needsUpdate = true;
+          if (onImageUpdated) {
+            onImageUpdated(canvas.toDataURL('image/png'));
+          }
+        };
+        img.src = item.image;
+
+        return { tex, initialUrl: canvas.toDataURL('image/png') };
+      }
+
+      const blogsContainer = document.getElementById('blogs-helix-container');
+      const blogsScene = new THREE.Scene();
+
+      const blogsCamera = new THREE.PerspectiveCamera(
+        42,
+        blogsContainer.clientWidth / blogsContainer.clientHeight,
+        0.1,
+        60
+      );
+      blogsCamera.position.set(0, 0, 9.4);
+
+      const blogsRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      blogsRenderer.setClearColor(0x000000, 0);
+      blogsRenderer.setSize(blogsContainer.clientWidth, blogsContainer.clientHeight);
+      blogsRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+      blogsContainer.appendChild(blogsRenderer.domElement);
+
+      const BLOG_COUNT = BLOG_ITEMS.length;
+      const HELIX_RADIUS = 3.5;
+      const HELIX_PITCH = 0.86;
+      const HELIX_ANGLE_STEP = 0.62;
+      const HELIX_FADE_BOUNDARY = 4.6;
+
+      const blogsHelixGroup = new THREE.Group();
+      blogsScene.add(blogsHelixGroup);
+
+      function buildCurvedPlane(w, h, r, segs = 14) {
+        const g = new THREE.PlaneGeometry(w, h, segs, 1);
+        const p = g.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const x = p.getX(i);
+          const theta = x / r;
+          p.setX(i, Math.sin(theta) * r);
+          p.setZ(i, (Math.cos(theta) - 1) * r);
+        }
+        g.computeVertexNormals();
+        return g;
+      }
+
+      const blogCardGeo = buildCurvedPlane(1.75, 2.25, HELIX_RADIUS, 14);
+      const blogMeshes = [];
+      const blogDataUrls = new Array(BLOG_COUNT);
+
+      BLOG_ITEMS.forEach((item, idx) => {
+        const { tex, initialUrl } = createBlogPlateTexture(item, idx, (updatedUrl) => {
+          blogDataUrls[idx] = updatedUrl;
+        });
+        blogDataUrls[idx] = initialUrl;
+
+        const mat = new THREE.MeshBasicMaterial({
+          map: tex,
+          transparent: true,
+          opacity: 1,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        const mesh = new THREE.Mesh(blogCardGeo, mat);
+        mesh.userData = { index: idx, hoverBoost: 0 };
+        blogsHelixGroup.add(mesh);
+        blogMeshes.push(mesh);
+      });
+
+      // Expose rebuild function for real-time updates from home.js
+      window.__REBUILD_BLOGS_HELIX__ = (newBlogs) => {
+        // Remove existing meshes
+        blogMeshes.forEach(mesh => {
+          blogsHelixGroup.remove(mesh);
+          mesh.geometry.dispose();
+          mesh.material.map?.dispose();
+          mesh.material.dispose();
+        });
+        blogMeshes.length = 0;
+        blogDataUrls.length = 0;
+
+        // Rebuild with new data
+        newBlogs.forEach((item, idx) => {
+          const { tex, initialUrl } = createBlogPlateTexture(item, idx, (updatedUrl) => {
+            blogDataUrls[idx] = updatedUrl;
+          });
+          blogDataUrls[idx] = initialUrl;
+
+          const mat = new THREE.MeshBasicMaterial({
+            map: tex,
+            transparent: true,
+            opacity: 1,
+            side: THREE.DoubleSide,
+            depthWrite: false
+          });
+          const mesh = new THREE.Mesh(blogCardGeo, mat);
+          mesh.userData = { index: idx, hoverBoost: 0 };
+          blogsHelixGroup.add(mesh);
+          blogMeshes.push(mesh);
+        });
+        console.log('[home] Blogs helix rebuilt with', newBlogs.length, 'items');
+      };
+
+      let blogsTargetScroll = 0;
+      let blogsCurrentScroll = 0;
+      let blogsDragging = false;
+      let blogsDragStartY = 0;
+      let blogsDragStartScroll = 0;
+      let blogsDragMoved = 0;
+
+      blogsContainer.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = Math.max(-120, Math.min(120, e.deltaY));
+        blogsTargetScroll += delta * 0.0024;
+      }, { passive: false });
+
+      blogsContainer.addEventListener('pointerdown', (e) => {
+        blogsDragging = true;
+        blogsDragStartY = e.clientY;
+        blogsDragStartScroll = blogsTargetScroll;
+        blogsDragMoved = 0;
+      });
+
+      const blogsRaycaster = new THREE.Raycaster();
+      const blogsPointer = new THREE.Vector2(-99, -99);
+
+      window.addEventListener('pointermove', (e) => {
+        const rect = blogsContainer.getBoundingClientRect();
+        blogsPointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        blogsPointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        if (!blogsDragging) return;
+        const dy = e.clientY - blogsDragStartY;
+        blogsDragMoved = Math.abs(dy);
+        blogsTargetScroll = blogsDragStartScroll - dy * 0.008;
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (blogsDragging && blogsDragMoved < 6) {
+          const rect = blogsContainer.getBoundingClientRect();
+          blogsPointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          blogsPointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          blogsRaycaster.setFromCamera(blogsPointer, blogsCamera);
+          const hits = blogsRaycaster.intersectObjects(blogMeshes);
+          const validHit = hits.find((h) => h.object.material.opacity > 0.28);
+          if (validHit) {
+            const idx = validHit.object.userData.index;
+            const item = BLOG_ITEMS[idx];
+            // Navigate to blogs page with slug/id for deep linking
+            const navId = item.slug || item.id || item.title;
+            window.location.href = `blogs.html?slug=${encodeURIComponent(navId)}`;
+          }
+        }
+        blogsDragging = false;
+      });
+
+      const blogsActivePill = document.getElementById('blogs-active-pill');
+      const blogsActiveIdxEl = document.getElementById('blogs-active-index');
+      const blogsActiveSubtitleEl = document.getElementById('blogs-active-subtitle');
+      const blogsActiveTitleEl = document.getElementById('blogs-active-title');
+      const blogsLightboxModal = document.getElementById('blogs-lightbox-modal');
+      let lastBlogFocusIdx = -1;
+
+      function closeBlogsLightbox() {
+        blogsLightboxModal.classList.add('hidden');
+        blogsLightboxModal.classList.remove('flex');
+      }
+
+      document.getElementById('blogs-lightbox-close').addEventListener('click', closeBlogsLightbox);
+      blogsLightboxModal.addEventListener('click', (e) => {
+        if (e.target === blogsLightboxModal) closeBlogsLightbox();
+      });
+
+      blogsActivePill.addEventListener('click', () => {
+        const idx = lastBlogFocusIdx >= 0 ? lastBlogFocusIdx : 0;
+        const item = BLOG_ITEMS[idx];
+        const navId = item.slug || item.id || item.title;
+        window.location.href = `blogs.html?slug=${encodeURIComponent(navId)}`;
+      });
+
+      function smoothstepHelix(e0, e1, x) {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      let isBlogsVisible = true;
+      const blogsObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isBlogsVisible = entry.isIntersecting;
+        });
+      }, { threshold: 0.05 });
+      blogsObserver.observe(blogsContainer);
+
+      window.addEventListener('resize', () => {
+        if (!blogsContainer.clientWidth || !blogsContainer.clientHeight) return;
+        blogsCamera.aspect = blogsContainer.clientWidth / blogsContainer.clientHeight;
+        blogsCamera.updateProjectionMatrix();
+        blogsRenderer.setSize(blogsContainer.clientWidth, blogsContainer.clientHeight);
+        blogsCamera.position.z = window.innerWidth < 640 ? 11.4 : 9.4;
+      });
+      if (window.innerWidth < 640) {
+        blogsCamera.position.z = 11.4;
+      }
+
+      function animateBlogsHelix() {
+        requestAnimationFrame(animateBlogsHelix);
+        if (!isBlogsVisible) return;
+
+        if (!blogsDragging && blogsLightboxModal.classList.contains('hidden')) {
+          blogsTargetScroll += 0.0055;
+        }
+
+        blogsCurrentScroll += (blogsTargetScroll - blogsCurrentScroll) * 0.085;
+
+        const halfN = BLOG_COUNT / 2;
+        let hoveredBlogMesh = null;
+
+        if (!blogsDragging && blogsLightboxModal.classList.contains('hidden')) {
+          blogsRaycaster.setFromCamera(blogsPointer, blogsCamera);
+          const hits = blogsRaycaster.intersectObjects(blogMeshes);
+          const valid = hits.find((h) => h.object.material.opacity > 0.35);
+          hoveredBlogMesh = valid ? valid.object : null;
+          blogsContainer.style.cursor = hoveredBlogMesh ? 'pointer' : 'grab';
+        }
+
+        let closestDist = Infinity;
+        let closestIdx = 0;
+
+        for (let i = 0; i < BLOG_COUNT; i++) {
+          const mesh = blogMeshes[i];
+          let relIndex = ((i - blogsCurrentScroll) % BLOG_COUNT + BLOG_COUNT) % BLOG_COUNT;
+          if (relIndex > halfN) relIndex -= BLOG_COUNT;
+
+          const angle = relIndex * HELIX_ANGLE_STEP;
+          const y = relIndex * HELIX_PITCH;
+          const x = Math.sin(angle) * HELIX_RADIUS;
+          const z = Math.cos(angle) * HELIX_RADIUS;
+
+          mesh.position.set(x, y, z);
+          mesh.rotation.y = angle;
+          mesh.rotation.z = Math.sin(angle) * -0.04;
+
+          const distFromCenter = Math.abs(y);
+          if (distFromCenter < closestDist) {
+            closestDist = distFromCenter;
+            closestIdx = i;
+          }
+
+          const normDist = Math.min(1, distFromCenter / HELIX_FADE_BOUNDARY);
+          const centerFocus = 1.0 - smoothstepHelix(0.28, 1.0, normDist);
+          const frontFactor = 0.86 + 0.14 * ((Math.cos(angle) + 1) * 0.5);
+          const opacity = Math.pow(centerFocus, 1.05) * frontFactor;
+
+          mesh.material.opacity = opacity;
+          mesh.visible = opacity > 0.006;
+
+          const targetHover = hoveredBlogMesh === mesh ? 1.0 : 0.0;
+          mesh.userData.hoverBoost += (targetHover - mesh.userData.hoverBoost) * 0.14;
+
+          const scale = (0.82 + 0.26 * centerFocus) * (1.0 + mesh.userData.hoverBoost * 0.07);
+          mesh.scale.setScalar(scale);
+          mesh.renderOrder = Math.round((z + HELIX_RADIUS * 2) * 100);
+        }
+
+        if (closestIdx !== lastBlogFocusIdx) {
+          lastBlogFocusIdx = closestIdx;
+          blogsActiveIdxEl.textContent = `${String(closestIdx + 1).padStart(2, '0')} / ${String(BLOG_COUNT).padStart(2, '0')}`;
+          blogsActiveSubtitleEl.textContent = BLOG_ITEMS[closestIdx].subtitle;
+          blogsActiveTitleEl.textContent = BLOG_ITEMS[closestIdx].title;
+        }
+
+        blogsRenderer.render(blogsScene, blogsCamera);
+      }
+
+      animateBlogsHelix();
+    });
+  </script>
+</body>
+</html>

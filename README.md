@@ -1,0 +1,143 @@
+# Prism Spectrum — Full-Stack Dynamic 3D Web
+
+A unified full-stack application built from three standalone 3D HTML designs, powered by a **Supabase + GitHub hybrid architecture** and deployed on **Cloudflare Pages**.
+
+## Design
+
+All three pages preserve their exact original visual design — no CSS, layout, or Three.js changes. Only the data source has been made dynamic:
+
+| Page | Original File | Dynamic Data Source |
+|------|--------------|---------------------|
+| Home | `3d_prism_home_about_products_blogs_showcase.html` | Supabase `products` + `blog_posts` |
+| Products Catalog | `3d_morphing_particle_bubble_hero_supabase_product_catalog (1).html` | Supabase `products` + `categories` |
+| Blogs | `3d_editorial_bookshelf_blog (4).html` | Supabase `blog_posts` + GitHub MDX |
+
+## Architecture
+
+**Hybrid Stack (recommended from the project plan):**
+
+- **Supabase** (PostgreSQL + Storage + RLS): products, categories, blog metadata, ad slots
+- **GitHub**: long-form blog article bodies (MDX, version-controlled, CDN-served via raw.githubusercontent.com)
+- **Cloudflare Pages**: static hosting, global CDN, edge functions, env vars
+
+## Project Structure
+
+```
+prism-spectrum/
+├── index.html                  # Home page (Prism 3D, dynamic products + blogs)
+├── products.html               # Products catalog (dynamic categories + grid)
+├── blogs.html                  # Blogs (dynamic archive + GitHub MDX reader)
+├── js/
+│   ├── lib/
+│   │   ├── supabase-client.js  # Supabase client singleton
+│   │   ├── api-helpers.js      # Typed Supabase query wrappers
+│   │   ├── github-fetcher.js   # GitHub MDX content fetcher
+│   │   └── utils.js            # Formatting, slugify, image helpers
+│   ├── home.js                 # Home page data wiring
+│   ├── products.js             # Products catalog data wiring
+│   └── blogs.js                # Blogs data wiring
+├── sql/
+│   ├── schema.sql              # Tables, indexes, RLS policies, storage buckets
+│   └── seed.sql                # Seed data (products, categories, blog posts, ad slots)
+├── blog-content/
+│   └── posts/
+│       ├── spectrum-4-2.mdx    # Sample long-form blog content
+│       └── 78-percent-faster-cold-starts.mdx
+├── .env.example                # Environment variable template
+└── README.md                   # This file
+```
+
+## Quick Start
+
+### 1. Create a Supabase project
+
+1. Go to [supabase.com](https://supabase.com) and create a new project
+2. Copy your **Project URL** and **Anon Key** from Settings → API
+
+### 2. Set up the database
+
+Open the Supabase SQL Editor and run:
+
+1. `sql/schema.sql` — creates tables, indexes, RLS policies, storage buckets
+2. `sql/seed.sql` — populates initial data
+
+### 3. Configure environment variables
+
+**Option A: Cloudflare Pages (production)**
+Set these in your Cloudflare Pages dashboard (Settings → Environment variables):
+
+```
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_ANON_KEY=your-anon-key-here
+GITHUB_OWNER=your-github-username
+GITHUB_REPO=your-blog-content-repo
+GITHUB_BRANCH=main
+```
+
+**Option B: Local development**
+Edit the `<meta>` tags in each HTML file, or set `window.SUPABASE_URL` and `window.SUPABASE_ANON_KEY` before the module scripts load.
+
+Or copy `.env.example` to `.env` and use a local dev server that injects env vars.
+
+### 4. Set up GitHub for blog content (optional)
+
+Create a GitHub repo for your MDX blog posts. Add files like:
+
+```
+blog-content/posts/spectrum-4-2.mdx
+```
+
+Set `GITHUB_OWNER`, `GITHUB_REPO`, and `GITHUB_BRANCH` env vars. The `github_content_path` column in `blog_posts` maps to file paths in this repo (e.g., `posts/spectrum-4-2.mdx`).
+
+### 5. Run locally
+
+Serve the static files:
+
+```bash
+# Using npx
+npx serve prism-spectrum
+
+# Or Python
+cd prism-spectrum && python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/index.html`. If Supabase isn't configured, the pages render with static seed data (design unchanged).
+
+### 6. Deploy to Cloudflare Pages
+
+1. Push this project to a GitHub repository
+2. Connect the repo to Cloudflare Pages
+3. Build command: leave blank (static site)
+4. Output directory: `/` (root)
+5. Add the environment variables from step 3
+6. Deploy
+
+## Data Flow
+
+```
+Supabase (PostgreSQL)
+  ├── products      → Home marquee + Products catalog grid + Detail modal
+  ├── categories    → Products filter bubbles
+  ├── blog_posts    → Home helix + Blogs archive grid
+  └── ad_slots      → Sidebar / inline ad placements
+          │
+          ▼ (metadata only)
+GitHub (raw.githubusercontent.com)
+  └── posts/*.mdx   → Long-form article bodies (fetched on demand)
+```
+
+## RLS Policy
+
+All tables have public `SELECT` access for `anon` and `authenticated` roles. No public write access — content is managed via the Supabase Dashboard or service role.
+
+## Development Notes
+
+- **Do not modify CSS, class names, or Three.js shaders** — the visual design is locked
+- Dynamic data is injected into existing containers using existing CSS classes
+- All HTML files include `<meta>` tags for Supabase/GitHub configuration
+- Fallback static data ensures the site works without Supabase (offline/demo mode)
+- The Supabase client reads config from `window.*`, `<meta>` tags, or environment variables
+
+## License
+
+MIT — build something beautiful.
