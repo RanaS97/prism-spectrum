@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /sql/
+
+Sitemap: https://prism-spectrum.pages.dev/sitemap.xml

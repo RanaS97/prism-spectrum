@@ -58,6 +58,8 @@ function toPostShape(row, idx) {
     date: formatDate(row.published_at),
     category: (row.category || 'ESSAY').toUpperCase(),
     coverImage: resolveImageUrl(row.cover_image_url, `https://placehold.co/700x700/0b120e/d4af37?text=${encodeURIComponent(row.title)}`),
+    seoTitle: row.seo_title || '',
+    seoDescription: row.seo_description || '',
     coverCaption: 'Editorial Cover Plate · Archived Edition',
     contentHtml: '', // filled from GitHub on open
     paragraphs,

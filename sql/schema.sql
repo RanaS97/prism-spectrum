@@ -44,6 +44,8 @@ create table if not exists public.products (
   id uuid primary key default gen_random_uuid(),
   title text not null,                       -- card word / product name
   code text unique,                          -- PCODE, e.g. "PRD-1001" (searchable, shown on detail)
+  seo_title text,                            -- search title (falls back to title + code)
+  seo_description text,                      -- search description (falls back to short_desc)
   category text not null default 'MODULE',   -- badge / category filter value (must match a categories.name)
   description text,                          -- full detail-page description
   short_desc text,                           -- short card blurb
@@ -74,6 +76,8 @@ create table if not exists public.blog_posts (
   slug text unique,                          -- e.g. "spectrum-4-2-release" (reader deep link)
   author text not null default 'EDITORIAL DESK',
   trending_rank int not null default 0,      -- higher = more trending (home helix order)
+  seo_title text,                            -- search title (falls back to title)
+  seo_description text,                      -- search description (falls back to excerpt)
   excerpt text,                              -- short card description
   cover_image_url text,                      -- hero / cover image
   github_content_path text,                  -- path to MDX in GitHub repo
