@@ -409,6 +409,15 @@
       <div id="product-marquee-row-1" class="product-marquee-track"></div>
       <div id="product-marquee-row-2" class="product-marquee-track"></div>
     </div>
+
+    <!-- Honest empty state: shown only when Supabase is configured and holds
+         zero products (never show fake products instead). Hidden by default;
+         toggled by window.__SET_MARQUEE_EMPTY__ from js/home.js. -->
+    <div id="product-marquee-empty" class="hidden text-center py-14 px-6">
+      <p class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-amber-300 mb-3">Coming Soon</p>
+      <p class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#f7f3ea]">Products are on the way.</p>
+      <p class="text-sm text-[#d6dfd9]/75 mt-2 max-w-md mx-auto leading-relaxed">Our first honest picks are being tested and reviewed. Check back soon — or explore the blogs meanwhile.</p>
+    </div>
   </section>
 
   <!-- =====================================================================
@@ -1211,6 +1220,19 @@
       const productRow1El = document.getElementById('product-marquee-row-1');
       const productRow2El = document.getElementById('product-marquee-row-2');
 
+      // Honest empty state for the marquee (see #product-marquee-empty).
+      window.__SET_MARQUEE_EMPTY__ = (show) => {
+        const emptyEl = document.getElementById('product-marquee-empty');
+        const rowsEl = document.getElementById('product-marquee-container');
+        if (emptyEl) emptyEl.classList.toggle('hidden', !show);
+        if (rowsEl) rowsEl.classList.toggle('hidden', show);
+      };
+
+      // Escape DB text before it is interpolated into innerHTML.
+      const escHtml = (v) => String(v ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
       const buildProductMarqueeRow = (trackEl, items, offsetIdx) => {
         const doubled = [...items, ...items];
         return doubled.map((item, i) => {
@@ -1218,10 +1240,10 @@
           card.className = 'product-marquee-card';
           const fallbackUrl = generateFallbackCoverUrl(item.palette[0], item.palette[1], i + offsetIdx);
           card.innerHTML = `
-            <img src="${item.image}" alt="${item.word}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
+            <img src="${escHtml(item.image)}" alt="${escHtml(item.word)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
             <div class="product-marquee-overlay">
-              ${item.category ? `<span class="product-marquee-category">${item.category}</span>` : ''}
-              <span class="product-marquee-word">${item.word}</span>
+              ${item.category ? `<span class="product-marquee-category">${escHtml(item.category)}</span>` : ''}
+              <span class="product-marquee-word">${escHtml(item.word)}</span>
             </div>
           `;
           card.addEventListener('click', () => {
@@ -1242,6 +1264,10 @@
         // Clear existing cards
         productRow1El.innerHTML = '';
         productRow2El.innerHTML = '';
+        // Show the honest empty state when there is nothing to show.
+        if (typeof window.__SET_MARQUEE_EMPTY__ === 'function') {
+          window.__SET_MARQUEE_EMPTY__(newProducts.length === 0);
+        }
         // Rebuild with new data
         const newRow1Cards = buildProductMarqueeRow(productRow1El, newProducts.slice(0, 8), 0);
         const newRow2Cards = buildProductMarqueeRow(productRow2El, newProducts.slice(8, 16), 8);
@@ -1312,18 +1338,18 @@
       const BLOG_ITEMS = (window.__HOME_BLOGS_DATA__ && window.__HOME_BLOGS_DATA__.length > 0)
         ? window.__HOME_BLOGS_DATA__
         : [
-          { title: "SPECTRUM 4.2 RELEASE", subtitle: "CORE ENGINE", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=640&q=85", palette: ["#d4af37", "#153328", "#07130f"], desc: "Introducing zero-config edge streaming, sub-millisecond state sync, and native GPU shader pipelines across all global nodes.", slug: "the-dream-machine", id: "the-dream-machine" },
-        { title: "78% FASTER COLD STARTS", subtitle: "EDGE RUNTIME", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=640&q=85", palette: ["#e5c76b", "#1b4332", "#081712"], desc: "Architectural deep dive into isolate snapshotting and distributed memory pooling across 42 edge regions.", slug: "the-electric-commons", id: "the-electric-commons" },
-        { title: "KEYNOTE RECAP", subtitle: "SPECIAL EVENT", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=640&q=85", palette: ["#f59e0b", "#14362a", "#07140f"], desc: "Highlights from our annual developer showcase featuring live 3D web demos, spatial UI primitives, and community awards.", slug: "letters-to-a-young-builder", id: "letters-to-a-young-builder" },
-        { title: "OPTIC CANVAS ENGINE", subtitle: "WEBGL GRAPHICS", image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=640&q=85", palette: ["#34d399", "#0f3d2e", "#061410"], desc: "Hardware-accelerated scene graph rendering with automatic instancing, post-processing bloom, and mobile thermal throttling.", slug: "marbled-synthesis", id: "marbled-synthesis" },
-        { title: "RAY MESH DB LAUNCH", subtitle: "DATA FABRIC", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=640&q=85", palette: ["#fbbf24", "#183d30", "#081510"], desc: "Distributed relational and vector storage with instant copy-on-write database branching for every preview deployment.", slug: "high-growth-handbook", id: "high-growth-handbook" },
-        { title: "ZERO-LATENCY COLLAB", subtitle: "REAL-TIME SYNC", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=85", palette: ["#2dd4bf", "#12382b", "#061410"], desc: "Conflict-free replicated data types built directly into the runtime layer for effortless multiplayer editing.", slug: "natural-luxury", id: "natural-luxury" },
-        { title: "GLSL SHADER TOOLKIT", subtitle: "SHADER STUDIO", image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=640&q=85", palette: ["#d4af37", "#16382b", "#071410"], desc: "A curated library of composable noise, dispersion, and volumetric lighting modules ready for production.", slug: "where-is-my-flying-car", id: "where-is-my-flying-car" },
-        { title: "ENTERPRISE SLA 99.999%", subtitle: "CLOUD INFRA", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=640&q=85", palette: ["#e5c76b", "#133327", "#06120e"], desc: "Multi-region active-active failover with automated traffic shifting and cryptographic audit logs.", slug: "the-scout-mindset", id: "the-scout-mindset" },
-        { title: "EDGE MODEL INFERENCE", subtitle: "NEURAL COMPUTE", image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=640&q=85", palette: ["#34d399", "#153b2d", "#071410"], desc: "Run quantized embedding and vision models directly alongside your API routes with zero cold-boot overhead.", slug: "crimson-signal", id: "crimson-signal" },
-        { title: "OPEN SOURCE GRANTS", subtitle: "COMMUNITY", image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=640&q=85", palette: ["#fbbf24", "#193d2f", "#081510"], desc: "Funding 25 independent creative coders and open-source maintainers pushing the boundaries of web graphics.", slug: "letters-to-a-young-builder", id: "letters-to-a-young-builder-2" },
-        { title: "NEXT-GEN CLI 5.0", subtitle: "DEVELOPER TOOLS", image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=640&q=85", palette: ["#2dd4bf", "#113327", "#06120e"], desc: "Instant local tunnel previews, real-time flamegraphs, and one-command rollbacks from your terminal.", slug: "the-electric-commons", id: "the-electric-commons-2" },
-        { title: "DESIGN SYSTEM TOKENS", subtitle: "INTERFACE KIT", image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=640&q=85", palette: ["#d4af37", "#183b2e", "#071410"], desc: "Unified contrast scales, kinetic motion curves, and accessible keyboard primitives for editorial web apps.", slug: "the-dream-machine", id: "the-dream-machine-2" }
+          { title: "THE AI GADGET HANGOVER", subtitle: "AI GADGETS", image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=640&q=85", palette: ["#d4af37", "#153328", "#07130f"], desc: "What the Humane Pin and the Rabbit R1 taught us about demos, subscriptions, and the phone that refuses to die.", slug: "ai-gadget-hangover", id: "ai-gadget-hangover" },
+          { title: "YOUR NEXT LAPTOP HAS AN NPU", subtitle: "NEURAL COMPUTE", image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=640&q=85", palette: ["#e5c76b", "#1b4332", "#081712"], desc: "The neural processing unit, explained in plain words: what it does today and whether it is worth paying for.", slug: "laptop-npu-explained", id: "laptop-npu-explained" },
+          { title: "THE INTERNET'S LOST NEIGHBORHOODS", subtitle: "WEB HISTORY", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=640&q=85", palette: ["#f59e0b", "#14362a", "#07140f"], desc: "Before the feed, there were neighborhoods: forums, webrings, and homepages where the same few hundred people showed up every day.", slug: "lost-neighborhoods-small-web", id: "lost-neighborhoods-small-web" },
+          { title: "WI-FI 7 ROUTERS: SHOULD YOU UPGRADE OR WAIT?", subtitle: "HOME NETWORKING", image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=640&q=85", palette: ["#34d399", "#0f3d2e", "#061410"], desc: "Wi-Fi 7 promises faster speeds and lower lag. The honest answer depends on your home, your devices, and your current router.", slug: "wifi-7-router-buying-guide", id: "wifi-7-router-buying-guide" },
+          { title: "YOUR PHONE BATTERY IS LYING TO YOU", subtitle: "SMARTPHONES", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=85", palette: ["#fbbf24", "#183d30", "#081510"], desc: "The percentage in the corner is a guess, not a gauge. How battery health really works, and when to replace the battery.", slug: "phone-battery-health-guide", id: "phone-battery-health-guide" },
+          { title: "THE MECHANICAL KEYBOARD RABBIT HOLE", subtitle: "KEYBOARDS & CRAFT", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=640&q=85", palette: ["#2dd4bf", "#12382b", "#061410"], desc: "It starts with one board that feels wonderful. Then come the switches, the keycaps, and the midnight stabilizer videos.", slug: "mechanical-keyboard-rabbit-hole", id: "mechanical-keyboard-rabbit-hole" },
+          { title: "RSS ISN'T DEAD. IT JUST WENT UNDERGROUND", subtitle: "OPEN WEB", image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=640&q=85", palette: ["#d4af37", "#16382b", "#071410"], desc: "Google Reader died. The timelines won. But RSS never went away — it powers every podcast you listen to.", slug: "rss-isnt-dead", id: "rss-isnt-dead" },
+          { title: "USB-C FINALLY WON. SO WHY IS YOUR CABLE DRAWER STILL A MESS?", subtitle: "CABLES & PORTS", image: "https://images.unsplash.com/photo-1585298723682-7115561c51b7?auto=format&fit=crop&w=640&q=85", palette: ["#e5c76b", "#133327", "#06120e"], desc: "One plug for everything, and a drawer where you still have to remember which cable is the good one.", slug: "usb-c-cable-mess", id: "usb-c-cable-mess" },
+          { title: "ON-DEVICE AI: WHY YOUR PHONE WANTS TO THINK FOR ITSELF", subtitle: "EDGE AI", image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=640&q=85", palette: ["#34d399", "#153b2d", "#071410"], desc: "Every smart feature used to phone home. Now the thinking is moving into your pocket — faster and more private.", slug: "on-device-ai-explained", id: "on-device-ai-explained" },
+          { title: "THE DESIGN OF NOTHING", subtitle: "INDUSTRIAL DESIGN", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=640&q=85", palette: ["#fbbf24", "#193d2f", "#081510"], desc: "The best gadget in your home is the one you never think about. Why boring is the hardest design of all.", slug: "design-of-nothing", id: "design-of-nothing" },
+          { title: "WHO ACTUALLY INVENTED THE LIKE BUTTON?", subtitle: "SOCIAL WEB", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=85", palette: ["#2dd4bf", "#113327", "#06120e"], desc: "The most-clicked button in history — and no single person invented it. Vimeo, FriendFeed, Facebook, and the consequences.", slug: "who-invented-the-like-button", id: "who-invented-the-like-button" },
+          { title: "E-INK TABLETS GREW UP", subtitle: "READING & FOCUS", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=640&q=85", palette: ["#d4af37", "#183b2e", "#071410"], desc: "They are not just for reading anymore. Notebooks, planners, sketchpads, and focus tools — with honest limits.", slug: "e-ink-tablets-2026", id: "e-ink-tablets-2026" }
       ];
       window.__HOME_BLOGS_REF = BLOG_ITEMS;
 

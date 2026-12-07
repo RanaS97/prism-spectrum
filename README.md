@@ -38,11 +38,9 @@ prism-spectrum/
 │   └── blogs.js                # Blogs data wiring
 ├── sql/
 │   ├── schema.sql              # Tables, indexes, RLS policies, storage buckets
-│   └── seed.sql                # Seed data (products, categories, blog posts, ad slots)
-├── blog-content/
-│   └── posts/
-│       ├── spectrum-4-2.mdx    # Sample long-form blog content
-│       └── 78-percent-faster-cold-starts.mdx
+│   └── seed.sql                # Seed data (14 categories, 12 real blog posts, ad slots — no products; products are added later by the owner)
+├── posts/                       # 12 real blog articles (MDX) — e.g. posts/ai-gadget-hangover.mdx
+│   └── (see sql/seed.sql for the full list; bodies are fetched from GitHub via raw.githubusercontent.com)
 ├── .env.example                # Environment variable template
 └── README.md                   # This file
 ```
@@ -70,7 +68,7 @@ Set these in your Cloudflare Pages dashboard (Settings → Environment variables
 SUPABASE_URL=https://your-project-ref.supabase.co
 SUPABASE_ANON_KEY=your-anon-key-here
 GITHUB_OWNER=your-github-username
-GITHUB_REPO=your-blog-content-repo
+GITHUB_REPO=prism-spectrum
 GITHUB_BRANCH=main
 ```
 
@@ -84,10 +82,12 @@ Or copy `.env.example` to `.env` and use a local dev server that injects env var
 Create a GitHub repo for your MDX blog posts. Add files like:
 
 ```
-blog-content/posts/spectrum-4-2.mdx
+posts/ai-gadget-hangover.mdx
 ```
 
-Set `GITHUB_OWNER`, `GITHUB_REPO`, and `GITHUB_BRANCH` env vars. The `github_content_path` column in `blog_posts` maps to file paths in this repo (e.g., `posts/spectrum-4-2.mdx`).
+Set `GITHUB_OWNER`, `GITHUB_REPO`, and `GITHUB_BRANCH` env vars. The `github_content_path` column in `blog_posts` maps to file paths in this repo (e.g., `posts/ai-gadget-hangover.mdx`).
+
+> **Products are intentionally empty for now** (owner decision 2026-12-07). The `products` table exists with `code`/`seo_*` columns, but no product rows are seeded — the site shows an honest "products coming soon" empty state until the owner adds real products. To swap a live database from the old test data to the current real data, run `sql/migration-2026-12-07-real-data.sql` once in the SQL Editor (it deletes all products, keeps the 14 categories, and replaces the old test blog posts with the 12 real ones). Expected counts afterwards: products 0, categories 14, blog_categories 5, blog_posts 12.
 
 ### 5. Run locally
 

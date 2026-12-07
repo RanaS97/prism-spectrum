@@ -21,9 +21,14 @@ function _getEnv(name) {
     return window[name];
   }
   if (typeof document !== 'undefined') {
-    const el = document.querySelector(`meta[name="${name}"]`);
-    if (el && el.getAttribute('content')) {
-      return el.getAttribute('content');
+    // HTML meta tags use lowercase hyphenated names (<meta name="github-owner">),
+    // so try both the exact name and its kebab-case form.
+    const kebab = name.toLowerCase().replace(/_/g, '-');
+    for (const metaName of [name, kebab]) {
+      const el = document.querySelector(`meta[name="${metaName}"]`);
+      if (el && el.getAttribute('content')) {
+        return el.getAttribute('content');
+      }
     }
   }
   return '';

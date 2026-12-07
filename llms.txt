@@ -2,12 +2,12 @@
 
 > Honest tech product picks, reviews and stories about AI and the internet. Better tech choices. Minus the noise.
 
-Honest Tech Finds is a 3D storefront and editorial site. Products are listed with honest specs, prices, reels and a searchable reel code (PCODE). Blog posts cover trending tech, AI and hidden stories of the internet.
+Honest Tech Finds is a 3D storefront and editorial site. Blog posts cover trending tech, AI and hidden stories of the internet. Product listings are coming soon — the catalog is currently empty and the site says so honestly instead of showing placeholder products.
 
 ## Pages
 
-- [Home](https://prism-spectrum.pages.dev/): 3D prism hero, trending products marquee and trending blog helix.
-- [Products](https://prism-spectrum.pages.dev/products.html): full catalog. Filter by category (from the database) or search by product name or reel code.
+- [Home](https://prism-spectrum.pages.dev/): 3D prism hero, trending products marquee (coming soon) and trending blog helix.
+- [Products](https://prism-spectrum.pages.dev/products.html): full catalog (currently empty — products coming soon). Filter by category (from the database) or search by product name or reel code.
 - [Blogs](https://prism-spectrum.pages.dev/blogs.html): editorial bookshelf and archive. Filter by blog category, read full articles.
 
 ## Data
@@ -16,9 +16,20 @@ Honest Tech Finds is a 3D storefront and editorial site. Products are listed wit
 - Long-form blog article bodies live as MDX in the GitHub repo RanaS97/prism-spectrum under posts/.
 - Product pictures use image links (image_url) and reels use video links (reel_url) stored in the database.
 
-## Product codes
+## Blog posts
 
-- Runtime PRD-1001, Optics PRD-1002, Canvas PRD-1003, Compute PRD-1004, Storage PRD-1005, Shaders PRD-1006, Edge PRD-1007, Vectors PRD-1008, Security PRD-1009, Mesh PRD-1010, Analytics PRD-1011, Deploy PRD-1012, Studio PRD-1013, Sync PRD-1014, Neural PRD-1015, Studio Pro PRD-1016.
+- The AI Gadget Hangover (Trending) — posts/ai-gadget-hangover.mdx
+- Your Next Laptop Has an NPU (AI & Future) — posts/laptop-npu-explained.mdx
+- The Internet's Lost Neighborhoods (Hidden Stories of Internet) — posts/lost-neighborhoods-small-web.mdx
+- Wi-Fi 7 Routers: Should You Upgrade or Wait? (Technology) — posts/wifi-7-router-buying-guide.mdx
+- Your Phone Battery Is Lying to You (Trending) — posts/phone-battery-health-guide.mdx
+- The Mechanical Keyboard Rabbit Hole (Design & Craft) — posts/mechanical-keyboard-rabbit-hole.mdx
+- RSS Isn't Dead. It Just Went Underground (Hidden Stories of Internet) — posts/rss-isnt-dead.mdx
+- USB-C Finally Won. So Why Is Your Cable Drawer Still a Mess? (Technology) — posts/usb-c-cable-mess.mdx
+- On-Device AI: Why Your Phone Wants to Think for Itself (AI & Future) — posts/on-device-ai-explained.mdx
+- The Design of Nothing (Design & Craft) — posts/design-of-nothing.mdx
+- Who Actually Invented the Like Button? (Hidden Stories of Internet) — posts/who-invented-the-like-button.mdx
+- E-Ink Tablets Grew Up (Technology) — posts/e-ink-tablets-2026.mdx
 
 ## Blog categories
 

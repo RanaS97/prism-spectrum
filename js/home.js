@@ -17,10 +17,23 @@
 import {
   fetchFeaturedProducts,
   fetchBlogPosts,
+  fetchCategories,
   getSupabaseClient,
+  isSupabaseConfigured,
   TABLES,
 } from './lib/api-helpers.js';
 import { resolveImageUrl } from './lib/utils.js';
+
+/* Category name → [gradient_from, gradient_to] from the DB, used for the
+ * marquee card palettes. Previously the code looked for gradients inside
+ * product specs (which never contain them), so every card fell back to gold.
+ */
+let CATEGORY_PALETTES = {};
+
+function paletteForCategory(category) {
+  if (category && CATEGORY_PALETTES[category]) return CATEGORY_PALETTES[category];
+  return ['#d4af37', '#06120e'];
+}
 
 /* ------------------------------------------------------------------ */
 /*  Map Supabase product row → marquee card item shape                */
@@ -31,10 +44,11 @@ function productToMarqueeItem(row, idx) {
     // Category shown above the product name on the card — from the DB.
     category: row.category || '',
     image: resolveImageUrl(row.image_url, `https://placehold.co/440x300/0b120e/d4af37?text=${encodeURIComponent(row.title)}`),
-    palette: row.specs && row.specs.gradient_from
-      ? [row.specs.gradient_from, row.specs.gradient_to || '#06120e']
-      : ['#d4af37', '#06120e'],
+    palette: paletteForCategory(row.category),
     id: row.id, // Keep original ID for navigation
+    code: row.code || '',
+    rowGroup: Number(row.row_group ?? 1),
+    sortOrder: Number(row.sort_order ?? idx),
   };
 }
 
@@ -58,40 +72,45 @@ function blogToHelixItem(row, idx) {
 /* ------------------------------------------------------------------ */
 function applyProductUpdate(payload) {
   const products = window.__HOME_PRODUCTS_REF;
-  if (!products || !products.length) return;
+  if (!products) return;
 
-  const newItem = productToMarqueeItem(payload.new, 0);
   const eventType = payload.eventType; // INSERT, UPDATE, DELETE
 
-  if (eventType === 'INSERT') {
-    products.unshift(newItem);
-  } else if (eventType === 'UPDATE') {
+  if (eventType === 'INSERT' && payload.new) {
+    products.unshift(productToMarqueeItem(payload.new, 0));
+  } else if (eventType === 'UPDATE' && payload.new) {
     const idx = products.findIndex(p => p.id === payload.new.id);
-    if (idx >= 0) products[idx] = newItem;
-  } else if (eventType === 'DELETE') {
+    if (idx >= 0) products[idx] = productToMarqueeItem(payload.new, idx);
+  } else if (eventType === 'DELETE' && payload.old) {
     const idx = products.findIndex(p => p.id === payload.old.id);
     if (idx >= 0) products.splice(idx, 1);
   }
+
+  // Keep row-group order: row_group 1 first (top marquee row), then 2.
+  products.sort((a, b) =>
+    (a.rowGroup - b.rowGroup) || (a.sortOrder - b.sortOrder));
 
   // Trigger re-render of product marquee if function exists
   if (typeof window.__REBUILD_PRODUCT_MARQUEE__ === 'function') {
     window.__REBUILD_PRODUCT_MARQUEE__(products);
   }
+  if (typeof window.__SET_MARQUEE_EMPTY__ === 'function') {
+    window.__SET_MARQUEE_EMPTY__(products.length === 0);
+  }
 }
 
 function applyBlogUpdate(payload) {
   const blogs = window.__HOME_BLOGS_REF;
-  if (!blogs || !blogs.length) return;
+  if (!blogs) return;
 
-  const newItem = blogToHelixItem(payload.new, 0);
   const eventType = payload.eventType;
 
-  if (eventType === 'INSERT') {
-    blogs.unshift(newItem);
-  } else if (eventType === 'UPDATE') {
+  if (eventType === 'INSERT' && payload.new) {
+    blogs.unshift(blogToHelixItem(payload.new, 0));
+  } else if (eventType === 'UPDATE' && payload.new) {
     const idx = blogs.findIndex(b => b.id === payload.new.id);
-    if (idx >= 0) blogs[idx] = newItem;
-  } else if (eventType === 'DELETE') {
+    if (idx >= 0) blogs[idx] = blogToHelixItem(payload.new, idx);
+  } else if (eventType === 'DELETE' && payload.old) {
     const idx = blogs.findIndex(b => b.id === payload.old.id);
     if (idx >= 0) blogs.splice(idx, 1);
   }
@@ -140,12 +159,53 @@ function subscribeToRealtime() {
   // the static fallback in the inline script ([] || [static] === []).
   // Only set the variable once data is actually available.
 
+  const configured = isSupabaseConfigured();
+
+  // Category gradients for the marquee card palettes.
+  try {
+    const { data: cats } = await fetchCategories();
+    if (cats && cats.length) {
+      for (const c of cats) {
+        if (c.name && c.gradient_from) {
+          CATEGORY_PALETTES[c.name] = [c.gradient_from, c.gradient_to || '#06120e'];
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('[home] categories fetch failed:', err);
+  }
+
   try {
     const { data: products } = await fetchFeaturedProducts();
     if (products && products.length) {
-      window.__HOME_PRODUCTs_DATA__ = products.map((p, i) => productToMarqueeItem(p, i));
-      window.__HOME_PRODUCTS_REF = products.map((p, i) => productToMarqueeItem(p, i));
+      // Order row_group 1 first, then row_group 2: the inline marquee
+      // builds row 1 from slice(0, 8) and row 2 from slice(8, 16).
+      const items = products
+        .map((p, i) => productToMarqueeItem(p, i))
+        .sort((a, b) => (a.rowGroup - b.rowGroup) || (a.sortOrder - b.sortOrder));
+      window.__HOME_PRODUCTs_DATA__ = items;
+      window.__HOME_PRODUCTS_REF = items;
+      // The inline script already rendered the static fallback during
+      // parsing (modules run after parse), so re-render with live data now.
+      if (typeof window.__REBUILD_PRODUCT_MARQUEE__ === 'function') {
+        window.__REBUILD_PRODUCT_MARQUEE__(items);
+      }
+      if (typeof window.__SET_MARQUEE_EMPTY__ === 'function') {
+        window.__SET_MARQUEE_EMPTY__(false);
+      }
+    } else if (configured) {
+      // Supabase is configured but holds zero products: show the honest
+      // empty state, never the old built-in fake catalog.
+      window.__HOME_PRODUCTs_DATA__ = [];
+      window.__HOME_PRODUCTS_REF = [];
+      if (typeof window.__REBUILD_PRODUCT_MARQUEE__ === 'function') {
+        window.__REBUILD_PRODUCT_MARQUEE__([]);
+      }
+      if (typeof window.__SET_MARQUEE_EMPTY__ === 'function') {
+        window.__SET_MARQUEE_EMPTY__(true);
+      }
     }
+    // If Supabase is NOT configured, leave the static demo fallback alone.
   } catch (err) {
     console.warn('[home] products fetch failed, using static fallback:', err);
   }
@@ -161,6 +221,10 @@ function subscribeToRealtime() {
     if (blogs && blogs.length) {
       window.__HOME_BLOGS_DATA__ = blogs.map((b, i) => blogToHelixItem(b, i));
       window.__HOME_BLOGS_REF = blogs.map((b, i) => blogToHelixItem(b, i));
+      // Same parse-time race as the marquee: re-render with live data now.
+      if (typeof window.__REBUILD_BLOGS_HELIX__ === 'function') {
+        window.__REBUILD_BLOGS_HELIX__(window.__HOME_BLOGS_REF);
+      }
     }
   } catch (err) {
     console.warn('[home] blogs fetch failed, using static fallback:', err);

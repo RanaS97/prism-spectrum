@@ -16,8 +16,12 @@
 import {
   fetchBlogPosts,
   fetchBlogCategories,
+  fetchAdSlots,
+  getSupabaseClient,
+  TABLES,
 } from './lib/api-helpers.js';
 import { fetchBlogContent } from './lib/github-fetcher.js';
+import { renderMarkdown, markdownToText } from './lib/markdown.js';
 import { formatDate, resolveImageUrl } from './lib/utils.js';
 
 /* ------------------------------------------------------------------ */
@@ -79,12 +83,60 @@ function toPostShape(row, idx) {
 /* ------------------------------------------------------------------ */
 /*  Init                                                              */
 /* ------------------------------------------------------------------ */
+
+/** Subscribe to live blog_posts changes (blogs.html's old inline realtime
+ *  never ran — it needed window.supabase, which blogs.html never loads). */
+function subscribeToBlogRealtime() {
+  const sb = getSupabaseClient();
+  if (!sb) return;
+  try {
+    sb
+      .channel('blogs-page-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public', table: TABLES.blogPosts }, (payload) => {
+        const ref = window.__BLOGS_BOOKS_REF;
+        if (!ref) return;
+        if (payload.eventType === 'INSERT') {
+          ref.unshift(toPostShape(payload.new, ref.length));
+        } else if (payload.eventType === 'UPDATE') {
+          const idx = ref.findIndex(b => String(b.id) === String(payload.new.id));
+          if (idx >= 0) ref[idx] = toPostShape(payload.new, idx);
+        } else if (payload.eventType === 'DELETE') {
+          const idx = ref.findIndex(b => String(b.id) === String(payload.old.id));
+          if (idx >= 0) ref.splice(idx, 1);
+        }
+        if (typeof window.buildBookshelf === 'function') window.buildBookshelf();
+        if (typeof window.updateBookshelfUI === 'function') window.updateBookshelfUI(false);
+        if (typeof window.renderCategoryFilters === 'function') window.renderCategoryFilters();
+        if (typeof window.renderRemainingBlogsGrid === 'function') window.renderRemainingBlogsGrid('');
+      })
+      .subscribe();
+  } catch (err) {
+    console.warn('[blogs] Real-time subscription failed:', err);
+  }
+}
+
 (async function init() {
   // Blog categories come from the DB (blog_categories table) — the pills
   // render from the posts' own category field, which is DB data too.
   const { data: categories } = await fetchBlogCategories();
   if (categories && categories.length) {
     window.__BLOGS_CATEGORIES__ = categories;
+  }
+
+  // Blog sidebar ad slot from the DB (ad_slots, slot_key 'blog-sidebar').
+  // Previously fetchAdSlots was never called and the slot showed a static
+  // placeholder. Falls back to the placeholder when the slot is empty.
+  try {
+    const { data: ads } = await fetchAdSlots('blog-sidebar');
+    const ad = Array.isArray(ads) && ads.length ? ads[0] : null;
+    if (ad && window.EditorialBlogApp && typeof window.EditorialBlogApp.setAdContent === 'function') {
+      const html = ad.html_content || '';
+      if (html.trim()) {
+        window.EditorialBlogApp.setAdContent(html);
+      }
+    }
+  } catch (err) {
+    console.warn('[blogs] ad slot load failed:', err);
   }
 
   const { data: posts } = await fetchBlogPosts({ publishedOnly: true });
@@ -120,8 +172,15 @@ function toPostShape(row, idx) {
     return result;
   };
 
+  // Safe Markdown renderer for the article reader (see js/lib/markdown.js).
+  window.__BLOGS_RENDER_MD__ = renderMarkdown;
+  window.__BLOGS_MD_TO_TEXT__ = markdownToText;
+
   // Expose toPostShape for real-time updates from blogs.html
   window.__BLOGS_TO_POST_SHAPE__ = toPostShape;
 
   window.dispatchEvent(new CustomEvent('prism:blogs-ready'));
+
+  // Live updates (the old inline subscriber never ran).
+  subscribeToBlogRealtime();
 })();

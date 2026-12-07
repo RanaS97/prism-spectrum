@@ -51,7 +51,7 @@ function subscribeToProductsRealtime() {
       'postgres_changes',
       { event: '*', schema: 'public', table: TABLES.products },
       (payload) => {
-        console.log('[products] Real-time product update:', payload.eventType, payload.new?.name || payload.old?.name);
+        console.log('[products] Real-time product update:', payload.eventType, payload.new?.title || payload.old?.title);
         // The inline script's hydrateFromSupabase or AetherCatalogDB will handle the actual update
         // We just need to trigger a re-fetch or signal the change
         if (typeof window.AetherCatalogDB !== 'undefined') {

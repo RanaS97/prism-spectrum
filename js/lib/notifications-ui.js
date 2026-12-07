@@ -16,10 +16,17 @@
 
 import {
   fetchNotifications,
-  markNotificationRead,
-  dismissNotification,
   subscribeToNotifications,
 } from './api-helpers.js';
+
+/*
+ * NOTE — read/dismiss state is local-only on purpose. The Supabase RLS
+ * policies grant the public anon key SELECT only, so an anonymous UPDATE
+ * of notifications.is_read / is_dismissed is rejected by design (see
+ * SECURITY-REVIEW-2026-12-07.md). Toasts are ephemeral UI state; marking
+ * one read only hides it in this browser session. Do not re-add DB writes
+ * here without an authenticated/admin path.
+ */
 
 /* ------------------------------------------------------------------ */
 /*  Notification Type → Color/Icon Mapping                           */
@@ -143,10 +150,13 @@ function showToast(notification, duration = 6000) {
     dismissToast(toast, notification.id);
   });
 
-  toast.querySelector('[data-action="mark-read"]')?.addEventListener('click', async () => {
-    await markNotificationRead(notification.id);
+  toast.querySelector('[data-action="mark-read"]')?.addEventListener('click', () => {
+    // Local-only: anon key cannot UPDATE notifications (RLS SELECT-only).
     notification.is_read = true;
-    toast.querySelector('[data-action="mark-read"]').remove();
+    const idx = notificationsCache.findIndex(n => n.id === notification.id);
+    if (idx >= 0) notificationsCache[idx].is_read = true;
+    updateBadge(notificationsCache.filter(n => !n.is_read).length);
+    toast.querySelector('[data-action="mark-read"]')?.remove();
   });
 
   // Auto-dismiss
@@ -167,8 +177,10 @@ function dismissToast(toastEl, notificationId) {
   toastEl.classList.add('animate-slide-out');
   toastEl.addEventListener('animationend', () => {
     toastEl.remove();
-    // Also dismiss in database
-    dismissNotification(notificationId);
+    // Local-only dismiss: the notification stays in the DB (anon cannot
+    // UPDATE it by design) but is hidden for this browser session.
+    notificationsCache = notificationsCache.filter(n => n.id !== notificationId);
+    updateBadge(notificationsCache.filter(n => !n.is_read).length);
   }, { once: true });
 }
 
@@ -187,12 +199,16 @@ function formatTimeAgo(date) {
 }
 
 /**
- * Escape HTML to prevent XSS.
+ * Escape HTML to prevent XSS. Escapes quotes too, because this output is
+ * also used inside href="..." attributes, where a bare `"` would break out.
  */
 function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
+  return String(text ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /* ------------------------------------------------------------------ */
@@ -283,9 +299,9 @@ function createNotificationDropdown() {
   document.body.appendChild(notificationDropdown);
 
   // Event listeners
-  notificationDropdown.querySelector('#notification-clear-all')?.addEventListener('click', async (e) => {
+  notificationDropdown.querySelector('#notification-clear-all')?.addEventListener('click', (e) => {
     e.preventDefault();
-    await markAllAsRead();
+    markAllAsRead();
   });
 
   // Position dropdown relative to bell
@@ -397,20 +413,23 @@ function renderNotificationList() {
     btn.addEventListener('click', (e) => {
       const item = e.target.closest('.notification-item');
       if (item) {
-        const id = item.dataset.id;
-        dismissNotification(id);
-        loadNotifications(); // Refresh
+        // Local-only dismiss (see note at top of file).
+        notificationsCache = notificationsCache.filter(n => n.id !== item.dataset.id);
+        renderNotificationList();
+        updateBadge(notificationsCache.filter(n => !n.is_read).length);
       }
     });
   });
 
   listEl.querySelectorAll('[data-action="mark-read"]').forEach(btn => {
-    btn.addEventListener('click', async (e) => {
+    btn.addEventListener('click', (e) => {
       const item = e.target.closest('.notification-item');
       if (item) {
-        const id = item.dataset.id;
-        await markNotificationRead(id);
-        loadNotifications(); // Refresh
+        // Local-only (see note at top of file).
+        const found = notificationsCache.find(n => n.id === item.dataset.id);
+        if (found) found.is_read = true;
+        renderNotificationList();
+        updateBadge(notificationsCache.filter(n => !n.is_read).length);
       }
     });
   });
@@ -444,12 +463,11 @@ function updateBadge(count) {
 /**
  * Mark all notifications as read.
  */
-async function markAllAsRead() {
-  const unread = notificationsCache.filter(n => !n.is_read);
-  for (const notif of unread) {
-    await markNotificationRead(notif.id);
-  }
-  loadNotifications();
+function markAllAsRead() {
+  // Local-only (see note at top of file).
+  notificationsCache.forEach(n => { n.is_read = true; });
+  renderNotificationList();
+  updateBadge(0);
 }
 
 /**
@@ -516,3 +534,16 @@ export default {
   showCustomToast,
   createNotificationBell,
 };
+
+// Classic inline scripts on the pages call `initNotifications(...)`.
+// Module exports are not globals, so expose it — and auto-mount the bell
+// when a container exists, because the inline call on the home page runs
+// during HTML parsing, before this deferred module executes.
+window.initNotifications = initNotifications;
+window.showCustomToast = showCustomToast;
+if (typeof document !== 'undefined') {
+  const bellContainer = document.getElementById('notification-bell-container');
+  if (bellContainer) {
+    initNotifications(bellContainer);
+  }
+}

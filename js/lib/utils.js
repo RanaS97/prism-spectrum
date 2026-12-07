@@ -12,9 +12,13 @@ export function env(name) {
     return window[name];
   }
   if (typeof document !== 'undefined') {
-    const el = document.querySelector(`meta[name="${name}"]`);
-    if (el && el.getAttribute('content')) {
-      return el.getAttribute('content');
+    // HTML meta tags use lowercase hyphenated names (<meta name="supabase-url">).
+    const kebab = name.toLowerCase().replace(/_/g, '-');
+    for (const metaName of [name, kebab]) {
+      const el = document.querySelector(`meta[name="${metaName}"]`);
+      if (el && el.getAttribute('content')) {
+        return el.getAttribute('content');
+      }
     }
   }
   return '';

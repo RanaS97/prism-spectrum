@@ -328,45 +328,13 @@ export async function fetchNotifications(opts = {}) {
   }
 }
 
-/**
- * Mark a notification as read.
- * @param {string} id
+/*
+ * NOTE — there is intentionally no mark-as-read / dismiss writer here.
+ * The public anon key is SELECT-only under RLS, so an anonymous UPDATE of
+ * notifications is rejected by design. Read/dismiss state is kept local in
+ * notifications-ui.js. If an admin/authenticated path is added later, the
+ * writers belong behind that auth, not the anon key.
  */
-export async function markNotificationRead(id) {
-  const sb = getSupabaseClient();
-  if (!sb) return { error: null, source: 'fallback' };
-
-  try {
-    const { error } = await sb
-      .from('notifications')
-      .update({ is_read: true })
-      .eq('id', id);
-    return { error, source: 'supabase' };
-  } catch (err) {
-    console.warn('[api] markNotificationRead failed:', err);
-    return { error: err, source: 'fallback' };
-  }
-}
-
-/**
- * Mark a notification as dismissed.
- * @param {string} id
- */
-export async function dismissNotification(id) {
-  const sb = getSupabaseClient();
-  if (!sb) return { error: null, source: 'fallback' };
-
-  try {
-    const { error } = await sb
-      .from('notifications')
-      .update({ is_dismissed: true })
-      .eq('id', id);
-    return { error, source: 'supabase' };
-  } catch (err) {
-    console.warn('[api] dismissNotification failed:', err);
-    return { error: err, source: 'fallback' };
-  }
-}
 
 /**
  * Subscribe to real-time notifications.

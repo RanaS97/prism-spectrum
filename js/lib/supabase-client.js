@@ -26,11 +26,17 @@ function _getEnv(name) {
   if (typeof window !== 'undefined' && window[name]) {
     return window[name];
   }
-  // 3) Meta tag fallback (<meta name="supabase-url" content="...">)
+  // 3) Meta tag fallback. The HTML uses lowercase hyphenated names
+  // (<meta name="supabase-url">), so try both the exact name and its
+  // kebab-case form — previously only the exact (uppercase) name was
+  // checked and the meta fallback never matched.
   if (typeof document !== 'undefined') {
-    const el = document.querySelector(`meta[name="${name}"]`);
-    if (el && el.getAttribute('content')) {
-      return el.getAttribute('content');
+    const kebab = name.toLowerCase().replace(/_/g, '-');
+    for (const metaName of [name, kebab]) {
+      const el = document.querySelector(`meta[name="${metaName}"]`);
+      if (el && el.getAttribute('content')) {
+        return el.getAttribute('content');
+      }
     }
   }
   return '';
