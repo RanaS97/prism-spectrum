@@ -258,3 +258,65 @@ Local files only. Nothing pushed, nothing deployed, live DB untouched.
 ### Still open (from this addendum)
 
 1. **No live browser test was run for these fixes** (no browser access from this subagent). After deploy, the parent must click through live: home Trending shows the 3D helix cards **and** the card grid below them on desktop and mobile; pill still opens the article; About/footer unchanged.
+
+---
+
+## Addendum A5 — About / bio rewrite for the affiliate business (2026-12-07 ~18:15 PKT)
+
+### What the owner asked
+The site will do affiliate marketing, so the About/bio must explain the business properly: (1) why Honest Tech Finds is responsible for what it recommends; (2) how testing is done; (3) blog quality and genuine information; (4) products from verified providers; (5) all information accurate and up to date as far as can be checked. Specific fix: the affiliate card said "Some links earn us a small commission" — remove the word "Some". The earlier standing rule still applies: do not use the exact words "trust", "verified", "genuine" as labels — express the meaning in good wording.
+
+### What changed (index.html only)
+- **Intro paragraph 1** — now says we use the products ourselves in real everyday use, take responsibility for every pick we publish ("a recommendation here means we would spend our own money on it"), and that a commission from the retailer never decides what we recommend.
+- **Intro paragraph 2** — blogs are written from our own research and testing, detailed, checked before publishing, "nothing here is copied, and nothing is invented"; products are listed through established affiliate programs (Amazon Associates named as an example — a real program; no partnership claimed, no invented provider relationship); readers are told to confirm current price and availability on the retailer's own page, as they change often.
+- **Card 1 — Tested Before We Recommend** — hands-on use in real everyday situations, not just on a spec sheet; flaws and limits written down alongside strengths; "No one can pay for a spot on this list."
+- **Card 2 — Plain Words, Full Picture** — blogs from our own research and testing, detailed, checked, never copied from anywhere else.
+- **Card 3 — Open About Affiliate Links** — "Some" removed: now "Links on this site may earn us a small commission if you buy, at no extra cost to you. Products are listed through established affiliate programs, such as Amazon Associates, and the commission never decides what we recommend, how we rank it, or what we say about it."
+- **Card 4 — If It's Not Worth It, We Say So** — now opens "We take responsibility for every recommendation we publish."
+- **Disclosure modal (LEGAL_DOCS.disclosure)** — same "Some" fix ("Links on Honest Tech Finds may be affiliate links…"), plus "Products are listed through established affiliate programs" and "Prices and availability change often, so always check the retailer's page before you buy." This now agrees with the terms modal, which already said to check the retailer page before buying.
+- Structure and design unchanged (heading "Straight Answers About the Tech You Buy." + four cards). No fake claims added: no invented test lab, team size, provider partnerships, or contact details.
+
+### Verification
+| Check | Result |
+|---|---|
+| `grep "Some links"` in index.html | **0 matches — gone** (both the card and the disclosure modal) |
+| Banned label words (`trust` / `verified` / `genuine`) in the About + disclosure region | **None found** |
+| `node --check` on all 3 inline script blocks in index.html | **Pass** |
+| `node --check` on all 10 JS modules (js/*.js, js/lib/*.js) | **All pass** |
+| Disclosure string evaluated: `retailer\'s` escape renders as `retailer's` | **Confirmed via Python repr** |
+| New About copy read back | All five requested points covered (see above) |
+
+### Still open (from this addendum)
+1. **No live browser test was run for these copy changes** (no browser access from this subagent). After deploy, the parent should read the About section live and confirm the new copy renders as written.
+2. Push + deploy not done, as instructed.
+
+---
+
+## Addendum A6 — Fallback card strip removed from home Trending (2026-12-07 ~18:15 PKT)
+
+### What the owner asked
+He saw the plain stacked cards on his phone and wants them gone from the home page entirely. The 3D helix and the pill stay as the only Trending rendering on home — no other card list in that section. The helix scoping fix from the last round stays. (The About/bio rewrite from Addendum A5 still stands.)
+
+### What changed (index.html only)
+- **Strip element removed:** the `<div id="blogs-fallback-strip">` and its HTML comment are gone.
+- **`renderBlogsFallback()` function removed entirely** (definition + all 4 call sites: both calls in `__REBUILD_BLOGS_HELIX__`, the BUG-A catch-block call, and the unconditional end-of-handler call).
+- **Comments/console messages rewritten** where they referenced the strip: rebuild early-return now says "nothing to rebuild — the pill still shows the top post"; rebuild-failure warning now says "keeping static data"; animation-loop comment no longer mentions a card strip; helix-failure warning now says "hiding stage"; end-of-handler comment now reads "No WebGL renderer: hide the empty helix stage, leaving the pill as the only Trending rendering."
+- **Untouched:** the four `HELIX_*` consts (still one declaration each, at load-handler scope), `BLOG_COUNT`/`lastBlogFocusIdx` scoping, the pill click listener (`blogsActivePill.addEventListener`, still navigates to `blogs.html?slug=<slug>`), the `blogsHelixDead` loop hardening, and the `if (!blogsRenderer)` stage-hiding. `escHtml` is still used elsewhere (helix plate textures), so no dead helper was left behind.
+
+### Verification
+| Check | Result |
+|---|---|
+| `grep renderBlogsFallback \| blogs-fallback` in index.html + js/ | **0 matches — all gone** |
+| `HELIX_*` const declarations | **4 — one each, load-handler scope** |
+| `let BLOG_COUNT` / `let lastBlogFocusIdx` | **Still at load-handler scope** |
+| Pill click listener present | **Yes** |
+| `node --check` on all 3 inline script blocks in index.html | **Pass** |
+| `node --check` on all 10 JS modules | **All pass** |
+| Rebuild function + end-of-handler read back | Clean, no orphaned comments or broken structure |
+
+### Note / consequence
+With the strip gone, if WebGL/Three.js is unavailable the Trending section shows only the pill (the stage is hidden). That is what the owner asked for — no plain cards on home. The helix + pill are now the only Trending rendering.
+
+### Still open (from this addendum)
+1. **No live browser test was run for this removal** (no browser access from this subagent). After deploy, the parent must check the live home page on desktop and mobile: no stacked cards anywhere in the Trending section, helix + pill only, pill still opens the article.
+2. Push + deploy not done, as instructed.

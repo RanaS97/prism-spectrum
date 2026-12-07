@@ -372,10 +372,10 @@
           Straight Answers About the Tech You Buy.
         </h2>
         <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-          Honest Tech Finds is an independent guide to buying tech. We test products ourselves, write what we actually found — good and bad — and earn a small commission only when you buy through our links. What we recommend never changes because of that.
+          Honest Tech Finds is an independent guide to buying tech. We use the products we recommend ourselves, in real everyday use, and we take responsibility for every pick we publish — a recommendation here means we would spend our own money on it. When you buy through a link on this site, we may earn a small commission from the retailer at no extra cost to you, and that never decides what we recommend.
         </p>
         <p class="text-sm text-zinc-400 leading-relaxed">
-          No sponsored rankings, no paid placements dressed up as reviews, no hype. If a product is not worth your money, you will read that here — plainly, and before you spend anything.
+          Our blogs are written from our own research and testing — detailed, checked before they are published, and honest about what a product does well and where it falls short. Nothing here is copied, and nothing is invented. Products are listed through established affiliate programs (for example, Amazon Associates), and you should always confirm the current price and availability on the retailer's own page, as they change often.
         </p>
         <div class="pt-2 flex flex-wrap items-center gap-3">
           <a href="products.html" class="px-5 py-2.5 rounded-full bg-amber-300 text-black font-semibold text-xs sm:text-sm hover:bg-amber-200 transition">
@@ -392,7 +392,7 @@
           <div class="font-mono-tech text-xs text-amber-300 mb-2">HOW WE CHOOSE</div>
           <h3 class="text-lg font-bold text-white mb-2">Tested Before We Recommend</h3>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            Every pick is checked hands-on first — real use, real flaws, real limits. A recommendation means the product earned its place, not that someone paid for it.
+            Every pick is used hands-on first — in real everyday situations, not just on a spec sheet. We write down the flaws and the limits alongside the strengths, and a recommendation means the product earned its place. No one can pay for a spot on this list.
           </p>
         </div>
 
@@ -400,7 +400,7 @@
           <div class="font-mono-tech text-xs text-emerald-300 mb-2">HOW WE WRITE</div>
           <h3 class="text-lg font-bold text-white mb-2">Plain Words, Full Picture</h3>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            What a product does well, where it falls short, and who it is actually right for. No jargon dressed up as expertise, no hype to hide behind.
+            Our blogs come from our own research and testing — detailed, checked, and never copied from anywhere else. What a product does well, where it falls short, and who it is actually right for, in plain words with no jargon dressed up as expertise.
           </p>
         </div>
 
@@ -408,7 +408,7 @@
           <div class="font-mono-tech text-xs text-amber-300 mb-2">HOW WE EARN</div>
           <h3 class="text-lg font-bold text-white mb-2">Open About Affiliate Links</h3>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            Some links earn us a small commission if you buy, at no extra cost to you. It never decides what we recommend, how we rank it, or what we say about it.
+            Links on this site may earn us a small commission if you buy, at no extra cost to you. Products are listed through established affiliate programs, such as Amazon Associates, and the commission never decides what we recommend, how we rank it, or what we say about it.
           </p>
         </div>
 
@@ -416,7 +416,7 @@
           <div class="font-mono-tech text-xs text-emerald-300 mb-2">OUR PROMISE</div>
           <h3 class="text-lg font-bold text-white mb-2">If It's Not Worth It, We Say So</h3>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            A bad pick costs you money and costs us our readers. When something disappoints in testing, you will read that here first — not in a comment thread after you bought it.
+            We take responsibility for every recommendation we publish. A bad pick costs you money and costs us our readers, so when something disappoints in testing, you will read that here first — not in a comment thread after you bought it.
           </p>
         </div>
       </div>
@@ -511,11 +511,6 @@
         <div id="blogs-helix-container" class="w-full h-full bg-transparent"></div>
       </div>
 
-      <!-- Real trending cards: always shown, same posts and emerald/gold
-           language as the 3D helix above. The helix is decoration; these
-           cards are the guaranteed-visible rendering, so the section never
-           shows just a pill over an empty area. -->
-      <div id="blogs-fallback-strip" class="hidden mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
   </section>
 
@@ -1004,7 +999,7 @@
         disclosure: {
           tag: 'EDITORIAL & AFFILIATE DISCLOSURE',
           title: 'Transparency & Disclosure',
-          body: 'Some links on Honest Tech Finds are affiliate links: if you buy through one, we may earn a small commission at no extra cost to you. That never decides what we recommend. Picks are chosen on their own merits, and when something is not worth your money, we say so.'
+          body: 'Links on Honest Tech Finds may be affiliate links: if you buy through one, we may earn a small commission at no extra cost to you. Products are listed through established affiliate programs, and that never decides what we recommend. Picks are chosen on their own merits, and when something is not worth your money, we say so. Prices and availability change often, so always check the retailer\'s page before you buy.'
         },
         cookies: {
           tag: 'COOKIE PREFERENCES',
@@ -1475,29 +1470,6 @@
       }
       }
 
-      // DOM fallback for the trending section: real post cards (image,
-      // subtitle, title) linking to the reader. Used only when the WebGL
-      // helix cannot run, so the section never shows just a pill over an
-      // empty area — on desktop or mobile. (Function declaration, so the
-      // rebuild below can call it.)
-      function renderBlogsFallback(items) {
-        const strip = document.getElementById('blogs-fallback-strip');
-        if (!strip) return;
-        if (!items || !items.length) {
-          strip.innerHTML = '';
-          strip.classList.add('hidden');
-          return;
-        }
-        strip.innerHTML = items.map((item) => {
-          const slug = item.slug || item.id || item.title;
-          const img = item.image || '';
-          const cardImg = img
-            ? `<img src="${escHtml(img)}" alt="${escHtml(item.title)}" loading="lazy" decoding="async" class="w-full h-44 object-cover" onerror="this.style.display='none'">`
-            : '';
-          return `<a href="blogs.html?slug=${encodeURIComponent(slug)}" class="group block rounded-2xl overflow-hidden bg-[#0d221b]/85 border border-amber-300/25 hover:border-amber-300/60 transition shadow-[0_12px_36px_rgba(0,0,0,0.5)]">${cardImg}<div class="p-4"><div class="font-mono-tech text-[10px] uppercase tracking-widest text-emerald-200/70">${escHtml(item.subtitle || '')}</div><div class="text-sm font-semibold text-[#f7f3ea] mt-1 leading-snug group-hover:text-amber-200 transition">${escHtml(item.title)}</div></div></a>`;
-        }).join('');
-        strip.classList.remove('hidden');
-      }
 
       // Expose rebuild function for real-time updates from home.js.
       // Defined unconditionally (not inside the THREE guard): home.js calls
@@ -1512,13 +1484,9 @@
         window.__HOME_BLOGS_REF = newBlogs;
         lastBlogFocusIdx = -1;
         if (!blogsRenderer || !blogsHelixGroup || !blogCardGeo) {
-          // No 3D helix: keep the DOM fallback cards in sync with live data.
-          renderBlogsFallback(newBlogs);
+          // No 3D helix: nothing to rebuild — the pill still shows the top post.
           return;
         }
-        // The card strip is always visible: keep it in sync with live data
-        // even when the 3D helix is running.
-        renderBlogsFallback(newBlogs);
         // Remove existing meshes
         blogMeshes.forEach(mesh => {
           blogsHelixGroup.remove(mesh);
@@ -1558,8 +1526,7 @@
         try {
           window.__REBUILD_BLOGS_HELIX__(window.__HOME_BLOGS_DATA__);
         } catch (err) {
-          console.warn('[home] Blogs helix rebuild failed, keeping fallback:', err);
-          renderBlogsFallback(window.__HOME_BLOGS_DATA__);
+          console.warn('[home] Blogs helix rebuild failed, keeping static data:', err);
         }
       }
 
@@ -1661,9 +1628,7 @@
       }
 
       // The helix animation only runs when the 3D renderer exists.
-      // If a frame ever throws, stop the loop and hide the empty stage:
-      // the DOM card strip below is always visible, so the section can
-      // never go back to a pill over a dark void.
+      // If a frame ever throws, stop the loop and hide the empty stage.
       let blogsHelixDead = false;
       if (blogsRenderer) {
       function animateBlogsHelix() {
@@ -1739,7 +1704,7 @@
         blogsRenderer.render(blogsScene, blogsCamera);
         } catch (err) {
           blogsHelixDead = true;
-          console.warn('[home] Blogs helix failed, showing card strip:', err);
+          console.warn('[home] Blogs helix failed, hiding stage:', err);
           const stage = document.getElementById('blogs-helix-stage');
           if (stage) stage.classList.add('hidden');
         }
@@ -1748,12 +1713,8 @@
       animateBlogsHelix();
       }
 
-      // The DOM card strip is ALWAYS shown: it is the guaranteed-visible
-      // rendering of the real trending posts. The 3D helix above it is
-      // decoration — if WebGL/Three.js is unavailable the stage is hidden
-      // and the cards still carry the section, so it can never again show
-      // just a pill over an empty dark area.
-      renderBlogsFallback(BLOG_ITEMS);
+      // No WebGL renderer: hide the empty helix stage, leaving the pill
+      // as the only Trending rendering.
       if (!blogsRenderer) {
         const stage = document.getElementById('blogs-helix-stage');
         if (stage) stage.classList.add('hidden');
