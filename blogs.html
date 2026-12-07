@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    // Old ?slug= deep links (shared before the static article pages
+    // existed) redirect to the real article page: /blog/<slug>/
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var slug = params.get('slug') || params.get('id');
+      if (slug && /^[a-z0-9-]+$/i.test(slug)) {
+        window.location.replace('/blog/' + encodeURIComponent(slug) + '/');
+      }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Supabase configuration (set these or use Cloudflare Pages env vars) -->
@@ -23,12 +34,12 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Honest Tech Finds" />
   <meta name="theme-color" content="#0b120e" />
-  <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/blogs.html" />
+  <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/blogs" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Honest Tech Finds" />
   <meta property="og:title" content="Tech Stories, AI & Hidden Stories of the Internet | Honest Tech Finds" />
   <meta property="og:description" content="Trending tech stories, AI explainers and hidden stories of the internet — fresh dispatches from the Honest Tech Finds editorial desk." />
-  <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blogs.html" />
+  <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blogs" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tech Stories, AI & Hidden Stories of the Internet | Honest Tech Finds" />
@@ -60,12 +71,12 @@
       "@context": "https://schema.org",
       "@type": "Blog",
       "name": "Honest Tech Finds — Editorial Press",
-      "url": "https://prism-spectrum-1wd.pages.dev/blogs.html",
+      "url": "https://prism-spectrum-1wd.pages.dev/blogs",
       "blogPost": [
         {
           "@type": "BlogPosting",
           "headline": "The AI Gadget Hangover",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=ai-gadget-hangover",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/ai-gadget-hangover/",
           "articleSection": "Trending",
           "datePublished": "2026-12-01",
           "author": {
@@ -76,7 +87,7 @@
         {
           "@type": "BlogPosting",
           "headline": "Your Next Laptop Has an NPU. Here's What It Actually Does",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=laptop-npu-explained",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/laptop-npu-explained/",
           "articleSection": "AI & Future",
           "datePublished": "2026-12-03",
           "author": {
@@ -87,7 +98,7 @@
         {
           "@type": "BlogPosting",
           "headline": "The Internet's Lost Neighborhoods: Life Before the Algorithm",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=lost-neighborhoods-small-web",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/lost-neighborhoods-small-web/",
           "articleSection": "Hidden Stories of Internet",
           "datePublished": "2026-12-05",
           "author": {
@@ -98,7 +109,7 @@
         {
           "@type": "BlogPosting",
           "headline": "Wi-Fi 7 Routers: Should You Upgrade or Wait?",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=wifi-7-router-buying-guide",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/wifi-7-router-buying-guide/",
           "articleSection": "Technology",
           "datePublished": "2026-12-06",
           "author": {
@@ -109,7 +120,7 @@
         {
           "@type": "BlogPosting",
           "headline": "Your Phone Battery Is Lying to You. Here's How to Read It",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=phone-battery-health-guide",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/phone-battery-health-guide/",
           "articleSection": "Trending",
           "datePublished": "2026-12-07",
           "author": {
@@ -120,7 +131,7 @@
         {
           "@type": "BlogPosting",
           "headline": "The Mechanical Keyboard Rabbit Hole (And How to Escape It)",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=mechanical-keyboard-rabbit-hole",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/mechanical-keyboard-rabbit-hole/",
           "articleSection": "Design & Craft",
           "datePublished": "2026-12-08",
           "author": {
@@ -131,7 +142,7 @@
         {
           "@type": "BlogPosting",
           "headline": "RSS Isn't Dead. It Just Went Underground",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=rss-isnt-dead",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/",
           "articleSection": "Hidden Stories of Internet",
           "datePublished": "2026-12-09",
           "author": {
@@ -142,7 +153,7 @@
         {
           "@type": "BlogPosting",
           "headline": "USB-C Finally Won. So Why Is Your Cable Drawer Still a Mess?",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=usb-c-cable-mess",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/usb-c-cable-mess/",
           "articleSection": "Technology",
           "datePublished": "2026-12-10",
           "author": {
@@ -153,7 +164,7 @@
         {
           "@type": "BlogPosting",
           "headline": "On-Device AI: Why Your Phone Wants to Think for Itself",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=on-device-ai-explained",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/on-device-ai-explained/",
           "articleSection": "AI & Future",
           "datePublished": "2026-12-11",
           "author": {
@@ -164,7 +175,7 @@
         {
           "@type": "BlogPosting",
           "headline": "The Design of Nothing: Why the Best Gadgets Disappear",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=design-of-nothing",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/design-of-nothing/",
           "articleSection": "Design & Craft",
           "datePublished": "2026-12-12",
           "author": {
@@ -175,7 +186,7 @@
         {
           "@type": "BlogPosting",
           "headline": "Who Actually Invented the Like Button?",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=who-invented-the-like-button",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/who-invented-the-like-button/",
           "articleSection": "Hidden Stories of Internet",
           "datePublished": "2026-12-13",
           "author": {
@@ -186,7 +197,7 @@
         {
           "@type": "BlogPosting",
           "headline": "E-Ink Tablets Grew Up. They're Not Just for Reading Anymore",
-          "url": "https://prism-spectrum-1wd.pages.dev/blogs.html?slug=e-ink-tablets-2026",
+          "url": "https://prism-spectrum-1wd.pages.dev/blog/e-ink-tablets-2026/",
           "articleSection": "Technology",
           "datePublished": "2026-12-14",
           "author": {
@@ -216,15 +227,6 @@
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
-    }
-
-    /* Article text must be selectable/copyable on a reading page (the
-       global rule above disables selection everywhere, including the
-       reader). Search input keeps its own rule. */
-    .editorial-prose, .editorial-prose *,
-    #modalTitle, #modalSubtitle {
-      user-select: text;
-      -webkit-user-select: text;
     }
 
     html, body {
@@ -554,104 +556,6 @@
       transform: translateY(6px);
     }
 
-    /* Modal Reader Scrollbar */
-    .reader-scroll::-webkit-scrollbar {
-      width: 7px;
-    }
-    .reader-scroll::-webkit-scrollbar-track {
-      background: #f3eee6;
-    }
-    .reader-scroll::-webkit-scrollbar-thumb {
-      background: #d3c9b8;
-      border-radius: 4px;
-    }
-    .reader-scroll::-webkit-scrollbar-thumb:hover {
-      background: #b8ac98;
-    }
-
-    /* Rich Word Doc / Editorial Prose Styling */
-    /* Wikipedia-like reading density: 16px body, 1.6 line-height. */
-    .editorial-prose {
-      font-size: 16px;
-      line-height: 1.6;
-    }
-    .editorial-prose p {
-      margin-bottom: 0.9rem;
-    }
-    .editorial-prose h2, .editorial-prose h3 {
-      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-      font-weight: 700;
-      color: #161512;
-      margin-top: 1.6rem;
-      margin-bottom: 0.5rem;
-      line-height: 1.25;
-    }
-    .editorial-prose h2 {
-      font-size: 1.5rem;
-    }
-    .editorial-prose h3 {
-      font-size: 1.25rem;
-    }
-    .editorial-prose figure, .editorial-prose .doc-inline-figure {
-      margin: 1.5rem 0;
-      border-radius: 1rem;
-      overflow: hidden;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-    }
-    .editorial-prose img {
-      width: 100%;
-      max-height: 520px;
-      object-fit: cover;
-      display: block;
-      border-radius: 1rem;
-      margin: 0.5rem 0;
-    }
-    .editorial-prose p:has(> img) {
-      margin-bottom: 0.25rem;
-    }
-    /* Image caption: an italic-only paragraph directly under an image. */
-    .editorial-prose p > em:only-child {
-      display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      color: #6b6459;
-      text-align: center;
-      margin-top: 0.1rem;
-    }
-    .editorial-prose figcaption {
-      padding: 0.65rem 1rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #6b6459;
-      border-top: 1px solid #e6dfd3;
-    }
-    .editorial-prose ul, .editorial-prose ol {
-      margin: 0.9rem 0 1rem 1.5rem;
-      list-style-type: disc;
-    }
-    .editorial-prose ol {
-      list-style-type: decimal;
-    }
-    .editorial-prose li {
-      margin-bottom: 0.3rem;
-    }
-    .editorial-prose blockquote {
-      margin: 1.25rem 0;
-      padding: 0.9rem 1.25rem;
-      border-left: 4px solid #153328;
-      background: transparent;
-      border-radius: 0;
-      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-      font-style: normal;
-      font-size: 1rem;
-      color: #161512;
-    }
-
     @media (max-width: 768px) {
       :root {
         --book-h: 310px;
@@ -855,7 +759,7 @@
       </div>
 
       <!-- 4-Column Responsive Grid matching the exact card proportion & centered metadata -->
-      <div id="remainingBlogsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-12">
+      <div id="remainingBlogsGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-7 gap-y-8 sm:gap-y-12">
         <!-- Remaining blog cards injected via JS -->
       </div>
 
@@ -895,152 +799,6 @@
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- FULL-PAGE CREAM WHITE EDITORIAL BLOG READING INTERFACE                -->
-  <!-- ===================================================================== -->
-  <div id="articleModal" class="fixed inset-0 z-50 hidden flex-col bg-[#faf7f2] text-[#1c1b18] transition-opacity duration-300 opacity-0">
-    
-    <!-- Top Reading Progress Line -->
-    <div class="w-full h-[3px] bg-[#ebe4d8] flex-shrink-0">
-      <div id="readingProgressBar" class="h-full bg-[#153328] transition-all duration-150" style="width: 0%;"></div>
-    </div>
-
-    <!-- Sticky Cream-White Editorial Navigation Header -->
-    <header class="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-10 py-3.5 bg-[#faf7f2]/95 backdrop-blur-md border-b border-[#e6dfd3]">
-      <button id="closeModalBtn" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.1em] uppercase transition">
-        <span>←</span>
-        <span>Back</span>
-      </button>
-
-      <div class="hidden md:flex items-center gap-2 font-mono-editorial text-[11px] tracking-[0.14em] uppercase text-[#6e685f]">
-        <span>EDITORIAL PRESS</span>
-        <span>·</span>
-        <span id="modalCategory" class="text-[#153328] font-semibold">ESSAY</span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="bookmarkArticleBtn" type="button" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition flex items-center gap-1.5">
-          <span id="bookmarkIcon">☆</span>
-          <span id="bookmarkLabel">Save</span>
-        </button>
-        <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
-          Share
-        </button>
-      </div>
-    </header>
-
-    <!-- Scrollable Fresh Cream-White Reading Page Body -->
-    <div id="modalScrollArea" class="reader-scroll flex-1 overflow-y-auto">
-      <!-- Reader is full width (owner: maximum reading width): no max-w cap,
-           just side padding. Article takes the remaining width, ad rail is
-           a fixed 300px (standard ad width), sticky and clearly visible. -->
-      <div class="w-full mx-auto px-5 sm:px-10 py-8 sm:py-12">
-
-        <!-- 1. TOP FULL-WIDTH BLOG COVER PICTURE BANNER -->
-        <figure class="mb-8 sm:mb-10">
-          <div id="modalCoverPreview" class="relative w-full h-[240px] sm:h-[340px] lg:h-[400px] rounded-3xl overflow-hidden bg-[#ebe4d8] border border-[#dfd6c5] shadow-md"></div>
-          <figcaption id="modalImageCaption" class="mt-2.5 flex items-center justify-between font-mono-editorial text-[10px] tracking-[0.1em] uppercase text-[#7a7368]">
-            <span>Editorial Cover Plate · Archived Edition</span>
-            <span id="modalDate">OCTOBER 2026</span>
-          </figcaption>
-        </figure>
-
-        <!-- 2. MIDDLE TWO-COLUMN SECTION: LEFT BLOG & CONTENT + RIGHT VERTICAL AD RAIL (300px) -->
-        <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px] gap-6 lg:gap-8 items-stretch mb-10 sm:mb-12">
-
-          <!-- LEFT: MAIN BLOG POST & OTHER CONTENT (4x WIDTH) -->
-          <article class="min-w-0 rounded-3xl bg-white/75 border border-[#e5ded1] p-6 sm:p-10 shadow-sm">
-            <!-- Article Header Meta & Title -->
-            <div class="mb-7 pb-6 border-b border-[#ebe4d8]">
-              <div class="flex flex-wrap items-center gap-2 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[#153328] font-semibold mb-2.5">
-                <span id="modalAuthor">BY AUTHOR</span>
-              </div>
-              <h1 id="modalTitle" class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3"></h1>
-              <p id="modalSubtitle" class="text-base sm:text-lg text-[#57524a] leading-relaxed"></p>
-            </div>
-
-            <!-- Rich Cream-Paper Article Prose (Supports Inline Images & Word .docx HTML) -->
-            <div id="modalBody" class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
-              <!-- Article content & inline figures injected here -->
-            </div>
-
-          </article>
-
-          <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH) -->
-          <aside class="min-w-0 flex flex-col">
-            <div id="sidebarAdSlot" class="md:sticky md:top-6 flex-1 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 flex flex-col justify-between min-h-[340px] md:min-h-[540px]">
-              <div class="flex flex-col items-center gap-1 mb-3 text-center">
-                <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#e6decb] text-[#5e574c]">
-                  Ad · Reserved
-                </span>
-                <span class="font-mono-editorial text-[8px] text-[#8c8477]">Vertical Slot</span>
-              </div>
-
-              <div class="flex-1 rounded-2xl bg-[#faf7f2] border border-[#e3dbcd] p-4 flex flex-col items-center justify-center text-center shadow-inner">
-                <div class="w-10 h-10 rounded-full bg-[#153328]/10 text-[#153328] flex items-center justify-center font-serif-editorial font-bold text-lg mb-3">
-                  ✦
-                </div>
-                <h4 class="font-serif-editorial text-lg font-bold text-[#161512] leading-snug mb-2">
-                  Reserved Ad Space
-                </h4>
-                <p class="text-[11px] text-[#696257] leading-relaxed mb-4">
-                  Vertical placement reserved for sponsor banners or partner promotions.
-                </p>
-                <span class="inline-block px-3 py-1.5 rounded-full bg-[#153328] text-[#faf7f2] font-mono-editorial text-[9px] uppercase tracking-[0.12em]">
-                  Sponsor Slot
-                </span>
-              </div>
-
-              <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">
-                Partner Program
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <!-- 3. FULL-WIDTH BOTTOM FOOTER SECTION: SUMMARIES, MORE STORIES & PREV/NEXT -->
-        <footer class="rounded-3xl bg-[#f3ede2] border border-[#e2d9c8] p-6 sm:p-10 space-y-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-            <!-- Essay Summary / Key Takeaways -->
-            <div class="lg:col-span-5 bg-[#faf7f2] rounded-2xl border border-[#e5ded1] p-6">
-              <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-3.5">
-                Essay Summary & Key Takeaways
-              </div>
-              <ul id="modalTakeawaysList" class="space-y-3 text-sm text-[#3b3832] leading-relaxed">
-                <!-- Key takeaways injected dynamically -->
-              </ul>
-            </div>
-
-            <!-- More From The Shelf -->
-            <div class="lg:col-span-7 bg-[#faf7f2] rounded-2xl border border-[#e5ded1] p-6">
-              <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#7a7368] mb-4">
-                More From The Shelf
-              </div>
-              <div id="sidebarUpNextList" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <!-- Related stories injected dynamically -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Previous / Next Essay Bar -->
-          <div class="pt-6 border-t border-[#e0d7c6] flex flex-wrap items-center justify-between gap-4 font-mono-editorial text-xs">
-            <button id="modalPrevArticleBtn" class="px-5 py-2.5 rounded-full bg-[#faf7f2] hover:bg-[#e8e0d0] border border-[#dcd3c2] text-[#1c1b18] transition flex items-center gap-2">
-              <span>←</span>
-              <span>Previous Essay</span>
-            </button>
-            <button id="modalNextArticleBtn" class="px-5 py-2.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] transition flex items-center gap-2">
-              <span>Next Essay</span>
-              <span>→</span>
-            </button>
-          </div>
-        </footer>
-
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="js/lib/supabase-client.js"></script>
   <script type="module" src="js/blogs.js"></script>
   <script type="module" src="js/lib/notifications-ui.js"></script>
 
@@ -1084,7 +842,6 @@
      *   - EditorialBlogApp.setPosts(postsArray)
      *   - EditorialBlogApp.loadFromEndpoint('/api/posts')
      *   - EditorialBlogApp.setAdContent(htmlString)
-     *   - EditorialBlogApp.openPostById(postId)
      */
 
     const DEFAULT_BOOK_PALETTES = [
@@ -1104,8 +861,8 @@
     ];
 
     // Offline/demo fallback only: used when Supabase is not configured.
-    // Mirrors the 12 real posts in sql/seed.sql so demo-mode deep links
-    // (?slug=...) open the same articles as the live site.
+    // Mirrors the 12 real posts in sql/seed.sql; the ?slug= redirect at the
+    // top of this page sends old deep links to the static article pages.
     const INITIAL_SEED_POSTS = window.__BLOGS_POSTS__ || [
       {
         id: 'ai-gadget-hangover',
@@ -1586,40 +1343,6 @@
 
     let activeGridCategory = 'ALL';
 
-    // Modal Elements
-    const articleModal = document.getElementById('articleModal');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const modalCategory = document.getElementById('modalCategory');
-    const modalDate = document.getElementById('modalDate');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalSubtitle = document.getElementById('modalSubtitle');
-    const modalAuthor = document.getElementById('modalAuthor');
-    const modalBody = document.getElementById('modalBody');
-    const modalCoverPreview = document.getElementById('modalCoverPreview');
-    const modalImageCaption = document.getElementById('modalImageCaption');
-    const modalTakeawaysList = document.getElementById('modalTakeawaysList');
-    const sidebarUpNextList = document.getElementById('sidebarUpNextList');
-    const sidebarAdSlot = document.getElementById('sidebarAdSlot');
-    const readingProgressBar = document.getElementById('readingProgressBar');
-    const bookmarkArticleBtn = document.getElementById('bookmarkArticleBtn');
-    const bookmarkIcon = document.getElementById('bookmarkIcon');
-    const bookmarkLabel = document.getElementById('bookmarkLabel');
-    const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
-    const modalPrevArticleBtn = document.getElementById('modalPrevArticleBtn');
-    const modalNextArticleBtn = document.getElementById('modalNextArticleBtn');
-    const modalScrollArea = document.getElementById('modalScrollArea');
-
-    // Saved articles persist across reloads (localStorage). Previously the
-    // save lived only in memory and vanished on reload, with no saved list
-    // anywhere to see it.
-    const savedArticleIds = new Set(JSON.parse(localStorage.getItem('prism-saved-articles') || '[]'));
-    function persistSavedArticles() {
-      try {
-        localStorage.setItem('prism-saved-articles', JSON.stringify([...savedArticleIds]));
-      } catch (err) { /* private mode: keep in-memory only */ }
-    }
-    let currentReadingIdx = 0;
-
     // Shelf position (0..SN-1) of a virtual slot index.
     function getRealIndex(vIdx = state.virtualIndex) {
       if (SN === 0) return 0;
@@ -1631,26 +1354,6 @@
       const book = SHELF[shelfIdx];
       if (!book) return -1;
       return BOOKS.findIndex(b => String(b.id) === String(book.id));
-    }
-
-    // Centre the 3D shelf on a book (reader prev/next, up-next). A
-    // non-trending post is not on the shelf, so the shelf stays put.
-    function centreShelfOnBook(book) {
-      if (!book) return;
-      const shelfIdx = SHELF.findIndex(b => String(b.id) === String(book.id));
-      if (shelfIdx < 0) return;
-      clearTimeout(normalizeTimer);
-      normalizeVirtualIndexIfNeeded();
-      const currentRealIdx = getRealIndex();
-      let delta = shelfIdx - currentRealIdx;
-      if (delta > SN / 2) delta -= SN;
-      if (delta < -SN / 2) delta += SN;
-      state.virtualIndex += delta;
-      state.isOpen = true;
-      updateBookshelfUI(true);
-      normalizeTimer = setTimeout(() => {
-        normalizeVirtualIndexIfNeeded();
-      }, 600);
     }
 
     function getBookDimensions() {
@@ -1862,7 +1565,7 @@
           clearTimeout(normalizeTimer);
           if (vIdx === state.virtualIndex) {
             if (state.isOpen) {
-              openArticleModal(shelfBookIndex(realIdx));
+              goToArticle(shelfBookIndex(realIdx));
             } else {
               state.isOpen = true;
               updateBookshelfUI(true);
@@ -1913,6 +1616,17 @@
       normalizeTimer = setTimeout(() => {
         normalizeVirtualIndexIfNeeded();
       }, 600);
+    }
+
+    /**
+     * Open an article on its own static page (/blog/<slug>/).
+     * The old modal reader is gone — links navigate, so Back works naturally.
+     */
+    function goToArticle(bookIdx) {
+      const book = BOOKS[bookIdx];
+      if (!book) return;
+      const slug = book.slug || book.id;
+      window.location.href = `/blog/${encodeURIComponent(slug)}/`;
     }
 
     /**
@@ -1982,7 +1696,7 @@
 
         cardsMarkup.push(`
           <article data-grid-idx="${idx}" class="editorial-grid-card group cursor-pointer flex flex-col items-center text-center">
-            <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[#122b22] border border-[#d4af37]/25 shadow-lg mb-4">
+            <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[#122b22] border border-[#d4af37]/25 shadow-lg mb-2 sm:mb-4">
               <img
                 src="${escHtml(book.coverImage)}"
                 alt="${escHtml(book.title)}"
@@ -1997,7 +1711,7 @@
               ${escHtml(book.category)}
             </span>
 
-            <h3 class="font-serif-editorial text-xl font-bold text-[#f7f3ea] group-hover:text-[#e5c76b] transition leading-snug mb-1.5">
+            <h3 class="font-serif-editorial text-base sm:text-xl font-bold text-[#f7f3ea] group-hover:text-[#e5c76b] transition leading-snug mb-1 sm:mb-1.5">
               ${escHtml(book.title)}
             </h3>
 
@@ -2010,7 +1724,7 @@
         // Insert a full-width reserved advertisement banner right after the 6th blog card
         if (listPos === 5) {
           cardsMarkup.push(`
-            <div id="gridInlineAdSlot" data-grid-ad-slot="true" class="col-span-1 sm:col-span-2 lg:col-span-4 my-2 rounded-2xl bg-[#0e261d]/90 border border-dashed border-[#d4af37]/40 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+            <div id="gridInlineAdSlot" data-grid-ad-slot="true" class="col-span-2 sm:col-span-2 lg:col-span-4 my-2 rounded-2xl bg-[#0e261d]/90 border border-dashed border-[#d4af37]/40 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
               <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
                 <div class="w-12 h-12 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[#e5c76b] flex items-center justify-center font-serif-editorial font-bold text-xl flex-shrink-0">
                   ✦
@@ -2052,7 +1766,7 @@
       remainingBlogsGrid.querySelectorAll('.editorial-grid-card').forEach(card => {
         card.addEventListener('click', () => {
           const targetIdx = Number(card.dataset.gridIdx);
-          openArticleModal(targetIdx);
+          goToArticle(targetIdx);
         });
       });
     }
@@ -2064,321 +1778,6 @@
       searchStatusHint.classList.add('opacity-0');
       renderCategoryFilters();
       renderRemainingBlogsGrid('');
-    });
-
-    /**
-     * Open & Close Full-Screen Cream-White Editorial Blog Reading Page
-     */
-    function updateBookmarkButtonUI(bookId) {
-      const isSaved = savedArticleIds.has(bookId);
-      bookmarkIcon.textContent = isSaved ? '★' : '☆';
-      bookmarkLabel.textContent = isSaved ? 'Saved' : 'Save';
-    }
-
-    function openArticleModal(realIndex, opts) {
-      currentReadingIdx = realIndex;
-      const book = BOOKS[realIndex];
-      if (!book) return;
-
-      const fallbackSvg = getEncodedFallbackSVG(book.artType, book.coverBg, book.coverText);
-      modalCategory.textContent = book.category;
-      modalDate.textContent = book.date;
-      modalTitle.textContent = book.title;
-      modalSubtitle.textContent = book.subtitle;
-      modalAuthor.textContent = `BY ${book.author}`;
-
-      // SEO: each article gets its own title + description + canonical URL
-      if (window.PrismSeo) window.PrismSeo.blogSeo(book);
-
-      // Deep-linkable reader: the URL carries ?slug= so Share, Back and
-      // refresh reopen this article. (Previously the URL never changed, so
-      // a shared link opened the shelf, not the article.)
-      // History mode (opts.history): 'push' (default) for a fresh open, so
-      // one Back press closes the reader; 'replace' for in-reader moves
-      // (Prev/Next buttons, arrow keys, Up-Next) so Back never retraces
-      // articles; 'none' for popstate restores — the URL is already right.
-      const readerSlug = book.slug || book.id;
-      const readerUrl = `blogs.html?slug=${encodeURIComponent(readerSlug)}`;
-      const historyMode = (opts && opts.history) || 'push';
-      if (historyMode !== 'none' && window.location.search !== `?slug=${encodeURIComponent(readerSlug)}`) {
-        try {
-          if (historyMode === 'replace') history.replaceState({ prismArticle: readerSlug }, '', readerUrl);
-          else history.pushState({ prismArticle: readerSlug }, '', readerUrl);
-        } catch (err) { /* file:// etc. */ }
-      }
-
-      modalCoverPreview.innerHTML = `
-        <img
-          src="${escHtml(book.coverImage)}"
-          alt="${escHtml(book.title)}"
-          decoding="async"
-          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';"
-          class="w-full h-full object-cover"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none"></div>
-        <div class="absolute bottom-4 left-5 sm:left-7 right-5 flex items-center justify-between text-white">
-          <span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 font-mono-editorial text-[10px] tracking-[0.14em] uppercase">
-            ${escHtml(book.category)}
-          </span>
-          <span class="font-mono-editorial text-[10px] tracking-[0.12em] uppercase text-white/85">
-            ${escHtml(book.author)}
-          </span>
-        </div>
-      `;
-
-      const captionSpan = modalImageCaption.querySelector('span:first-child');
-      if (captionSpan) {
-        captionSpan.textContent = book.coverCaption || 'Editorial Cover Plate · Archived Edition';
-      }
-
-      // Render the article body. Priority:
-      // 1) owner-supplied HTML via setPosts (contentHtml — owner-controlled only),
-      // 2) the full MDX article from the owner's GitHub repo (fetched on demand
-      //    and rendered through the safe Markdown renderer — raw HTML in the
-      //    file is escaped, never injected),
-      // 3) the short excerpt paragraphs as a fallback.
-      const dropCapClass = ''; // Drop caps removed (owner: Wikipedia-style, no decorative typography)
-      const applyDropCap = () => {
-        const firstPara = modalBody.querySelector('p');
-        if (firstPara && !firstPara.className) firstPara.className = dropCapClass;
-      };
-      const renderFallbackParagraphs = () => {
-        const inlineImgs = book.inlineImages || [];
-        const bodyChunks = [];
-        book.paragraphs.forEach((p, idx) => {
-          bodyChunks.push(`<p class="${idx === 0 ? dropCapClass : ''}">${escHtml(p)}</p>`);
-          // Insert inline editorial image between paragraphs
-          if (inlineImgs[idx]) {
-            const imgData = inlineImgs[idx];
-            bodyChunks.push(`
-              <figure class="doc-inline-figure">
-                <img
-                  src="${escHtml(imgData.url)}"
-                  alt="${escHtml(imgData.caption || book.title)}"
-                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackSvg}';"
-                />
-                ${imgData.caption ? `<figcaption>${escHtml(imgData.caption)}</figcaption>` : ''}
-              </figure>
-            `);
-          }
-        });
-        modalBody.innerHTML = bodyChunks.join('');
-      };
-      // Takeaways and Up-Next run after the body is in place so
-      // they can derive from the rendered article text.
-      const finishReaderBody = () => {
-        // Takeaways come from the rendered article text (the full MDX body
-        // when it loaded), not from book.paragraphs — on live data that is
-        // a 1-element excerpt array, which used to produce exactly 1 bullet.
-        const renderedParas = Array.from(modalBody.querySelectorAll('p'))
-          .map(p => p.textContent.trim())
-          .filter(t => t.length > 40);
-        const derivedTextBlocks = renderedParas.length
-          ? renderedParas
-          : (book.paragraphs.length && book.paragraphs[0] ? book.paragraphs : []);
-
-        const takeawayItems = book.takeaways && book.takeaways.length
-          ? book.takeaways
-          : derivedTextBlocks.slice(0, 3).map(p => `${p.split('.')[0]}.`);
-
-        modalTakeawaysList.innerHTML = takeawayItems
-          .slice(0, 3)
-          .map((item, idx) => `
-            <li class="flex items-start gap-2.5">
-              <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">0${idx + 1}</span>
-              <span>${escHtml(item)}</span>
-            </li>
-          `)
-          .join('');
-
-        // Render up to 3 Up-Next stories in the footer card
-        const upNextCount = Math.min(3, Math.max(0, BOOKS.length - 1));
-        const upNextIndices = Array.from({ length: upNextCount }, (_, idx) => (realIndex + idx + 1) % BOOKS.length);
-        sidebarUpNextList.innerHTML = upNextIndices.map(nextIdx => {
-          const nextBook = BOOKS[nextIdx];
-          const nextFallback = getEncodedFallbackSVG(nextBook.artType, nextBook.coverBg, nextBook.coverText);
-          return `
-            <div data-upnext-idx="${nextIdx}" class="sidebar-upnext-item group flex flex-col gap-2.5 cursor-pointer">
-              <div class="w-full aspect-[16/10] rounded-xl overflow-hidden bg-[#ebe4d8] border border-[#e3dbcd]">
-                <img
-                  src="${escHtml(nextBook.coverImage)}"
-                  alt="${escHtml(nextBook.title)}"
-                  loading="lazy"
-                  decoding="async"
-                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${nextFallback}';"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div class="min-w-0">
-                <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#7a7368] truncate">
-                  ${escHtml(nextBook.category)}
-                </div>
-                <div class="font-serif-editorial text-base font-bold text-[#161512] group-hover:text-[#153328] leading-snug line-clamp-2">
-                  ${escHtml(nextBook.title)}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        sidebarUpNextList.querySelectorAll('.sidebar-upnext-item').forEach(item => {
-          item.addEventListener('click', () => {
-            const targetIdx = Number(item.dataset.upnextIdx);
-            centreShelfOnBook(BOOKS[targetIdx]);
-            openArticleModal(targetIdx, { history: 'replace' });
-          });
-        });
-      };
-
-      if (book.contentHtml && book.contentHtml.trim().length > 0) {
-        modalBody.innerHTML = book.contentHtml;
-        applyDropCap();
-        finishReaderBody();
-      } else if (book.github_content_path) {
-        // Wait for the MDX fetcher if the module has not assigned it yet
-        // (cold-load deep link), then fetch. Previously this branch only
-        // ran when the fetcher already existed, and a fast open rendered
-        // the 1-paragraph excerpt with no retry.
-        modalBody.innerHTML = '<p>Loading article\u2026</p>';
-        const waitForFetcher = (triesLeft) => {
-          if (typeof window.__BLOGS_FETCH_CONTENT__ === 'function') return Promise.resolve();
-          if (triesLeft <= 0) return Promise.resolve();
-          return new Promise(res => setTimeout(res, 500)).then(() => waitForFetcher(triesLeft - 1));
-        };
-        waitForFetcher(10).then(() => {
-          if (currentReadingIdx !== realIndex) return;
-          if (typeof window.__BLOGS_FETCH_CONTENT__ !== 'function') {
-            renderFallbackParagraphs();
-            finishReaderBody();
-            return;
-          }
-          return window.__BLOGS_FETCH_CONTENT__(book).then((result) => {
-            if (currentReadingIdx !== realIndex) return; // user opened another article meanwhile
-            if (result && result.ok && result.body) {
-              const render = window.__BLOGS_RENDER_MD__;
-              modalBody.innerHTML = typeof render === 'function'
-                ? render(result.body)
-                : `<p>${escHtml(result.body)}</p>`;
-              // Every MDX file opens with "# <title>" — the same title the
-              // modal header already shows. Drop the duplicate H1.
-              const firstH1 = modalBody.querySelector('h1');
-              if (firstH1 && firstH1.textContent.trim().toUpperCase() === book.title.toUpperCase()) {
-                firstH1.remove();
-              }
-              applyDropCap();
-            } else {
-              renderFallbackParagraphs();
-            }
-            finishReaderBody();
-          }).catch(() => {
-            if (currentReadingIdx !== realIndex) return;
-            renderFallbackParagraphs();
-            finishReaderBody();
-          });
-        });
-      } else {
-        renderFallbackParagraphs();
-        finishReaderBody();
-      }
-
-      updateBookmarkButtonUI(book.id);
-      modalScrollArea.scrollTop = 0;
-      readingProgressBar.style.width = '0%';
-      document.body.style.overflow = 'hidden';
-
-      articleModal.classList.remove('hidden');
-      articleModal.classList.add('flex');
-      requestAnimationFrame(() => {
-        articleModal.classList.remove('opacity-0');
-        articleModal.classList.add('opacity-100');
-      });
-    }
-
-    function closeArticleModal() {
-      // Restore the plain blogs URL and the page's own SEO tags: the
-      // article's title/canonical used to stay in the document after close.
-      if (window.PrismSeo) window.PrismSeo.reset();
-      if (window.location.search.includes('slug=')) {
-        try { history.replaceState({}, '', 'blogs.html'); } catch (err) { /* ignore */ }
-      }
-      articleModal.classList.remove('opacity-100');
-      articleModal.classList.add('opacity-0');
-      document.body.style.overflow = '';
-      setTimeout(() => {
-        articleModal.classList.add('hidden');
-        articleModal.classList.remove('flex');
-      }, 260);
-    }
-
-    // Browser Back while the reader is open: go to the previous article
-    // when the URL names one, otherwise close the reader instead of
-    // leaving the page.
-    window.addEventListener('popstate', () => {
-      const slug = new URLSearchParams(window.location.search).get('slug');
-      if (slug) {
-        const idx = BOOKS.findIndex(b => String(b.slug) === slug || String(b.id) === slug);
-        if (idx >= 0 && idx !== currentReadingIdx) {
-          openArticleModal(idx, { history: 'none' });
-          return;
-        }
-        if (idx >= 0) return; // same article, nothing to do
-      }
-      if (!articleModal.classList.contains('hidden')) {
-        closeArticleModal();
-      }
-    });
-
-    // Update top reading progress bar as user scrolls the cream reading page
-    modalScrollArea.addEventListener('scroll', () => {
-      const maxScroll = modalScrollArea.scrollHeight - modalScrollArea.clientHeight;
-      if (maxScroll <= 0) {
-        readingProgressBar.style.width = '100%';
-        return;
-      }
-      const pct = Math.min(100, Math.max(0, (modalScrollArea.scrollTop / maxScroll) * 100));
-      readingProgressBar.style.width = `${pct}%`;
-    });
-
-    bookmarkArticleBtn.addEventListener('click', () => {
-      const book = BOOKS[currentReadingIdx];
-      if (!book) return;
-      if (savedArticleIds.has(book.id)) {
-        savedArticleIds.delete(book.id);
-      } else {
-        savedArticleIds.add(book.id);
-      }
-      persistSavedArticles();
-      updateBookmarkButtonUI(book.id);
-    });
-
-    copyShareLinkBtn.addEventListener('click', async () => {
-      const book = BOOKS[currentReadingIdx];
-      // Build the deep link explicitly so it is correct even when the
-      // reader was opened before the ?slug= pushState existed.
-      const slug = book ? (book.slug || book.id) : '';
-      const shareUrl = `${window.location.origin}${window.location.pathname}?slug=${encodeURIComponent(slug)}`;
-      const shareText = `${book ? book.title : 'Editorial Press'} — ${shareUrl}`;
-      let copied = false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(shareText);
-          copied = true;
-        }
-      } catch (err) { /* fall through to legacy copy */ }
-      if (!copied) {
-        const tempInput = document.createElement('input');
-        tempInput.value = shareText;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
-        document.body.removeChild(tempInput);
-      }
-
-      const originalText = copyShareLinkBtn.textContent;
-      copyShareLinkBtn.textContent = copied ? 'Copied!' : 'Copy failed';
-      setTimeout(() => {
-        copyShareLinkBtn.textContent = originalText;
-      }, 1600);
     });
 
     /**
@@ -2514,7 +1913,7 @@
         bookSearchInput.blur();
       } else if (e.key === 'Enter') {
         e.preventDefault();
-        openArticleModal(shelfBookIndex(getRealIndex()));
+        goToArticle(shelfBookIndex(getRealIndex()));
       }
     });
 
@@ -2592,27 +1991,10 @@
       // Ignore global shortcuts while typing in the search bar
       if (document.activeElement === bookSearchInput) return;
 
-      const isModalOpen = !articleModal.classList.contains('hidden');
-
       if (e.key === 'Escape') {
-        if (isModalOpen) {
-          closeArticleModal();
-        } else if (state.isOpen) {
+        if (state.isOpen) {
           state.isOpen = false;
           updateBookshelfUI(true);
-        }
-        return;
-      }
-
-      if (isModalOpen) {
-        if (e.key === 'ArrowLeft') {
-          const nextIdx = (currentReadingIdx - 1 + BOOKS.length) % BOOKS.length;
-          centreShelfOnBook(BOOKS[nextIdx]);
-          openArticleModal(nextIdx, { history: 'replace' });
-        } else if (e.key === 'ArrowRight') {
-          const nextIdx = (currentReadingIdx + 1) % BOOKS.length;
-          centreShelfOnBook(BOOKS[nextIdx]);
-          openArticleModal(nextIdx, { history: 'replace' });
         }
         return;
       }
@@ -2633,7 +2015,7 @@
           state.isOpen = true;
           updateBookshelfUI(true);
         } else {
-          openArticleModal(shelfBookIndex(getRealIndex()));
+          goToArticle(shelfBookIndex(getRealIndex()));
         }
       }
     });
@@ -2651,24 +2033,7 @@
 
     readOpenBookBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      openArticleModal(shelfBookIndex(getRealIndex()));
-    });
-
-    closeModalBtn.addEventListener('click', closeArticleModal);
-    // No backdrop-click close: the header + scroll area fill the fixed
-    // modal, so a click almost never lands on the modal element itself —
-    // the old handler was dead. Esc and Back close the reader.
-
-    modalPrevArticleBtn.addEventListener('click', () => {
-      const nextIdx = (currentReadingIdx - 1 + BOOKS.length) % BOOKS.length;
-      centreShelfOnBook(BOOKS[nextIdx]);
-      openArticleModal(nextIdx, { history: 'replace' });
-    });
-
-    modalNextArticleBtn.addEventListener('click', () => {
-      const nextIdx = (currentReadingIdx + 1) % BOOKS.length;
-      centreShelfOnBook(BOOKS[nextIdx]);
-      openArticleModal(nextIdx, { history: 'replace' });
+      goToArticle(shelfBookIndex(getRealIndex()));
     });
 
     // Debounced Viewport Resize via requestAnimationFrame to prevent layout thrashing
@@ -2735,12 +2100,12 @@
       },
 
       /**
-       * Injects custom HTML/banner creative from your ad server into the right-side vertical ad slot.
+       * No-op (kept for API compatibility): the sidebar ad slot lived in
+       * the old modal reader. The ad rail now lives on each static article
+       * page (blog/<slug>/), rendered by scripts/generate-blog-pages.mjs.
        */
       setAdContent(htmlString) {
-        if (sidebarAdSlot && typeof htmlString === 'string') {
-          sidebarAdSlot.innerHTML = htmlString;
-        }
+        return;
       },
 
       /**
@@ -2761,40 +2126,6 @@
       }
     };
 
-    /* ------------------------------------------------------------------ */
-    /*  URL Parameter Handling — Deep Link from Home Page                 */
-    /* ------------------------------------------------------------------ */
-    function handleUrlParams() {
-      const params = new URLSearchParams(window.location.search);
-      const slug = params.get('slug') || params.get('id');
-      if (slug) {
-        const checkAndOpen = () => {
-          const found = BOOKS.find(b => String(b.slug) === String(slug) || String(b.id) === String(slug));
-          if (found && typeof openArticleModal === 'function') {
-            const idx = BOOKS.indexOf(found);
-            openArticleModal(idx);
-            return true;
-          }
-          return false;
-        };
-        if (!checkAndOpen()) {
-          // Retry while posts are still loading from the DB (can take
-          // longer than one 500ms tick).
-          let attempts = 0;
-          const timer = setInterval(() => {
-            attempts += 1;
-            if (checkAndOpen() || attempts >= 10) {
-              clearInterval(timer);
-              if (attempts >= 10 && !checkAndOpen()) {
-                searchStatusHint.textContent = `No article found for “${slug}”`;
-                searchStatusHint.classList.remove('opacity-0');
-              }
-            }
-          }, 500);
-        }
-      }
-    }
-
     // Initialize on Window Load (supports optional preloaded `window.__INITIAL_BLOG_POSTS__` from SSR/backend)
     window.onload = function () {
       if (Array.isArray(window.__INITIAL_BLOG_POSTS__) && window.__INITIAL_BLOG_POSTS__.length > 0) {
@@ -2805,7 +2136,6 @@
         renderCategoryFilters();
         renderRemainingBlogsGrid('');
       }
-      handleUrlParams();
       // Live updates are subscribed in js/blogs.js (module Supabase
       // client). The old inline subscriber never ran — blogs.html does
       // not load the window.supabase UMD build.

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSS Isn&#39;t Dead. It Just Went Underground | Honest Tech Finds Blog</title>
+  <meta name="description" content="RSS never died: it powers every podcast and still lets you read the web without an algorithm. What it is, why platforms hid it, and how to start in ten minutes." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="Honest Tech Finds" />
+  <meta name="theme-color" content="#faf7f2" />
+  <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Honest Tech Finds" />
+  <meta property="og:title" content="RSS Isn&#39;t Dead. It Just Went Underground | Honest Tech Finds Blog" />
+  <meta property="og:description" content="RSS never died: it powers every podcast and still lets you read the web without an algorithm. What it is, why platforms hid it, and how to start in ten minutes." />
+  <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
+  <meta property="article:published_time" content="2026-12-09" />
+  <meta property="article:section" content="Hidden Stories of Internet" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RSS Isn&#39;t Dead. It Just Went Underground | Honest Tech Finds Blog" />
+  <meta name="twitter:description" content="RSS never died: it powers every podcast and still lets you read the web without an algorithm. What it is, why platforms hid it, and how to start in ten minutes." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "RSS Isn't Dead. It Just Went Underground",
+  "description": "RSS never died: it powers every podcast and still lets you read the web without an algorithm. What it is, why platforms hid it, and how to start in ten minutes.",
+  "image": "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=85",
+  "author": {
+    "@type": "Organization",
+    "name": "Honest Tech Finds",
+    "url": "https://prism-spectrum-1wd.pages.dev"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Honest Tech Finds",
+    "url": "https://prism-spectrum-1wd.pages.dev"
+  },
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/"
+  },
+  "articleSection": "Hidden Stories of Internet",
+  "inLanguage": "en",
+  "url": "https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/"
+}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-studio: #090b10;
+      --ink-cream: #f1efe9;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      overflow-x: hidden; background-color: #faf7f2; color: #1c1b18;
+      font-family: 'Inter', sans-serif; scroll-behavior: smooth;
+    }
+    .font-mono-editorial { font-family: 'IBM Plex Mono', monospace; }
+    .font-serif-editorial { font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif; }
+    .editorial-prose, .editorial-prose * { user-select: text; -webkit-user-select: text; }
+    /* Wikipedia-like reading density: 16px body, 1.6 line-height (unchanged from the old reader). */
+    .editorial-prose { font-size: 16px; line-height: 1.6; }
+    .editorial-prose p { margin-bottom: 0.9rem; }
+    .editorial-prose h2, .editorial-prose h3 {
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; margin-top: 1.6rem; margin-bottom: 0.5rem; line-height: 1.25;
+    }
+    .editorial-prose h2 { font-size: 1.5rem; }
+    .editorial-prose h3 { font-size: 1.25rem; }
+    .editorial-prose figure, .editorial-prose .doc-inline-figure {
+      margin: 1.5rem 0; overflow: hidden; background: transparent; border: none; box-shadow: none;
+    }
+    .editorial-prose img {
+      width: 100%; max-height: 520px; object-fit: cover; display: block;
+      border-radius: 1rem; margin: 0.5rem 0;
+    }
+    .editorial-prose p:has(> img) { margin-bottom: 0.25rem; }
+    /* Image caption: an italic-only paragraph directly under an image. */
+    .editorial-prose p > em:only-child {
+      display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      letter-spacing: 0.06em; color: #6b6459; text-align: center; margin-top: 0.1rem;
+    }
+    .editorial-prose figcaption {
+      padding: 0.65rem 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #6b6459;
+      border-top: 1px solid #e6dfd3;
+    }
+    .editorial-prose ul, .editorial-prose ol { margin: 0.9rem 0 1rem 1.5rem; list-style-type: disc; }
+    .editorial-prose ol { list-style-type: decimal; }
+    .editorial-prose li { margin-bottom: 0.3rem; }
+    .editorial-prose blockquote {
+      margin: 1.25rem 0; padding: 0.9rem 1.25rem; border-left: 4px solid #153328;
+      background: transparent; border-radius: 0;
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-style: normal; font-size: 1rem; color: #161512;
+    }
+    .editorial-prose a { color: #153328; text-decoration: underline; text-underline-offset: 2px; }
+    .editorial-prose code {
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.9em;
+      background: #f0ebe1; padding: 0.1em 0.35em; border-radius: 4px;
+    }
+    .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
+    .editorial-prose pre code { background: transparent; padding: 0; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f3eee6; }
+    ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #b8ac98; }
+  </style>
+</head>
+<body class="bg-[#faf7f2] text-[#1c1b18]">
+
+  <!-- Top reading progress line -->
+  <div class="fixed top-0 left-0 right-0 z-50 w-full h-[3px] bg-[#ebe4d8]">
+    <div id="readingProgressBar" class="h-full bg-[#153328] transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Sticky cream editorial navigation header -->
+  <header class="sticky top-0 z-40 flex items-center justify-between px-4 sm:px-10 py-3.5 bg-[#faf7f2]/95 backdrop-blur-md border-b border-[#e6dfd3]">
+    <a href="/blogs.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.1em] uppercase transition">
+      <span>←</span>
+      <span>All Blogs</span>
+    </a>
+    <a href="/index.html" class="hidden md:block font-mono-editorial text-[11px] tracking-[0.22em] uppercase text-[#153328] font-semibold hover:text-[#1f4738] transition">Honest Tech Finds</a>
+    <div class="hidden md:flex items-center gap-2 font-mono-editorial text-[11px] tracking-[0.14em] uppercase text-[#6e685f]">
+      <span>Editorial Press</span>
+      <span>·</span>
+      <span class="text-[#153328] font-semibold">HIDDEN STORIES OF INTERNET</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="bookmarkArticleBtn" type="button" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition flex items-center gap-1.5">
+        <span id="bookmarkIcon">☆</span>
+        <span id="bookmarkLabel">Save</span>
+      </button>
+      <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
+        Share
+      </button>
+    </div>
+  </header>
+
+  <main class="w-full mx-auto px-5 sm:px-10 py-8 sm:py-12">
+
+    <!-- 1. TOP FULL-WIDTH BLOG COVER PICTURE BANNER -->
+    <figure class="mb-8 sm:mb-10">
+      <div class="relative w-full h-[240px] sm:h-[340px] lg:h-[400px] rounded-3xl overflow-hidden bg-[#ebe4d8]">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="RSS ISN&#39;T DEAD. IT JUST WENT UNDERGROUND" decoding="async" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none"></div>
+        <div class="absolute bottom-4 left-5 sm:left-7 right-5 flex items-center justify-between text-white">
+          <span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 font-mono-editorial text-[10px] tracking-[0.14em] uppercase">Hidden Stories of Internet</span>
+          <span class="font-mono-editorial text-[10px] tracking-[0.12em] uppercase text-white/85">Editorial Desk</span>
+        </div>
+      </div>
+      <figcaption class="mt-2.5 flex items-center justify-between font-mono-editorial text-[10px] tracking-[0.1em] uppercase text-[#7a7368]">
+        <span>Editorial Cover Plate · Archived Edition</span>
+        <span>DECEMBER 09, 2026</span>
+      </figcaption>
+    </figure>
+
+    <!-- 2. MIDDLE TWO-COLUMN SECTION: LEFT BLOG & CONTENT + RIGHT VERTICAL AD RAIL (300px) -->
+    <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px] gap-6 lg:gap-8 items-stretch mb-10 sm:mb-12">
+
+      <!-- LEFT: MAIN BLOG POST — flat reading surface, no border / card / shadow -->
+      <article class="min-w-0">
+        <div class="mb-7 pb-6">
+          <div class="flex flex-wrap items-center gap-2 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[#153328] font-semibold mb-2.5">
+            <span>By Editorial Desk</span>
+            <span class="text-[#7a7368] font-normal">·</span>
+            <span class="text-[#7a7368] font-normal">DECEMBER 09, 2026</span>
+            <span class="text-[#7a7368] font-normal">·</span>
+            <span class="text-[#7a7368] font-normal">6 min read</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">RSS ISN&#39;T DEAD. IT JUST WENT UNDERGROUND</h1>
+          <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">OPEN WEB</p>
+        </div>
+
+        <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
+<p>Every few years, someone declares RSS dead. The obituaries are always premature. RSS — Really Simple Syndication, the humble format that lets you follow websites without an algorithm — never died. It went underground, quietly powering the parts of the internet that still work the way the early web promised.</p>
+<h2>What RSS actually is</h2>
+<p>RSS is a simple idea. A website publishes a feed: a machine-readable list of its latest articles, each with a title, a link, and a summary. You subscribe to that feed in a reader app. The reader checks all your feeds and shows you the new posts, in order, with nothing missing and nothing inserted.</p>
+<p>No algorithm decides what you see. No advertiser pays to jump the queue. No engagement metric reorders your morning reading. You chose the sources; the reader shows you what they published. That is the whole trick, and it is still the most honest way to read the internet.</p>
+<h2>A short history: from Netscape to Google Reader</h2>
+<p>RSS was born in 1999, when Netscape wanted a way to fill its My Netscape portal with headlines from other sites. The format passed through several hands — Dave Winer&#39;s scripting news community shaped it into RSS 2.0, while a rival camp built Atom in 2003 after a long and very public argument about who owned the standard. The feud was messy, but it produced something durable: two open formats that any site could publish and any program could read, with no company in charge.</p>
+<p>The 2000s were RSS&#39;s golden age. Blogging exploded, and every blog shipped a feed by default. Readers like Bloglines and Google Reader, launched in 2005, turned following a hundred sites into something ordinary. For a few years, the orange feed icon was as familiar as the search box, and &quot;subscribe&quot; meant adding a feed, not handing over your email address.</p>
+<p><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A stack of printed newspapers" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
+<p><em>Photo: a stack of printed newspapers — the daily reading habit that RSS was designed to recreate online.</em></p>
+<h2>Why everyone thought it died</h2>
+<p>RSS was declared dead for a simple reason: the big platforms killed it, deliberately. Google shut down its popular Reader in 2013. Social networks stopped offering feeds and built timelines instead, because a timeline can show ads between posts and a feed cannot. Browsers removed the little orange RSS icon. The format did not fail. It was removed from the shop window.</p>
+<p>The timing was not a coincidence. Around 2012 and 2013, the big platforms all made the same pivot: from the open web to the walled garden. Facebook wanted you to read inside Facebook, Twitter inside Twitter, and a feed that let you leave was a leak in the business model.</p>
+<p>But removing the icon did not remove the feeds. Almost every blog, news site, newsletter platform, and podcast still publishes one, because RSS is also how podcasts work — every podcast app you have ever used is an RSS reader with audio attached. The format powers an entire medium that nobody thinks of as RSS at all.</p>
+<h2>The quiet comeback</h2>
+<p>In the last few years, RSS has been creeping back. Readers like Feedly, NetNewsWire, and Inoreader have steady, loyal users. Newsletters and independent blogs publish feeds by default. Developers building alternatives to the big platforms reach for RSS first, because it is open, free, and nobody owns it.</p>
+<p>Part of the comeback is practical. The social timelines that replaced RSS have become exhausting — a mix of ads, outrage, and posts from strangers, with the people you actually follow buried somewhere in the middle. Readers who are tired of that have somewhere to go, and the tools waiting for them are better than they were in 2013: readers sync across devices, strip articles down to clean text, save things for later, and even read posts aloud. Some people now run their own readers, like FreshRSS or Miniflux, on a tiny home server — a setup that costs almost nothing and answers to nobody.</p>
+<p>The appeal is obvious once you try it. Your reading list becomes yours again. You miss nothing from the sites you care about, and you see nothing from the sites you do not. A morning with an RSS reader is calmer than a morning with a feed: the same twenty articles, in the order they were published, with no outrage bait slipped in between them.</p>
+<p><img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A laptop and a cup of coffee on a desk" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
+<p><em>Photo: a laptop and a cup of coffee — the calm morning reading routine an RSS reader makes possible.</em></p>
+<h2>Podcasts are RSS in disguise</h2>
+<p>If you doubt that RSS survived, open your podcast app. Behind every show is a feed: the same format, carrying audio files instead of article text. When a podcaster publishes a new episode, they add it to the feed, and every podcast app in the world picks it up within minutes. No app store approval, no platform deal, no single company deciding which shows exist.</p>
+<p>That is why podcasting stayed open while video did not. A video creator depends on one platform&#39;s recommendation system; a podcaster depends on a feed they control. If Spotify or Apple disappeared tomorrow, every podcast would still exist, because the feeds live on the creators&#39; own servers. It is the largest proof that the RSS model works at scale — millions of shows, billions of downloads, all running on a format from 1999 that nobody owns and nobody can switch off.</p>
+<h2>How to start in ten minutes</h2>
+<p>Pick a reader — NetNewsWire is free and simple on Apple devices, Feedly works everywhere, and there are good open-source options on every platform. Then add the sites you already read: most will be found automatically if you paste their homepage address. Add a few independent blogs and newsletters too. Give it a week.</p>
+<p>A few habits make the difference between a reader you love and one you abandon. Organize feeds into folders — news, tech, blogs, fun — so you can check one folder with your coffee instead of facing everything at once. Use the &quot;mark all as read&quot; button without guilt; a reader is not homework, and an unread count in the thousands helps nobody. Export your subscriptions as an OPML file every few months, so your list survives even if your reader does not. And prune ruthlessly: any feed you skip for a month is a feed you do not need.</p>
+<p><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Shelves of books in a library" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
+<p><em>Photo: shelves of books in a library — building a reading list you choose yourself, one source at a time.</em></p>
+<p>You will notice two things. First, you will read more of what you actually care about. Second, you will spend less time scrolling, because a reader has an end: when you have read the new posts, you are done. RSS is not nostalgia. It is a tool the internet never managed to kill, because it was built right the first time.</p>
+        </div>
+      </article>
+
+      <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH) -->
+      <aside class="min-w-0 flex flex-col">
+        <div class="md:sticky md:top-20 flex-1 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 flex flex-col justify-between min-h-[340px] md:min-h-[540px]">
+          <div class="flex flex-col items-center gap-1 mb-3 text-center">
+            <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#e6decb] text-[#5e574c]">Ad · Reserved</span>
+            <span class="font-mono-editorial text-[8px] text-[#8c8477]">Vertical Slot</span>
+          </div>
+          <div class="flex-1 rounded-2xl bg-[#faf7f2] border border-[#e3dbcd] p-4 flex flex-col items-center justify-center text-center shadow-inner">
+            <div class="w-10 h-10 rounded-full bg-[#153328]/10 text-[#153328] flex items-center justify-center font-serif-editorial font-bold text-lg mb-3">✦</div>
+            <h4 class="font-serif-editorial text-lg font-bold text-[#161512] leading-snug mb-2">Reserved Ad Space</h4>
+            <p class="text-[11px] text-[#696257] leading-relaxed mb-4">Vertical placement reserved for sponsor banners or partner promotions.</p>
+            <span class="inline-block px-3 py-1.5 rounded-full bg-[#153328] text-[#faf7f2] font-mono-editorial text-[9px] uppercase tracking-[0.12em]">Sponsor Slot</span>
+          </div>
+          <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 3. FULL-WIDTH BOTTOM FOOTER SECTION: SUMMARIES, MORE STORIES & PREV/NEXT -->
+    <footer class="space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Essay Summary / Key Takeaways -->
+        <div class="lg:col-span-5 p-3">
+          <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-3.5">Essay Summary &amp; Key Takeaways</div>
+          <ul class="space-y-3 text-sm text-[#3b3832] leading-relaxed">
+
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">01</span>
+                <span>Every few years, someone declares RSS dead.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">02</span>
+                <span>RSS is a simple idea.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">03</span>
+                <span>No algorithm decides what you see.</span>
+              </li>
+          </ul>
+        </div>
+
+        <!-- More From The Shelf — halved card size vs the old modal Up-Next -->
+        <div class="lg:col-span-7 p-3">
+          <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#7a7368] mb-4">More From The Shelf</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+
+            <a href="/blog/usb-c-cable-mess/" class="group flex flex-col gap-1 cursor-pointer">
+              <div class="w-full aspect-[16/5] overflow-hidden bg-[#ebe4d8]">
+                <img src="https://images.unsplash.com/photo-1585298723682-7115561c51b7?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="USB-C FINALLY WON. SO WHY IS YOUR CABLE DRAWER STILL A MESS?" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0">
+                <div class="font-mono-editorial text-[8px] uppercase tracking-[0.12em] text-[#7a7368] truncate">Technology</div>
+                <div class="font-serif-editorial text-xs font-bold text-[#161512] group-hover:text-[#153328] leading-snug line-clamp-2">USB-C FINALLY WON. SO WHY IS YOUR CABLE DRAWER STILL A MESS?</div>
+              </div>
+            </a>
+            <a href="/blog/on-device-ai-explained/" class="group flex flex-col gap-1 cursor-pointer">
+              <div class="w-full aspect-[16/5] overflow-hidden bg-[#ebe4d8]">
+                <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="ON-DEVICE AI: WHY YOUR PHONE WANTS TO THINK FOR ITSELF" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0">
+                <div class="font-mono-editorial text-[8px] uppercase tracking-[0.12em] text-[#7a7368] truncate">AI &amp; Future</div>
+                <div class="font-serif-editorial text-xs font-bold text-[#161512] group-hover:text-[#153328] leading-snug line-clamp-2">ON-DEVICE AI: WHY YOUR PHONE WANTS TO THINK FOR ITSELF</div>
+              </div>
+            </a>
+            <a href="/blog/design-of-nothing/" class="group flex flex-col gap-1 cursor-pointer">
+              <div class="w-full aspect-[16/5] overflow-hidden bg-[#ebe4d8]">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="THE DESIGN OF NOTHING" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0">
+                <div class="font-mono-editorial text-[8px] uppercase tracking-[0.12em] text-[#7a7368] truncate">Design &amp; Craft</div>
+                <div class="font-serif-editorial text-xs font-bold text-[#161512] group-hover:text-[#153328] leading-snug line-clamp-2">THE DESIGN OF NOTHING</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Share this essay -->
+      <div class="pt-6 flex flex-wrap items-center justify-center gap-3 font-mono-editorial text-[11px] tracking-[0.08em] uppercase">
+        <span class="text-[#7a7368]">Share this essay:</span>
+        <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Frss-isnt-dead%2F&amp;text=RSS%20Isn't%20Dead.%20It%20Just%20Went%20Underground%20%7C%20Honest%20Tech%20Finds%20Blog%20%E2%80%94%20https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Frss-isnt-dead%2F" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] transition">X</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Frss-isnt-dead%2F" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] transition">Facebook</a>
+        <a href="https://wa.me/?text=RSS%20Isn't%20Dead.%20It%20Just%20Went%20Underground%20%7C%20Honest%20Tech%20Finds%20Blog%20%E2%80%94%20https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Frss-isnt-dead%2F" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] transition">WhatsApp</a>
+        <a href="mailto:?subject=RSS%20Isn't%20Dead.%20It%20Just%20Went%20Underground%20%7C%20Honest%20Tech%20Finds%20Blog&amp;body=RSS%20Isn't%20Dead.%20It%20Just%20Went%20Underground%20%7C%20Honest%20Tech%20Finds%20Blog%20%E2%80%94%20https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Frss-isnt-dead%2F" class="px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] transition">Email</a>
+      </div>
+
+      <!-- Bottom Previous / Next Essay Bar -->
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 font-mono-editorial text-xs">
+        <a href="/blog/mechanical-keyboard-rabbit-hole/" class="px-5 py-2.5 rounded-full bg-[#faf7f2] hover:bg-[#e8e0d0] border border-[#dcd3c2] text-[#1c1b18] transition flex items-center gap-2"><span>←</span><span>Previous Essay</span></a>
+        <a href="/blog/usb-c-cable-mess/" class="px-5 py-2.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] transition flex items-center gap-2"><span>Next Essay</span><span>→</span></a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Site footer -->
+  <footer class="relative z-20 w-full bg-[#050609] border-t border-white/10 text-[#f1efe9] px-5 sm:px-10 lg:px-16 py-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="font-mono-editorial text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold mb-1">Honest Tech Finds</div>
+        <p class="text-xs text-[#f1efe9]/55">Honest Tech Finds — Better Tech Choices. Minus the Noise.</p>
+      </div>
+      <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono-editorial text-xs uppercase tracking-[0.12em]">
+        <a href="/index.html" class="hover:text-amber-300 transition">Home</a>
+        <a href="/products.html" class="hover:text-amber-300 transition">Products</a>
+        <a href="/blogs.html" class="hover:text-amber-300 transition">Blogs</a>
+        <a href="/index.html#about" class="hover:text-amber-300 transition">About</a>
+      </nav>
+      <div class="font-mono-editorial text-[11px] text-[#f1efe9]/40">&copy; 2026 Honest Tech Finds</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cleanUrl = "https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/";
+      var title = "RSS ISN'T DEAD. IT JUST WENT UNDERGROUND";
+      // Reading progress bar (window scroll on a real page, not a modal scroller).
+      var bar = document.getElementById('readingProgressBar');
+      function updateProgress() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 100;
+        if (bar) bar.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+      // Save / bookmark (same localStorage key the old modal reader used).
+      var savedIds = new Set(JSON.parse(localStorage.getItem('prism-saved-articles') || '[]'));
+      var saveBtn = document.getElementById('bookmarkArticleBtn');
+      var saveIcon = document.getElementById('bookmarkIcon');
+      var saveLabel = document.getElementById('bookmarkLabel');
+      var postId = "rss-isnt-dead";
+      function renderSave() {
+        var saved = savedIds.has(postId);
+        saveIcon.textContent = saved ? '★' : '☆';
+        saveLabel.textContent = saved ? 'Saved' : 'Save';
+      }
+      if (saveBtn) {
+        renderSave();
+        saveBtn.addEventListener('click', function () {
+          if (savedIds.has(postId)) savedIds.delete(postId);
+          else savedIds.add(postId);
+          try { localStorage.setItem('prism-saved-articles', JSON.stringify([...savedIds])); } catch (e) {}
+          renderSave();
+        });
+      }
+      // Share: copy the clean URL to the clipboard.
+      var shareBtn = document.getElementById('copyShareLinkBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async function () {
+          var text = title + ' — ' + cleanUrl;
+          var copied = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+              copied = true;
+            }
+          } catch (e) {}
+          if (!copied) {
+            var tmp = document.createElement('input');
+            tmp.value = text;
+            document.body.appendChild(tmp);
+            tmp.select();
+            try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+            document.body.removeChild(tmp);
+          }
+          var original = shareBtn.textContent;
+          shareBtn.textContent = copied ? 'Copied!' : 'Copy failed';
+          setTimeout(function () { shareBtn.textContent = original; }, 1600);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

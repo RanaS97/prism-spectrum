@@ -455,7 +455,7 @@
             </div>
 
             <!-- 4-Column Responsive Grid matching the exact card proportion & centered metadata -->
-            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-12">
+            <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-7 sm:gap-y-12">
                 <!-- Cards injected dynamically by JS -->
             </div>
 
@@ -1512,9 +1512,13 @@
                 relatedGrid.querySelectorAll('.detail-related-card').forEach(card => {
                     card.addEventListener('click', () => {
                         // IDs are UUID strings from the DB — Number(uuid) is NaN.
+                        // Related cards go to the real detail page at the
+                        // clean URL /product/<code>/.
                         const relId = card.dataset.relatedId;
                         const relProd = PRODUCTS.find(p => String(p.id) === relId);
-                        if (relProd) openProductPage(relProd);
+                        if (relProd && relProd.code) {
+                            window.location.href = '/product/' + encodeURIComponent(relProd.code) + '/';
+                        }
                     });
                 });
             }
@@ -1596,7 +1600,7 @@
                 cardsHtml.push(`
                     <article data-product-id="${escHtml(product.id)}" class="editorial-product-card group cursor-pointer flex flex-col items-center text-center">
                         <!-- Clean Square Product Photography Frame -->
-                        <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[#12141c] border border-[#1c1915]/15 shadow-lg mb-4">
+                        <div class="relative w-full aspect-[4/3] sm:aspect-square rounded-xl overflow-hidden bg-[#12141c] border border-[#1c1915]/15 shadow-lg mb-2 sm:mb-4">
                             ${createCleanProductImage(product)}
                         </div>
 
@@ -1606,18 +1610,18 @@
                         </span>
 
                         <!-- Product Name -->
-                        <h3 class="font-serif-editorial text-xl font-bold text-[#181512] group-hover:text-[#8a6314] transition leading-snug mb-1.5">
+                        <h3 class="font-serif-editorial text-base sm:text-xl font-bold text-[#181512] group-hover:text-[#8a6314] transition leading-snug mb-1 sm:mb-1.5 line-clamp-2 sm:line-clamp-none">
                             ${escHtml(product.name)}
                         </h3>
 
                         <!-- Price -->
-                        <div class="font-serif-editorial text-lg font-semibold text-[#1c1915] mb-2">
+                        <div class="font-serif-editorial text-base sm:text-lg font-semibold text-[#1c1915] mb-1.5 sm:mb-2">
                             $${Number(product.price || 0).toFixed(2)}
                         </div>
 
                         <!-- Product Code Label at the End of Card -->
                         <div class="mt-auto pt-1">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f1e8] border border-[#1c1915]/15 font-mono-code text-[11px] font-medium text-[#1c1915] tracking-wider shadow-xs">
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#f5f1e8] border border-[#1c1915]/15 font-mono-code text-[10px] sm:text-[11px] font-medium text-[#1c1915] tracking-wider shadow-xs">
                                 <span class="text-[#8a6314] text-[9px] uppercase font-semibold">CODE</span>
                                 <span>${escHtml(product.code)}</span>
                             </span>
@@ -1628,7 +1632,7 @@
                 // Reserved Ad Banner Slot directly after the 6th product card
                 if (idx === 5) {
                     cardsHtml.push(`
-                        <div class="col-span-1 sm:col-span-2 lg:col-span-4 my-2 rounded-2xl bg-[#f5f1e8]/90 border border-dashed border-[#8a6314]/40 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+                        <div class="col-span-2 sm:col-span-2 lg:col-span-4 my-2 rounded-2xl bg-[#f5f1e8]/90 border border-dashed border-[#8a6314]/40 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
                             <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
                                 <div class="w-12 h-12 rounded-full bg-[#8a6314]/15 border border-[#8a6314]/30 text-[#8a6314] flex items-center justify-center font-serif-editorial font-bold text-xl shrink-0">
                                     ✦
@@ -1666,10 +1670,13 @@
             grid.querySelectorAll('.editorial-product-card').forEach((card) => {
                 card.addEventListener('click', () => {
                     // IDs are UUID strings from the DB — Number(uuid) is NaN
-                    // and no card would ever open.
+                    // and no card would ever open. Cards go to the real
+                    // detail page at the clean URL /product/<code>/.
                     const id = card.dataset.productId;
                     const found = PRODUCTS.find((p) => String(p.id) === id);
-                    if (found) openProductPage(found);
+                    if (found && found.code) {
+                        window.location.href = '/product/' + encodeURIComponent(found.code) + '/';
+                    }
                 });
             });
         }
@@ -1944,7 +1951,7 @@
 
                 rebuildCategoriesFromData(PRODUCTS, dbCategories);
                 selectCategory('All', false);
-                // A deep link (?id= / ?category=) applied before the DB data
+                // A deep link (product / ?category=) applied before the DB data
                 // arrived was reset by selectCategory('All') above — apply it
                 // again now that the data is here.
                 handleUrlParams();
@@ -2018,24 +2025,26 @@
                 }
             }
             if (productId) {
-                // Wait for products to load, then open the product
-                const checkAndOpen = () => {
+                // Legacy query deep link: send it to the real detail page
+                // at the clean URL /product/<code>/ instead of opening
+                // the in-page overlay.
+                const checkAndRedirect = () => {
                     const found = PRODUCTS.find(p => String(p.name) === String(productId) || String(p.code) === String(productId) || String(p.id) === String(productId));
-                    if (found && typeof openProductPage === 'function') {
-                        openProductPage(found);
+                    if (found && found.code) {
+                        window.location.replace('/product/' + encodeURIComponent(found.code) + '/');
                         return true;
                     }
                     return false;
                 };
-                if (!checkAndOpen()) {
+                if (!checkAndRedirect()) {
                     // Retry while products are still loading (DB fetch can
                     // take longer than one 500ms tick).
                     let attempts = 0;
                     const timer = setInterval(() => {
                         attempts += 1;
-                        if (checkAndOpen() || attempts >= 10) {
+                        if (checkAndRedirect() || attempts >= 10) {
                             clearInterval(timer);
-                            // Unknown ?id= used to fail silently: say so.
+                            // An unknown product link used to fail silently: say so.
                             if (attempts >= 10) {
                                 showCatalogNotice(`We couldn’t find a product for “${productId}” — showing the full catalog.`);
                             }

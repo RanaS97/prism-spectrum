@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Supabase configuration (same public anon client key as products.html) -->
+    <meta name="supabase-url" content="https://lsvpaeutmylidfdpcvfb.supabase.co" />
+    <meta name="supabase-anon-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew" />
+  <!-- Live config: Supabase (anon key is the public client key) -->
+  <script>
+    window.SUPABASE_URL = 'https://lsvpaeutmylidfdpcvfb.supabase.co';
+    window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzdnBhZXV0bXlsaWRmZHBjdmZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjkwNDQsImV4cCI6MjExMjIwNTA0NH0.iueDHI6dVJUBXIxtUZJHndezKOFKe2aK7raS3r376Ew';
+  </script>
+  <script src="../js/lib/seo.js"></script>
+    <!--
+      Static head = the honest not-listed state. The script below upgrades
+      title / description / canonical / OG / JSON-LD the moment a real
+      product is found in Supabase. No Product structured data is emitted
+      here: a Product node is only injected for a real DB row.
+    -->
+    <title>Product Not Listed Yet | Honest Tech Finds</title>
+  <meta name="description" content="This product isn't listed yet — our first honest picks are coming soon. Browse the full catalog at Honest Tech Finds." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="Honest Tech Finds" />
+  <meta name="theme-color" content="#0b120e" />
+  <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/products.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Honest Tech Finds" />
+  <meta property="og:title" content="Product Not Listed Yet | Honest Tech Finds" />
+  <meta property="og:description" content="This product isn't listed yet — our first honest picks are coming soon. Browse the full catalog at Honest Tech Finds." />
+  <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/products.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Product Not Listed Yet | Honest Tech Finds" />
+  <meta name="twitter:description" content="This product isn't listed yet — our first honest picks are coming soon. Browse the full catalog at Honest Tech Finds." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" />
+  <link rel="preconnect" href="https://lsvpaeutmylidfdpcvfb.supabase.co" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Honest Tech Finds",
+      "url": "https://prism-spectrum-1wd.pages.dev",
+      "description": "Honest tech product picks, reviews and stories about AI and the internet.",
+      "sameAs": [
+        "https://github.com/RanaS97/prism-spectrum"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Honest Tech Finds",
+      "url": "https://prism-spectrum-1wd.pages.dev",
+      "inLanguage": "en"
+    }
+  ]
+  </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, IBM Plex Mono, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Supabase JS Client (v2) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background-color: #ebe6dc;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1c1915;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+        }
+
+        .font-serif-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .font-mono-editorial {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #dfd9cd;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b5ad9e;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c6a1c;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Site navigation: brand + Home / Products / Blogs (same as products.html) -->
+    <header class="sticky top-0 z-30 bg-[#fdfaf3]/95 backdrop-blur border-b border-[#1c1915]/10 px-4 sm:px-8 py-4 flex items-start justify-between gap-3">
+      <a href="../index.html" class="shrink-0 font-mono-editorial text-xs sm:text-sm uppercase tracking-[0.22em] text-[#1c1915] font-semibold hover:text-[#8a6314] transition" aria-label="Honest Tech Finds — home">
+        Honest Tech Finds
+      </a>
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-white/60 backdrop-blur-md border border-[#1c1915]/10 rounded-full p-1.5 shadow-sm">
+        <a href="../index.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#1c1915]/60 hover:text-[#1c1915] hover:bg-black/5 transition">Home</a>
+        <a href="../products.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#1c1915] bg-black/5 transition" aria-current="page">Products</a>
+        <a href="../blogs.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#1c1915]/60 hover:text-[#1c1915] hover:bg-black/5 transition">Blogs</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-full bg-white/70 backdrop-blur-md border border-[#1c1915]/15 flex items-center justify-center text-[#1c1915] hover:bg-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile navigation panel -->
+    <div id="mobile-menu" class="hidden md:hidden relative z-40 mx-4 mt-2 rounded-2xl bg-[#faf7f2]/95 backdrop-blur-xl border border-[#1c1915]/15 shadow-2xl p-2">
+      <a href="../index.html" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1c1915] hover:bg-black/5 transition">Home</a>
+      <a href="../products.html" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#1c1915] bg-black/5 transition">Products</a>
+      <a href="../blogs.html" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1c1915]/70 hover:text-[#1c1915] hover:bg-black/5 transition">Blogs</a>
+      <a href="../index.html#about" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1c1915]/70 hover:text-[#1c1915] hover:bg-black/5 transition">About</a>
+    </div>
+
+    <script>
+      // Mobile navigation — standalone so it works even if the main
+      // script below fails.
+      (function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        if (!btn || !menu) return;
+        function closeMenu() {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var willOpen = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+        menu.querySelectorAll('.mobile-menu-link').forEach(function (a) {
+          a.addEventListener('click', closeMenu);
+        });
+        document.addEventListener('click', function (e) {
+          if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) closeMenu();
+        });
+        window.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+      })();
+    </script>
+
+    <main class="w-full text-[#1c1915] px-4 sm:px-8 py-5 sm:py-8">
+        <div class="max-w-6xl mx-auto flex flex-col gap-6">
+
+            <!-- Back to the catalog (real page: browser Back works too) -->
+            <div>
+                <a href="../products.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#faf7f2] hover:bg-white border border-[#1c1915]/15 text-[#1c1915] font-mono-editorial text-xs uppercase tracking-[0.12em] shadow-sm transition">
+                    <span>←</span>
+                    <span>Back to Products</span>
+                </a>
+            </div>
+
+            <!-- Loading state -->
+            <div id="detailLoading" class="rounded-3xl bg-[#faf7f2] border border-[#1c1915]/15 p-10 sm:p-14 text-center shadow-sm">
+                <p class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#181512]">Loading product…</p>
+                <p class="text-xs sm:text-sm text-[#1c1915]/60 mt-2">Fetching the latest listing from our catalog.</p>
+            </div>
+
+            <!-- Honest empty state: shown for any unknown / missing code, and
+                 while the catalog is empty. Never invents a product. -->
+            <div id="detailEmpty" class="hidden rounded-3xl bg-[#faf7f2] border border-[#1c1915]/15 p-10 sm:p-14 text-center shadow-sm">
+                <div class="w-12 h-12 mx-auto rounded-full bg-[#8a6314]/15 text-[#8a6314] flex items-center justify-center font-serif-editorial font-bold text-xl mb-4">✦</div>
+                <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#181512] leading-tight">This product isn’t listed yet</h1>
+                <p id="detailEmptyText" class="text-sm sm:text-base text-[#3b362f] leading-relaxed max-w-xl mx-auto mt-3">
+                    Products coming soon — our first honest picks are on the way.
+                </p>
+                <p id="detailEmptyCodeLine" class="hidden font-mono-code text-xs text-[#8a6314] font-semibold tracking-wider mt-3">
+                    Requested code: <span id="detailEmptyCode"></span>
+                </p>
+                <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="../products.html" class="px-6 py-3 rounded-full bg-[#1c1915] text-[#faf7f2] font-semibold text-sm hover:bg-[#2f2a23] transition shadow-md">
+                        Browse All Products
+                    </a>
+                    <a href="../blogs.html" class="px-6 py-3 rounded-full bg-[#faf7f2] hover:bg-white border border-[#1c1915]/20 text-[#1c1915] font-medium text-sm transition shadow-sm">
+                        Read the Blog
+                    </a>
+                </div>
+            </div>
+
+            <!-- Real product detail (same layout as the products.html overlay) -->
+            <div id="detailContent" class="hidden flex flex-col gap-6">
+
+                <!-- ROW 1: PRODUCT IMAGES (LEFT) + BUY / WATCH REEL / PCODE STACK (RIGHT) -->
+                <div class="grid grid-cols-1 sm:grid-cols-[1.35fr_0.85fr] gap-5 items-stretch">
+
+                    <!-- Product Images Gallery Card -->
+                    <div class="rounded-3xl bg-[#faf7f2] border border-[#1c1915]/15 p-3 sm:p-4 shadow-sm flex flex-col gap-3">
+                        <div id="detailMainImageBox" class="relative w-full aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden bg-[#12141c] border border-[#1c1915]/10">
+                            <!-- Active Product Image or Reel Preview injected here -->
+                        </div>
+                        <!-- Thumbnail Strip -->
+                        <div id="detailThumbStrip" class="grid grid-cols-3 gap-2.5">
+                            <!-- 3 clickable angles/views injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Stacked Action Pills: BUY, WATCH REEL, PCODE -->
+                    <div class="flex flex-col justify-center gap-3.5 sm:gap-4">
+                        <!-- BUY BUTTON -->
+                        <button
+                            id="detailBuyBtn"
+                            type="button"
+                            class="w-full py-4 px-5 rounded-2xl bg-[#1c1915] hover:bg-[#2f2a23] text-[#faf7f2] font-semibold text-sm sm:text-base tracking-wide shadow-md transition active:scale-[0.98] flex items-center justify-between cursor-pointer"
+                        >
+                            <span>Buy Now</span>
+                            <span id="detailBuyPrice" class="font-serif-editorial text-lg sm:text-xl text-[#f5d77f]">$0.00</span>
+                        </button>
+
+                        <!-- WATCH REEL BUTTON -->
+                        <button
+                            id="detailWatchReelBtn"
+                            type="button"
+                            class="w-full py-3.5 px-5 rounded-2xl bg-[#faf7f2] hover:bg-white border border-[#1c1915]/20 text-[#1c1915] font-medium text-sm tracking-wide shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                            <svg class="w-4 h-4 text-[#9e741c]" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"></path>
+                            </svg>
+                            <span id="detailWatchReelLabel">Watch Reel</span>
+                        </button>
+
+                        <!-- PCODE BADGE (CLICK TO COPY) -->
+                        <button
+                            id="detailPcodeBtn"
+                            type="button"
+                            title="Click to copy product code"
+                            class="w-full py-3.5 px-5 rounded-2xl bg-[#f4efe4] hover:bg-[#faf7f2] border border-[#1c1915]/15 font-mono-code text-xs sm:text-sm font-semibold text-[#1c1915] tracking-wider shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                            <span class="text-[#8a6314]">PCODE:</span>
+                            <span id="detailPcodeText">PRD-0000</span>
+                        </button>
+
+                        <!-- Subtle Feedback Toast inside Action Column -->
+                        <div id="detailActionFeedback" class="hidden text-center font-mono-editorial text-[11px] uppercase tracking-wider text-[#8a6314] font-semibold py-1">
+                            Copied to clipboard
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROW 2: 2 COLUMNS IN 4:1 RATIO — ALL INFO DESCRIPTION BOX (4 PARTS) + AD BLOCK (1 PART) -->
+                <div class="grid grid-cols-1 md:grid-cols-[4fr_1fr] gap-5 items-stretch">
+
+                    <!-- COLUMN 1 (4x WIDTH): ALL INFO DESCRIPTION BOX -->
+                    <div class="min-w-0 rounded-3xl bg-[#faf7f2] border border-[#1c1915]/15 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span id="detailCategoryTag" class="font-mono-editorial text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a6314]">
+                                    CATEGORY
+                                </span>
+                            </div>
+
+                            <h1 id="detailProductName" class="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#181512] leading-tight mb-3">
+                                Product Name
+                            </h1>
+
+                            <p id="detailProductDesc" class="text-sm sm:text-base text-[#3b362f] leading-relaxed">
+                                Full product overview and technical architecture details.
+                            </p>
+                        </div>
+
+                        <!-- TECHNICAL SPECIFICATIONS (SPECS) -->
+                        <div class="pt-5 border-t border-[#1c1915]/10">
+                            <div class="font-mono-editorial text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a6314] mb-3">
+                                Technical Specifications (Specs)
+                            </div>
+                            <div id="detailSpecsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <div class="rounded-2xl bg-[#f3ede2] p-3.5">
+                                    <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Architecture</div>
+                                    <div id="detailSpecArch" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">—</div>
+                                </div>
+                                <div class="rounded-2xl bg-[#f3ede2] p-3.5">
+                                    <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Latency / Speed</div>
+                                    <div id="detailSpecSpeed" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">—</div>
+                                </div>
+                                <div class="rounded-2xl bg-[#f3ede2] p-3.5">
+                                    <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Deployment</div>
+                                    <div id="detailSpecDeploy" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">—</div>
+                                </div>
+                                <div class="rounded-2xl bg-[#f3ede2] p-3.5">
+                                    <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Warranty</div>
+                                    <div id="detailSpecWarranty" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">—</div>
+                                </div>
+                            </div>
+                            <p id="detailSpecsEmpty" class="hidden text-xs sm:text-sm text-[#1c1915]/60">Technical specifications will be published with the full review.</p>
+                        </div>
+
+                        <!-- PROS & CONS COMPARISON -->
+                        <div class="pt-5 border-t border-[#1c1915]/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- PROS -->
+                            <div class="rounded-2xl bg-[#eef4ed] border border-[#2f6b3c]/20 p-4">
+                                <div class="flex items-center gap-2 font-mono-editorial text-[10px] font-bold uppercase tracking-[0.15em] text-[#23572f] mb-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#23572f] text-white flex items-center justify-center text-[10px]">✓</span>
+                                    <span>Pros</span>
+                                </div>
+                                <ul id="detailProsList" class="space-y-2 text-xs sm:text-sm text-[#1e3322]">
+                                    <!-- Pros injected dynamically -->
+                                </ul>
+                            </div>
+
+                            <!-- CONS -->
+                            <div class="rounded-2xl bg-[#f7eeee] border border-[#8f2d2d]/20 p-4">
+                                <div class="flex items-center gap-2 font-mono-editorial text-[10px] font-bold uppercase tracking-[0.15em] text-[#7c2424] mb-2.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#7c2424] text-white flex items-center justify-center text-[10px]">✕</span>
+                                    <span>Cons</span>
+                                </div>
+                                <ul id="detailConsList" class="space-y-2 text-xs sm:text-sm text-[#3b1c1c]">
+                                    <!-- Cons injected dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUMN 2 (1x WIDTH): DEDICATED AD BLOCK ALONGSIDE DESCRIPTION -->
+                    <aside class="min-w-0 flex flex-col">
+                        <div id="productDetailAdSlot" class="flex-1 rounded-3xl bg-[#faf7f2] border border-dashed border-[#8a6314]/45 p-4 flex flex-col justify-between items-center text-center min-h-[220px] shadow-sm">
+                            <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#8a6314]/15 text-[#8a6314] font-semibold">
+                                Ad · Reserved
+                            </span>
+
+                            <div class="my-4 flex flex-col items-center">
+                                <div class="w-9 h-9 rounded-full bg-[#8a6314]/15 text-[#8a6314] flex items-center justify-center font-serif-editorial font-bold text-lg mb-2.5">
+                                    ✦
+                                </div>
+                                <h3 class="font-serif-editorial text-lg font-bold text-[#181512] leading-snug mb-1.5">
+                                    Reserved Ad Space
+                                </h3>
+                                <p class="text-[11px] text-[#1c1915]/65 leading-relaxed">
+                                    Sponsor slot paired beside description.
+                                </p>
+                            </div>
+
+                            <span class="font-mono-editorial text-[8px] uppercase tracking-[0.12em] text-[#1c1915]/45">
+                                Sponsor Slot
+                            </span>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- ROW 3: MORE RELATED PRODUCTS CARD -->
+                <div class="rounded-3xl bg-[#faf7f2] border border-[#1c1915]/15 p-6 sm:p-7 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#181512]">
+                            More Related
+                        </h2>
+                        <span id="detailRelatedSubtitle" class="font-mono-editorial text-[10px] uppercase tracking-[0.12em] text-[#1c1915]/55">
+                            Similar Items
+                        </span>
+                    </div>
+
+                    <div id="detailRelatedGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+                        <!-- Related product cards injected dynamically -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Site footer: every link resolves to a real page/section. -->
+    <footer class="relative z-20 w-full bg-[#1c1915] text-[#f5f1e8] px-5 sm:px-10 lg:px-16 py-10">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="text-center sm:text-left">
+          <div class="font-mono-editorial text-xs uppercase tracking-[0.22em] text-[#f5d77f] font-semibold mb-1">Honest Tech Finds</div>
+          <p class="text-xs text-[#f5f1e8]/60">Honest Tech Finds — Better Tech Choices. Minus the Noise.</p>
+        </div>
+        <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono-editorial text-xs uppercase tracking-[0.12em]">
+          <a href="../index.html" class="hover:text-[#f5d77f] transition">Home</a>
+          <a href="../products.html" class="hover:text-[#f5d77f] transition">Products</a>
+          <a href="../blogs.html" class="hover:text-[#f5d77f] transition">Blogs</a>
+          <a href="../index.html#about" class="hover:text-[#f5d77f] transition">About</a>
+        </nav>
+        <div class="font-mono-editorial text-[11px] text-[#f5f1e8]/45">&copy; 2026 Honest Tech Finds</div>
+      </div>
+    </footer>
+
+    <script>
+        // =====================================================================
+        // PRODUCT DETAIL PAGE — /product/<code>/
+        // Served for every /product/* path (see _redirects). Reads the product
+        // code from the URL path, looks it up in the same Supabase `products`
+        // table the catalog list uses, and renders the real product. With
+        // zero products in the catalog (the current state) every code shows
+        // the honest empty state — never invented specs, prices or images.
+        // =====================================================================
+        (function () {
+            var SITE = 'https://prism-spectrum-1wd.pages.dev';
+            var SUPABASE_URL = window.SUPABASE_URL || '';
+            var SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || '';
+
+            var loadingEl = document.getElementById('detailLoading');
+            var emptyEl = document.getElementById('detailEmpty');
+            var contentEl = document.getElementById('detailContent');
+            var currentProduct = null;
+            var isShowingReel = false;
+
+            // Escape DB text before it is interpolated into innerHTML templates.
+            function escHtml(v) {
+                return String(v ?? '')
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            }
+
+            // Product code from the URL path: /product/<code>/ or /product/<code>
+            function codeFromPath() {
+                var parts = window.location.pathname.split('/').filter(Boolean);
+                if (parts.length >= 2 && parts[0] === 'product') {
+                    var seg = '';
+                    try { seg = decodeURIComponent(parts[1] || ''); } catch (err) { seg = parts[1] || ''; }
+                    if (seg && seg.toLowerCase() !== 'index.html') return seg;
+                }
+                return '';
+            }
+
+            var code = codeFromPath();
+            var params = new URLSearchParams(window.location.search);
+            if (!code && params.get('code')) {
+                // Legacy query fallback: send to the clean URL.
+                window.location.replace('/product/' + encodeURIComponent(params.get('code')) + '/');
+                return;
+            }
+
+            var cleanUrl = code
+                ? SITE + '/product/' + encodeURIComponent(code) + '/'
+                : SITE + '/products.html';
+
+            // Point canonical / OG at the clean URL up front; a real product
+            // upgrades title + description below via PrismSeo.productSeo().
+            function setCleanCanonical() {
+                var canonical = document.querySelector('link[rel="canonical"]');
+                if (canonical) canonical.setAttribute('href', cleanUrl);
+                var ogUrl = document.querySelector('meta[property="og:url"]');
+                if (ogUrl) ogUrl.setAttribute('content', cleanUrl);
+            }
+            setCleanCanonical();
+
+            function showEmpty(message) {
+                if (loadingEl) loadingEl.classList.add('hidden');
+                if (contentEl) contentEl.classList.add('hidden');
+                var textEl = document.getElementById('detailEmptyText');
+                if (textEl) textEl.textContent = message;
+                var codeLine = document.getElementById('detailEmptyCodeLine');
+                var codeEl = document.getElementById('detailEmptyCode');
+                if (code && codeLine && codeEl) {
+                    codeEl.textContent = code;
+                    codeLine.classList.remove('hidden');
+                }
+                if (emptyEl) emptyEl.classList.remove('hidden');
+                // Honest SEO for the not-listed state: no Product structured
+                // data, and keep it out of the index.
+                if (window.PrismSeo) {
+                    window.PrismSeo.apply({
+                        title: 'Product Not Listed Yet | Honest Tech Finds',
+                        description: 'This product isn\u2019t listed yet \u2014 our first honest picks are coming soon. Browse the full catalog at Honest Tech Finds.',
+                        canonical: cleanUrl,
+                        type: 'website'
+                    });
+                }
+                var robots = document.querySelector('meta[name="robots"]');
+                if (robots) robots.setAttribute('content', 'noindex, follow');
+            }
+
+            // Same normalization as products.html so the detail page reads
+            // the same Supabase rows the same way.
+            function normalizeSupabaseProduct(row, index) {
+                return {
+                    id: row.id ?? index + 1,
+                    name: row.name || row.title || ('Product #' + (index + 1)),
+                    category: (row.category || row.category_name || 'General').trim(),
+                    price: Number(row.price ?? 0),
+                    code: (row.code || row.pcode || row.product_code || ('PRD-' + (1001 + index))).trim(),
+                    image: row.image_url || row.image || ('https://placehold.co/700x700/12141c/d4af37?text=' + encodeURIComponent(row.code || 'ITEM')),
+                    galleryImages: Array.isArray(row.gallery_images) ? row.gallery_images : null,
+                    description: row.description || row.details || '',
+                    shortDesc: row.short_desc || '',
+                    seoTitle: row.seo_title || '',
+                    seoDescription: row.seo_description || '',
+                    reelUrl: row.reel_url || row.watch_reel || row.video_url || '',
+                    buyUrl: row.buy_url || row.checkout_url || '',
+                    specs: row.specs || null,
+                    pros: Array.isArray(row.pros) ? row.pros : null,
+                    cons: Array.isArray(row.cons) ? row.cons : null
+                };
+            }
+
+            function showFeedback(message) {
+                var feedbackEl = document.getElementById('detailActionFeedback');
+                if (!feedbackEl) return;
+                feedbackEl.textContent = message;
+                feedbackEl.classList.remove('hidden');
+                clearTimeout(feedbackEl._timer);
+                feedbackEl._timer = setTimeout(function () {
+                    feedbackEl.classList.add('hidden');
+                }, 2000);
+            }
+
+            function renderMediaStage(product, imageUrl, reelMode) {
+                var mainBox = document.getElementById('detailMainImageBox');
+                var watchBtnLabel = document.getElementById('detailWatchReelLabel');
+                if (!mainBox) return;
+
+                isShowingReel = reelMode;
+                if (watchBtnLabel) {
+                    watchBtnLabel.textContent = reelMode ? 'View Photo' : 'Watch Reel';
+                }
+
+                if (reelMode) {
+                    var reelUrl = (product.reelUrl || '').trim();
+                    var isDirectVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(reelUrl);
+                    var ytMatch = reelUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+
+                    if (isDirectVideo) {
+                        mainBox.innerHTML = '<video src="' + escHtml(reelUrl) + '" poster="' + escHtml(imageUrl) + '" controls autoplay playsinline class="w-full h-full object-cover bg-black"></video>';
+                    } else if (ytMatch) {
+                        mainBox.innerHTML = '<iframe src="https://www.youtube.com/embed/' + escHtml(ytMatch[1]) + '?autoplay=1&rel=0" title="' + escHtml(product.name) + ' Reel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full border-0 bg-black"></iframe>';
+                    } else {
+                        mainBox.innerHTML =
+                            '<div class="relative w-full h-full flex flex-col items-center justify-center bg-[#0d1018] text-white overflow-hidden">' +
+                                '<img src="' + escHtml(imageUrl) + '" alt="' + escHtml(product.name) + ' Reel" class="absolute inset-0 w-full h-full object-cover opacity-50 scale-105 animate-pulse" />' +
+                                '<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/45"></div>' +
+                                '<div class="relative z-10 flex flex-col items-center text-center px-5">' +
+                                    '<div class="w-12 h-12 rounded-full bg-[#f5d77f] text-[#14151c] flex items-center justify-center shadow-lg mb-2.5">' +
+                                        '<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>' +
+                                    '</div>' +
+                                    '<span class="font-mono-editorial text-[10px] uppercase tracking-[0.16em] text-[#f5d77f] font-semibold">Product Showcase Reel</span>' +
+                                    '<span class="font-serif-editorial text-lg font-bold text-white mt-1">' + escHtml(product.name) + '</span>' +
+                                    (reelUrl
+                                        ? '<a href="' + escHtml(reelUrl) + '" target="_blank" rel="noopener noreferrer" class="mt-3 px-4 py-1.5 rounded-full bg-[#f5d77f] text-[#14151c] font-mono-editorial text-[10px] font-bold uppercase tracking-wider hover:bg-white transition">Open Reel Link ↗</a>'
+                                        : '<span class="mt-2 font-mono-editorial text-[10px] text-white/60">Reel coming soon — the product reel will be added here.</span>') +
+                                '</div>' +
+                            '</div>';
+                    }
+                } else {
+                    var fallbackUrl = 'https://placehold.co/700x700/12141c/d4af37?text=' + encodeURIComponent(product.code);
+                    mainBox.innerHTML =
+                        '<img src="' + escHtml(imageUrl) + '" alt="' + escHtml(product.name) + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\';" class="w-full h-full object-cover" />';
+                }
+            }
+
+            // Product structured data — injected ONLY for a real DB row, and
+            // only with fields that row actually has (no invented specs,
+            // prices or availability).
+            function injectProductJsonLd(product, url) {
+                var old = document.getElementById('product-jsonld');
+                if (old) old.remove();
+                var data = {
+                    '@context': 'https://schema.org',
+                    '@type': 'Product',
+                    name: product.name,
+                    sku: product.code,
+                    url: url
+                };
+                if (product.description) data.description = product.description;
+                if (product.image) data.image = product.image;
+                if (Number(product.price) > 0) {
+                    data.offers = {
+                        '@type': 'Offer',
+                        priceCurrency: 'USD',
+                        price: Number(product.price).toFixed(2)
+                    };
+                }
+                var script = document.createElement('script');
+                script.type = 'application/ld+json';
+                script.id = 'product-jsonld';
+                script.textContent = JSON.stringify(data);
+                document.head.appendChild(script);
+            }
+
+            function renderProduct(product, allProducts) {
+                currentProduct = product;
+                isShowingReel = false;
+
+                // SEO: title + description + clean canonical URL from the DB row.
+                if (window.PrismSeo) window.PrismSeo.productSeo(product);
+                injectProductJsonLd(product, cleanUrl);
+
+                // Populate Action Stack (Buy Price, Watch Reel, Pcode) from Supabase record
+                document.getElementById('detailBuyPrice').textContent = '$' + Number(product.price || 0).toFixed(2);
+                document.getElementById('detailPcodeText').textContent = product.code;
+
+                // Buy button: honest state. No buyUrl (and no cart/checkout
+                // on this site) means a disabled "coming soon" button, never
+                // a fake "Added to order" confirmation.
+                var buyBtn = document.getElementById('detailBuyBtn');
+                var buyLabel = buyBtn ? buyBtn.querySelector('span:first-child') : null;
+                if (buyBtn) {
+                    if (product.buyUrl) {
+                        buyBtn.disabled = false;
+                        buyBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        if (buyLabel) buyLabel.textContent = 'Buy Now';
+                    } else {
+                        buyBtn.disabled = true;
+                        buyBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                        if (buyLabel) buyLabel.textContent = 'Buy link coming soon';
+                    }
+                }
+
+                // Watch Reel button: same rule — no reel_url means an honest
+                // disabled "Reel coming soon" state, never a dead click.
+                var reelBtn = document.getElementById('detailWatchReelBtn');
+                var reelLabel = document.getElementById('detailWatchReelLabel');
+                if (reelBtn) {
+                    var hasReel = Boolean((product.reelUrl || '').trim());
+                    reelBtn.disabled = !hasReel;
+                    reelBtn.classList.toggle('opacity-50', !hasReel);
+                    reelBtn.classList.toggle('cursor-not-allowed', !hasReel);
+                    if (reelLabel) reelLabel.textContent = hasReel ? 'Watch Reel' : 'Reel coming soon';
+                }
+
+                // Populate All Info Section (Database Description, Specs, Pros & Cons)
+                document.getElementById('detailCategoryTag').textContent = product.category;
+                document.getElementById('detailProductName').textContent = product.name;
+                document.getElementById('detailProductDesc').textContent =
+                    product.description ||
+                    'Full review coming soon — specs, pros & cons and the reel will be published with the review.';
+
+                // No invented specs: if the DB row has no specs object, say so
+                // instead of showing hardcoded claims.
+                var specs = product.specs || null;
+                var specsGrid = document.getElementById('detailSpecsGrid');
+                var specsEmpty = document.getElementById('detailSpecsEmpty');
+                if (specsGrid) specsGrid.classList.toggle('hidden', !specs);
+                if (specsEmpty) specsEmpty.classList.toggle('hidden', Boolean(specs));
+                if (specs) {
+                    document.getElementById('detailSpecArch').textContent = specs.arch || specs.architecture || '—';
+                    document.getElementById('detailSpecSpeed').textContent = specs.speed || specs.latency || '—';
+                    document.getElementById('detailSpecDeploy').textContent = specs.deploy || specs.deployment || '—';
+                    document.getElementById('detailSpecWarranty').textContent = specs.warranty || '—';
+                }
+
+                // No invented pros/cons: without DB data, say so.
+                var prosList = Array.isArray(product.pros) && product.pros.length
+                    ? product.pros
+                    : ['Pros & cons coming with the full review.'];
+                var consList = Array.isArray(product.cons) && product.cons.length
+                    ? product.cons
+                    : ['Pros & cons coming with the full review.'];
+
+                document.getElementById('detailProsList').innerHTML = prosList
+                    .map(function (item) { return '<li class="flex items-start gap-2"><span class="text-[#23572f] font-bold">+</span><span>' + escHtml(item) + '</span></li>'; })
+                    .join('');
+
+                document.getElementById('detailConsList').innerHTML = consList
+                    .map(function (item) { return '<li class="flex items-start gap-2"><span class="text-[#7c2424] font-bold">−</span><span>' + escHtml(item) + '</span></li>'; })
+                    .join('');
+
+                // Build gallery images from Supabase `gallery_images` or fallback to primary image + peers
+                var customGallery = Array.isArray(product.galleryImages) && product.galleryImages.length
+                    ? product.galleryImages
+                    : null;
+                var peerImages = allProducts.filter(function (p) { return p.id !== product.id; }).slice(0, 2).map(function (p) { return p.image; });
+                var galleryUrls = customGallery || [product.image].concat(peerImages);
+
+                renderMediaStage(product, galleryUrls[0], false);
+
+                var thumbStrip = document.getElementById('detailThumbStrip');
+                if (thumbStrip) {
+                    thumbStrip.innerHTML = galleryUrls.map(function (url, i) {
+                        return '<button type="button" data-thumb-url="' + escHtml(url) + '" class="detail-thumb-btn relative aspect-[4/3] rounded-xl overflow-hidden border-2 ' + (i === 0 ? 'border-[#9e741c]' : 'border-transparent opacity-75 hover:opacity-100') + ' transition cursor-pointer bg-[#12141c]">' +
+                            '<img src="' + escHtml(url) + '" alt="View ' + (i + 1) + '" class="w-full h-full object-cover" />' +
+                        '</button>';
+                    }).join('');
+
+                    thumbStrip.querySelectorAll('.detail-thumb-btn').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            thumbStrip.querySelectorAll('.detail-thumb-btn').forEach(function (b) {
+                                b.classList.remove('border-[#9e741c]');
+                                b.classList.add('border-transparent', 'opacity-75');
+                            });
+                            btn.classList.add('border-[#9e741c]');
+                            btn.classList.remove('border-transparent', 'opacity-75');
+                            renderMediaStage(product, btn.dataset.thumbUrl, false);
+                        });
+                    });
+                }
+
+                // Populate More Related Products (same category first, padded with others)
+                var sameCat = allProducts.filter(function (p) { return p.category === product.category && p.id !== product.id; });
+                var others = allProducts.filter(function (p) { return p.category !== product.category && p.id !== product.id; });
+                var relatedList = sameCat.concat(others).slice(0, 4);
+
+                var relatedSubtitle = document.getElementById('detailRelatedSubtitle');
+                if (relatedSubtitle) relatedSubtitle.textContent = product.category;
+
+                var relatedGrid = document.getElementById('detailRelatedGrid');
+                if (relatedGrid) {
+                    relatedGrid.innerHTML = relatedList.map(function (rel) {
+                        return '<a href="/product/' + encodeURIComponent(rel.code) + '/" class="detail-related-card group rounded-2xl bg-[#f3ede2] hover:bg-[#ebe3d3] border border-[#1c1915]/10 p-2.5 flex flex-col text-center transition">' +
+                            '<div class="w-full aspect-square rounded-xl overflow-hidden bg-[#12141c] mb-2">' +
+                                '<img src="' + escHtml(rel.image) + '" alt="' + escHtml(rel.name) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+                            '</div>' +
+                            '<div class="font-serif-editorial text-sm font-bold text-[#181512] line-clamp-1">' + escHtml(rel.name) + '</div>' +
+                            '<div class="font-mono-code text-[10px] text-[#8a6314] font-semibold mt-0.5">$' + Number(rel.price || 0).toFixed(2) + ' · ' + escHtml(rel.code) + '</div>' +
+                        '</a>';
+                    }).join('');
+                }
+
+                if (loadingEl) loadingEl.classList.add('hidden');
+                if (emptyEl) emptyEl.classList.add('hidden');
+                if (contentEl) contentEl.classList.remove('hidden');
+            }
+
+            function bindActions() {
+                var reelBtn = document.getElementById('detailWatchReelBtn');
+                if (reelBtn) {
+                    reelBtn.addEventListener('click', function () {
+                        if (!currentProduct) return;
+                        renderMediaStage(currentProduct, currentProduct.image, !isShowingReel);
+                    });
+                }
+
+                var buyBtn = document.getElementById('detailBuyBtn');
+                if (buyBtn) {
+                    buyBtn.addEventListener('click', function () {
+                        if (!currentProduct) return;
+                        // There is no cart or checkout on this site: without
+                        // a real buyUrl the button is disabled in
+                        // renderProduct and this never fires. Never fake an order.
+                        if (currentProduct.buyUrl) {
+                            window.open(currentProduct.buyUrl, '_blank', 'noopener,noreferrer');
+                        }
+                    });
+                }
+
+                var pcodeBtn = document.getElementById('detailPcodeBtn');
+                if (pcodeBtn) {
+                    pcodeBtn.addEventListener('click', async function () {
+                        if (!currentProduct) return;
+                        var codeText = currentProduct.code;
+                        var copied = false;
+                        try {
+                            if (navigator.clipboard && navigator.clipboard.writeText) {
+                                await navigator.clipboard.writeText(codeText);
+                                copied = true;
+                            }
+                        } catch (err) { /* fall through to legacy copy */ }
+                        if (!copied) {
+                            var tempInput = document.createElement('input');
+                            tempInput.value = codeText;
+                            document.body.appendChild(tempInput);
+                            tempInput.select();
+                            try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+                            document.body.removeChild(tempInput);
+                        }
+                        // Only claim success when the copy actually worked.
+                        showFeedback(copied ? ('Copied ' + codeText) : ('Copy didn\u2019t work \u2014 code is ' + codeText));
+                    });
+                }
+            }
+
+            async function loadProduct() {
+                if (!code) {
+                    showEmpty('Products coming soon \u2014 our first honest picks are on the way.');
+                    return;
+                }
+                if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) {
+                    // No live source configured: never fall back to invented
+                    // products — show the honest empty state instead.
+                    showEmpty('We couldn\u2019t find a product with code \u201c' + code + '\u201d \u2014 it may not be listed yet.');
+                    return;
+                }
+                try {
+                    var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                    var res = await client.from('products').select('*').order('sort_order', { ascending: true });
+                    if (res.error || !Array.isArray(res.data)) {
+                        showEmpty('We couldn\u2019t find a product with code \u201c' + code + '\u201d \u2014 it may not be listed yet.');
+                        return;
+                    }
+                    var products = res.data.map(function (row, idx) { return normalizeSupabaseProduct(row, idx); });
+                    var found = products.find(function (p) { return p.code && p.code.toLowerCase() === code.toLowerCase(); })
+                        || products.find(function (p) { return String(p.id) === code; });
+                    if (!found) {
+                        showEmpty('We couldn\u2019t find a product with code \u201c' + code + '\u201d \u2014 it may not be listed yet.');
+                        return;
+                    }
+                    renderProduct(found, products);
+                } catch (err) {
+                    console.warn('[product] load failed:', err);
+                    showEmpty('We couldn\u2019t find a product with code \u201c' + code + '\u201d \u2014 it may not be listed yet.');
+                }
+            }
+
+            bindActions();
+            loadProduct();
+        })();
+    </script>
+</body>
+</html>

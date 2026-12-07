@@ -60,12 +60,12 @@ window.__CATALOG_SELECT_CATEGORY__ = (catId, shouldScroll) => {
   }
 };
 
-/** Open the product detail page for a given product id. */
+/** Go to the product detail page (clean URL /product/<code>/) for a given product id. */
 window.__CATALOG_OPEN_PRODUCT__ = (productId) => {
   const ref = window.__CAT_PRODUCTS_REF;
   const found = ref ? ref.find(p => String(p.id) === String(productId)) : null;
-  if (found && typeof window.openProductPage === 'function') {
-    window.openProductPage(found);
+  if (found && found.code) {
+    window.location.href = '/product/' + encodeURIComponent(found.code) + '/';
   }
 };
 

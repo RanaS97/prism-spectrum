@@ -92,7 +92,7 @@
       applySeo({
         title: title,
         description: String(desc).slice(0, 160),
-        canonical: SITE + '/products.html?id=' + encodeURIComponent(product.code || product.id || product.name),
+        canonical: SITE + '/product/' + encodeURIComponent(product.code || product.id || product.name) + '/',
         image: product.image || product.image_url || '',
         type: 'product'
       });
@@ -109,7 +109,7 @@
       applySeo({
         title: title,
         description: String(desc).slice(0, 160),
-        canonical: slug ? SITE + '/blogs.html?slug=' + encodeURIComponent(slug) : '',
+        canonical: slug ? SITE + '/blog/' + encodeURIComponent(slug) + '/' : '',
         image: post.coverImage || post.cover_image_url || '',
         type: 'article'
       });

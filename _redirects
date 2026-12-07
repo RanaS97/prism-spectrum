@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects / rewrites.
+# /product/* is Worker B's product detail page (single-page app entry).
+# /blogs and /products are clean-URL rewrites to the real static files.
+# Real blog article files live at /blog/<slug>/index.html — no rule needed
+# for them, and no rule here may shadow them.
+/product/* /product/index.html 200
+/blogs /blogs.html 200
+/products /products.html 200

@@ -358,3 +358,76 @@ With a Wikipedia screenshot: the blog reading text is too big and too little tex
 ### Still open (from this addendum)
 1. **No live browser test was run for this change** (no browser access from this subagent). After deploy, the parent should check the live reader on desktop and mobile: body text reads at Wikipedia-like size with noticeably more text per screen, headings no longer dominate, ad rail still 300px and sticky.
 2. Push + deploy not done, as instructed.
+
+---
+
+## Addendum A8 — Independent pages restructure (2026-12-07 evening)
+
+### The glitch
+The blog reader was a fixed modal overlay (`#articleModal`) on top of the blogs list page. On mobile, scrolling the reader let the underlying list page show through underneath — the owner sent a phone screenshot showing the list footer ("EDITORIAL DESK · DECEMBER 01") bleeding through below the reader's Prev/Next buttons. Root cause: two scrollable layers stacked (the page behind + the modal's own scroll area), with the modal never fully isolating the page behind it on mobile browsers.
+
+### Fix by construction
+The modal reader is deleted entirely. Every article is now a real independent static page, so there is no overlay and no page behind to bleed through — the glitch cannot occur.
+
+### New URL structure
+| Old | New |
+|---|---|
+| `blogs.html?slug=<slug>` | `/blog/<slug>/` (real static file `blog/<slug>/index.html`) |
+| `products.html?id=<code>` / `?product=` / `?code=` | `/product/<code>/` (served by `product/index.html` via `_redirects` 200-rewrite) |
+| `blogs.html` / `products.html` | `/blogs`, `/products` (clean rewrites in `_redirects`) |
+
+### Framework choice
+No framework change and no build server. Static HTML generation at authoring time was chosen over a client-side router because it works on Cloudflare Pages direct upload with zero runtime dependency: pages work with JS disabled, each has real SEO (canonical, OG, JSON-LD Article), and deep links resolve as plain files. A router would have needed rewrite rules for every slug and would still render nothing without JS.
+
+- Generator: `scripts/generate-blog-pages.mjs` (re-runnable, `node scripts/generate-blog-pages.mjs`, plus `--check` mode). It parses the 12 real `blog_posts` rows from `sql/migration-2026-12-07-real-data.sql`, renders `posts/<slug>.mdx` with an inlined mirror of the safe `js/lib/markdown.js` renderer (the ES-module import was tested and ruled out — Node treats `.js` as CJS here, no `package.json` `"type": "module"`), and writes `blog/<slug>/index.html` × 12. Takeaways use the old modal's derivation (first sentence of the first 3 long paragraphs); prev/next follow `sort_order`; recommended = next 3 by `sort_order`, wrapping.
+- Each generated page: sticky header, hero cover, category/date/title/subtitle, 16px/1.6 prose (unchanged), fixed 300px sticky ad rail on desktop, takeaways, prev/next, share links (X/Facebook/WhatsApp/Email + copy-link) with the real clean URL, back-to-blogs link, reading-progress bar, canonical + OG + Twitter + JSON-LD Article, one H1 per page (MDX duplicate H1 dropped, as the old reader did).
+- `blogs.html` (2822 → 2155 lines): modal HTML, `openArticleModal`/`closeArticleModal`, popstate/history code, modal share/bookmark/prev-next, `handleUrlParams`, modal-only CSS all deleted. Shelf/grid/Read Post/Enter now navigate to `/blog/<slug>/`. A tiny head script redirects legacy `?slug=`/`?id=` to the clean URL via `location.replace`. List, filters, search, trending shelf untouched.
+- `index.html` / `js/home.js`: helix click + Trending pill now go to `/blog/<slug>/`.
+- `product/index.html` (new): reads the code from the URL path (fallback `?code=` → `location.replace` to clean URL), looks up the same Supabase `products` table; with 0 products it shows the honest empty state ("This product isn't listed yet" + "Products coming soon") for any code. Real products (when added) render full detail from the DB row only; Buy/Reel stay disabled without real `buy_url`/`reel_url`. `noindex, follow` for the not-listed state; `Product` JSON-LD injected only for a real row. No fake data; the page never uses the list's offline demo fallback.
+- `products.html`: card and related clicks now navigate to `/product/<code>/`; legacy query deep links redirect to the clean URL once the product is found; `?category=` filtering untouched. The old in-page detail overlay is now unreachable from clicks (code kept, dead-but-working).
+- `_redirects` (new): `/product/* → /product/index.html 200`, `/blogs → /blogs.html 200`, `/products → /products.html 200`. No rule touches `/blog/` (real files).
+- `sitemap.xml`: 12 clean `/blog/<slug>/` URLs + clean `/products`, `/blogs`; 0 `?slug=`. `llms.txt` links updated the same way. `js/lib/seo.js`: `blogSeo` canonical → `/blog/<slug>/`, `productSeo` canonical → `/product/<code>/`.
+
+### Reader: borders removed
+Article and recommended sections are flat — no border/shadow/rounded-card styling on the article container or the recommended area (generated pages carry an explicit "flat reading surface" comment). Remaining borders are unrelated UI (header bottom border, button pills, blockquote left rule, ad-slot placeholder, footer top border). 16px/1.6 typography, reader width, and the 300px ad rail are unchanged.
+
+### Recommended blogs: halved
+| Element | Old (modal Up-Next) | New (static page) |
+|---|---|---|
+| Image height | `aspect-[16/10]` | `aspect-[16/5]` — exactly half |
+| Title text | `text-base` (16px) | `text-xs` (12px) |
+| Category text | `text-[9px]` | `text-[8px]` |
+| Card gap | `gap-2.5` (10px) | `gap-1` (4px) |
+| Grid gap | `gap-4` (16px) | `gap-2` (8px) |
+| Section padding | `p-6` (24px) | `p-3` (12px) |
+
+### Mobile: 2-column grids
+| Grid | Old (mobile) | New (mobile) | Tablet/laptop |
+|---|---|---|---|
+| `#remainingBlogsGrid` (blogs list) | `grid-cols-1` | `grid-cols-2`, smaller cards (title `text-xl` → `text-base sm:text-xl`, tighter gaps) | `sm:`/`lg:` unchanged |
+| `#productGrid` (products list) | `grid-cols-1` | `grid-cols-2`, smaller cards (image `aspect-square` → `aspect-[4/3]`, title `text-xl` → `text-base`, price `text-lg` → `text-base`, CODE pill `text-[11px]` → `text-[10px]`, gaps `gap-x-7 gap-y-12` → `gap-x-3 gap-y-8`) | `sm:grid-cols-2 lg:grid-cols-4` and all `sm:` sizes byte-identical |
+| `#detailRelatedGrid` | already `grid-cols-2` | unchanged | unchanged |
+
+Mobile grid inline ad spans both columns. Detail-layout rows (gallery+actions, description+ad rail, specs, pros/cons) still stack 1-column on mobile — correct for those, left as-is.
+
+### Verification (coordinator, after both workers)
+| Check | Result |
+|---|---|
+| `node --check` on all 10 JS modules + `scripts/generate-blog-pages.mjs` | All pass |
+| Generator run + `--check` | 12/12 pages, CHECK OK |
+| Each generated page: own title/H1, rendered body, canonical, OG, JSON-LD Article, prev/next by `sort_order`, share links with clean URL, 3 recommended cards, takeaways | 12/12 pass (spot-checked + worker verification) |
+| `#articleModal` / `openArticleModal` anywhere (html/js) | 0 matches (one stale comment in `js/blogs.js` found and removed by coordinator) |
+| `blogs.html?slug=` anywhere | 0 matches |
+| `js/lib/seo.js` contains BOTH workers' edits (blog + product canonicals) | Confirmed, no overwrite conflict |
+| Recommended image `aspect-[16/5]` on generated page; article/recommended sections border-free | Confirmed |
+| `#remainingBlogsGrid` / `#productGrid` mobile `grid-cols-2`, `sm:`/`lg:` unchanged | Confirmed |
+| `product/index.html` exists, honest empty state, back-to-products link, canonical/OG/JSON-LD, no fake product data | Confirmed |
+| `_redirects` present with `/product/*` 200-rewrite | Confirmed |
+| Sitemap: 12 clean `/blog/` URLs, 0 `slug=`; XML parses | Confirmed |
+| Secrets grep (service_role, tokens, private keys) | None (only pre-existing public anon key) |
+
+### Still open
+1. **No live browser test was run for this change** (no browser access from the coordinator or workers). After deploy, the parent should verify live: a blog article opens as a real page at `/blog/<slug>/` with no bleed-through on mobile scroll; pill/card links land on clean URLs; Back closes to the list in one press; `/product/PRD-1001/` shows the honest empty state; mobile grids show 2 columns on phones; recommended cards read at half size.
+2. Push + deploy not done, as instructed. Note for the deploy: the new `blog/` directory (12 files), `product/index.html`, `scripts/generate-blog-pages.mjs`, and `_redirects` must all be included in the snapshot push or the clean URLs will 404.
+3. The in-page product detail overlay in `products.html` is now unreachable (dead-but-working code kept). Removing it is optional cleanup, not required.
+4. `/blogs` and `/products` clean URLs in sitemap/canonical rely on the `_redirects` 200-rewrites; if `.html` URLs are preferred there, revert only those lines.

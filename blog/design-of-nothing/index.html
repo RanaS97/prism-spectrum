@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Design of Nothing: Why the Best Gadgets Disappear | Honest Tech Finds Blog</title>
+  <meta name="description" content="The best-designed gadget is the one you never notice. Why boring is hard, how to spot design that ages well, and the test to run before you buy." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="Honest Tech Finds" />
+  <meta name="theme-color" content="#faf7f2" />
+  <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/blog/design-of-nothing/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Honest Tech Finds" />
+  <meta property="og:title" content="The Design of Nothing: Why the Best Gadgets Disappear | Honest Tech Finds Blog" />
+  <meta property="og:description" content="The best-designed gadget is the one you never notice. Why boring is hard, how to spot design that ages well, and the test to run before you buy." />
+  <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blog/design-of-nothing/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
+  <meta property="article:published_time" content="2026-12-12" />
+  <meta property="article:section" content="Design &amp; Craft" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Design of Nothing: Why the Best Gadgets Disappear | Honest Tech Finds Blog" />
+  <meta name="twitter:description" content="The best-designed gadget is the one you never notice. Why boring is hard, how to spot design that ages well, and the test to run before you buy." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Design of Nothing: Why the Best Gadgets Disappear",
+  "description": "The best-designed gadget is the one you never notice. Why boring is hard, how to spot design that ages well, and the test to run before you buy.",
+  "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=85",
+  "author": {
+    "@type": "Organization",
+    "name": "Honest Tech Finds",
+    "url": "https://prism-spectrum-1wd.pages.dev"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Honest Tech Finds",
+    "url": "https://prism-spectrum-1wd.pages.dev"
+  },
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://prism-spectrum-1wd.pages.dev/blog/design-of-nothing/"
+  },
+  "articleSection": "Design & Craft",
+  "inLanguage": "en",
+  "url": "https://prism-spectrum-1wd.pages.dev/blog/design-of-nothing/"
+}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-studio: #090b10;
+      --ink-cream: #f1efe9;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      overflow-x: hidden; background-color: #faf7f2; color: #1c1b18;
+      font-family: 'Inter', sans-serif; scroll-behavior: smooth;
+    }
+    .font-mono-editorial { font-family: 'IBM Plex Mono', monospace; }
+    .font-serif-editorial { font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif; }
+    .editorial-prose, .editorial-prose * { user-select: text; -webkit-user-select: text; }
+    /* Wikipedia-like reading density: 16px body, 1.6 line-height (unchanged from the old reader). */
+    .editorial-prose { font-size: 16px; line-height: 1.6; }
+    .editorial-prose p { margin-bottom: 0.9rem; }
+    .editorial-prose h2, .editorial-prose h3 {
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; margin-top: 1.6rem; margin-bottom: 0.5rem; line-height: 1.25;
+    }
+    .editorial-prose h2 { font-size: 1.5rem; }
+    .editorial-prose h3 { font-size: 1.25rem; }
+    .editorial-prose figure, .editorial-prose .doc-inline-figure {
+      margin: 1.5rem 0; overflow: hidden; background: transparent; border: none; box-shadow: none;
+    }
+    .editorial-prose img {
+      width: 100%; max-height: 520px; object-fit: cover; display: block;
+      border-radius: 1rem; margin: 0.5rem 0;
+    }
+    .editorial-prose p:has(> img) { margin-bottom: 0.25rem; }
+    /* Image caption: an italic-only paragraph directly under an image. */
+    .editorial-prose p > em:only-child {
+      display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      letter-spacing: 0.06em; color: #6b6459; text-align: center; margin-top: 0.1rem;
+    }
+    .editorial-prose figcaption {
+      padding: 0.65rem 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #6b6459;
+      border-top: 1px solid #e6dfd3;
+    }
+    .editorial-prose ul, .editorial-prose ol { margin: 0.9rem 0 1rem 1.5rem; list-style-type: disc; }
+    .editorial-prose ol { list-style-type: decimal; }
+    .editorial-prose li { margin-bottom: 0.3rem; }
+    .editorial-prose blockquote {
+      margin: 1.25rem 0; padding: 0.9rem 1.25rem; border-left: 4px solid #153328;
+      background: transparent; border-radius: 0;
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-style: normal; font-size: 1rem; color: #161512;
+    }
+    .editorial-prose a { color: #153328; text-decoration: underline; text-underline-offset: 2px; }
+    .editorial-prose code {
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.9em;
+      background: #f0ebe1; padding: 0.1em 0.35em; border-radius: 4px;
+    }
+    .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
+    .editorial-prose pre code { background: transparent; padding: 0; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f3eee6; }
+    ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #b8ac98; }
+  </style>
+</head>
+<body class="bg-[#faf7f2] text-[#1c1b18]">
+
+  <!-- Top reading progress line -->
+  <div class="fixed top-0 left-0 right-0 z-50 w-full h-[3px] bg-[#ebe4d8]">
+    <div id="readingProgressBar" class="h-full bg-[#153328] transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Sticky cream editorial navigation header -->
+  <header class="sticky top-0 z-40 flex items-center justify-between px-4 sm:px-10 py-3.5 bg-[#faf7f2]/95 backdrop-blur-md border-b border-[#e6dfd3]">
+    <a href="/blogs.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.1em] uppercase transition">
+      <span>←</span>
+      <span>All Blogs</span>
+    </a>
+    <a href="/index.html" class="hidden md:block font-mono-editorial text-[11px] tracking-[0.22em] uppercase text-[#153328] font-semibold hover:text-[#1f4738] transition">Honest Tech Finds</a>
+    <div class="hidden md:flex items-center gap-2 font-mono-editorial text-[11px] tracking-[0.14em] uppercase text-[#6e685f]">
+      <span>Editorial Press</span>
+      <span>·</span>
+      <span class="text-[#153328] font-semibold">DESIGN &amp; CRAFT</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="bookmarkArticleBtn" type="button" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition flex items-center gap-1.5">
+        <span id="bookmarkIcon">☆</span>
+        <span id="bookmarkLabel">Save</span>
+      </button>
+      <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
+        Share
+      </button>
+    </div>
+  </header>
+
+  <main class="w-full mx-auto px-5 sm:px-10 py-8 sm:py-12">
+
+    <!-- 1. TOP FULL-WIDTH BLOG COVER PICTURE BANNER -->
+    <figure class="mb-8 sm:mb-10">
+      <div class="relative w-full h-[240px] sm:h-[340px] lg:h-[400px] rounded-3xl overflow-hidden bg-[#ebe4d8]">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="THE DESIGN OF NOTHING" decoding="async" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none"></div>
+        <div class="absolute bottom-4 left-5 sm:left-7 right-5 flex items-center justify-between text-white">
+          <span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 font-mono-editorial text-[10px] tracking-[0.14em] uppercase">Design &amp; Craft</span>
+          <span class="font-mono-editorial text-[10px] tracking-[0.12em] uppercase text-white/85">Editorial Desk</span>
+        </div>
+      </div>
+      <figcaption class="mt-2.5 flex items-center justify-between font-mono-editorial text-[10px] tracking-[0.1em] uppercase text-[#7a7368]">
+        <span>Editorial Cover Plate · Archived Edition</span>
+        <span>DECEMBER 12, 2026</span>
+      </figcaption>
+    </figure>
+
+    <!-- 2. MIDDLE TWO-COLUMN SECTION: LEFT BLOG & CONTENT + RIGHT VERTICAL AD RAIL (300px) -->
+    <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px] gap-6 lg:gap-8 items-stretch mb-10 sm:mb-12">
+
+      <!-- LEFT: MAIN BLOG POST — flat reading surface, no border / card / shadow -->
+      <article class="min-w-0">
+        <div class="mb-7 pb-6">
+          <div class="flex flex-wrap items-center gap-2 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[#153328] font-semibold mb-2.5">
+            <span>By Editorial Desk</span>
+            <span class="text-[#7a7368] font-normal">·</span>
+            <span class="text-[#7a7368] font-normal">DECEMBER 12, 2026</span>
+            <span class="text-[#7a7368] font-normal">·</span>
+            <span class="text-[#7a7368] font-normal">6 min read</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">THE DESIGN OF NOTHING</h1>
+          <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">INDUSTRIAL DESIGN</p>
+        </div>
+
+        <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
+<p>The best-designed gadget in your home is the one you never think about. It has no logo shouting at you, no blinking light demanding attention, no app begging for a review. It sits quietly, does its job, and disappears into your life. This is not an accident. It is a design philosophy, and it is harder to achieve than any amount of decoration.</p>
+<h2>The loudness trap</h2>
+<p>Most gadgets are designed to be noticed. A new phone arrives with a camera bump the size of a coin stack and a color named after a gemstone. A smart speaker glows when it hears you. A router has antennas like a science-fiction prop. The logic is understandable: in a shop, the loud product gets picked up. But the shop is not where you live with it. Your home is.</p>
+<p>Once a gadget is in your house, every unnecessary light, logo, and notification is a small tax on your attention. Good designers know this. They fight for fewer LEDs, quieter finishes, and interfaces that stay out of the way until they are needed. The goal is not to impress you in the store. It is to be invisible in your life.</p>
+<h2>A short history of disappearing design</h2>
+<p>The idea is older than the smartphone. In the 1960s, the German designer Dieter Rams built radios, calculators, and shavers for Braun that were radical in their restraint: white or grey rectangles, one or two buttons, nothing decorative, every detail serving a function. Rams wrote down ten principles of good design, and the one people quote most is the simplest — good design is as little design as possible. His work shaped a generation, from the Japanese retailer Muji, which sells deliberately unbranded goods, to Apple, whose early iPods and iPhones were essentially Rams&#39; ideas rebuilt with modern technology.</p>
+<p>The philosophy survived because it works. A Braun calculator from 1977 still looks modern today; a phone from 2017 with a gold finish and a patterned back looks like a relic. Restraint does not go out of fashion, because it was never in fashion in the first place.</p>
+<p><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A minimalist watch on a plain background" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
+<p><em>Photo: a simple watch on a plain background — a product that says nothing extra and does its job perfectly.</em></p>
+<h2>The masters of disappearing</h2>
+<p>The companies that do this best share a habit: they remove things. A streaming stick hides behind the television and is controlled by a remote with five buttons. A pair of earbuds has no visible branding when worn. A smart lock looks like an ordinary lock until you touch it. Each of these products made the same bet — that you would rather have a thing that works than a thing that performs.</p>
+<p>This is why the design world admires products that look almost boring. Boring is hard. It takes confidence to ship a white rectangle with one button when your competitors are shipping a rainbow with twelve. It takes engineering to make that one button do the right thing every time.</p>
+<p><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Headphones on a plain yellow background" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
+<p><em>Photo: a pair of headphones on a plain background — the product is the design, with nothing added to shout about it.</em></p>
+<h2>Why invisibility is expensive</h2>
+<p>Disappearing looks simple, but it is the most expensive kind of design there is. A loud product can hide a mediocre mechanism behind decoration; a quiet one has nowhere to hide. When a device has a single button, that button must work perfectly, every time, for years — which means better switches, tighter tolerances, and far more testing than a product with twelve buttons and a menu to fall back on.</p>
+<p>Materials matter more, too. A glossy plastic shell can be molded cheaply and looks fine on a shelf; a matte metal or soft-touch finish that still looks good after three years of handling costs more and takes longer to get right. The same is true of software: an interface with one screen is harder to build than one with twenty, because the designer must decide what not to show. Minimalism is not the absence of effort. It is effort spent where nobody can see it, which is why it usually costs more — and why it is worth it.</p>
+<h2>The attention economy fights back</h2>
+<p>There is a reason so few companies commit to disappearing: the modern gadget business runs on attention. A smart speaker that glows when it hears you is also advertising itself in your living room. A fitness tracker that buzzes with badges is training you to open its app. A television that shows recommendations on startup is selling your attention to advertisers. Every light, notification, and pop-up has a business reason behind it, even when it annoys you.</p>
+<p>That is what makes the quiet products feel almost rebellious. A device that does not demand your attention is a device whose maker decided your time was worth more than their metrics. When you choose one, you are not just buying a gadget — you are voting for a version of the future in which your home is yours, not a billboard that happens to have a sofa in it.</p>
+<h2>What to look for when you buy</h2>
+<p>When you are choosing between two gadgets, try a simple test: imagine it in your home a year from now. Will the light still be charming, or will you have covered it with tape? Will the app still be delightful, or will you have deleted it? Will the color still feel fresh, or will it date the whole room?</p>
+<p>The products that pass this test have a few things in common. They work without their app. They have physical controls for the things you do most. They are made of materials that age gracefully instead of scratching into ugliness. And they are quiet — literally and visually.</p>
+<p><img src="https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A calm desk by a window with a laptop, coffee and a plant" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
+<p><em>Photo: a calm desk by a window — the kind of space that only works when the gadgets in it stay quiet.</em></p>
+<p>One more check before you buy: turn the thing off and ask whether the room looks better or worse. If a gadget only looks good while it is glowing and buzzing, it was designed for the shop shelf, not your home.</p>
+<h2>The paradox of good design</h2>
+<p>Here is the paradox: the better a gadget is designed, the less you notice the design. You notice the music, the light, the comfortable room — not the thing that made them. That is why the design of nothing is the hardest design of all. It asks the designer to be humble, the engineer to be disciplined, and the company to resist shouting.</p>
+<p>Next time you buy a gadget, look for the one that promises the least and delivers it flawlessly. It will not be the most exciting box you open. It will be the one you still love in three years — precisely because you forgot it was there.</p>
+        </div>
+      </article>
+
+      <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH) -->
+      <aside class="min-w-0 flex flex-col">
+        <div class="md:sticky md:top-20 flex-1 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 flex flex-col justify-between min-h-[340px] md:min-h-[540px]">
+          <div class="flex flex-col items-center gap-1 mb-3 text-center">
+            <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#e6decb] text-[#5e574c]">Ad · Reserved</span>
+            <span class="font-mono-editorial text-[8px] text-[#8c8477]">Vertical Slot</span>
+          </div>
+          <div class="flex-1 rounded-2xl bg-[#faf7f2] border border-[#e3dbcd] p-4 flex flex-col items-center justify-center text-center shadow-inner">
+            <div class="w-10 h-10 rounded-full bg-[#153328]/10 text-[#153328] flex items-center justify-center font-serif-editorial font-bold text-lg mb-3">✦</div>
+            <h4 class="font-serif-editorial text-lg font-bold text-[#161512] leading-snug mb-2">Reserved Ad Space</h4>
+            <p class="text-[11px] text-[#696257] leading-relaxed mb-4">Vertical placement reserved for sponsor banners or partner promotions.</p>
+            <span class="inline-block px-3 py-1.5 rounded-full bg-[#153328] text-[#faf7f2] font-mono-editorial text-[9px] uppercase tracking-[0.12em]">Sponsor Slot</span>
+          </div>
+          <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 3. FULL-WIDTH BOTTOM FOOTER SECTION: SUMMARIES, MORE STORIES & PREV/NEXT -->
+    <footer class="space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Essay Summary / Key Takeaways -->
+        <div class="lg:col-span-5 p-3">
+          <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-3.5">Essay Summary &amp; Key Takeaways</div>
+          <ul class="space-y-3 text-sm text-[#3b3832] leading-relaxed">
+
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">01</span>
+                <span>The best-designed gadget in your home is the one you never think about.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">02</span>
+                <span>Most gadgets are designed to be noticed.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">03</span>
+                <span>Once a gadget is in your house, every unnecessary light, logo, and notification is a small tax on your attention.</span>
+              </li>
+          </ul>
+        </div>
+
+        <!-- More From The Shelf — halved card size vs the old modal Up-Next -->
+        <div class="lg:col-span-7 p-3">
+          <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#7a7368] mb-4">More From The Shelf</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+
+            <a href="/blog/who-invented-the-like-button/" class="group flex flex-col gap-1 cursor-pointer">
+              <div class="w-full aspect-[16/5] overflow-hidden bg-[#ebe4d8]">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="WHO ACTUALLY INVENTED THE LIKE BUTTON?" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0">
+                <div class="font-mono-editorial text-[8px] uppercase tracking-[0.12em] text-[#7a7368] truncate">Hidden Stories of Internet</div>
+                <div class="font-serif-editorial text-xs font-bold text-[#161512] group-hover:text-[#153328] leading-snug line-clamp-2">WHO ACTUALLY INVENTED THE LIKE BUTTON?</div>
+              </div>
+            </a>
+            <a href="/blog/e-ink-tablets-2026/" class="group flex flex-col gap-1 cursor-pointer">
+              <div class="w-full aspect-[16/5] overflow-hidden bg-[#ebe4d8]">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="E-INK TABLETS GREW UP" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0">
+                <div class="font-mono-editorial text-[8px] uppercase tracking-[0.12em] text-[#7a7368] truncate">Technology</div>
+                <div class="font-serif-editorial text-xs font-bold text-[#161512] group-hover:text-[#153328] leading-snug line-clamp-2">E-INK TABLETS GREW UP</div>
+              </div>
+            </a>
+            <a href="/blog/ai-gadget-hangover/" class="group flex flex-col gap-1 cursor-pointer">
+              <div class="w-full aspect-[16/5] overflow-hidden bg-[#ebe4d8]">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="THE AI GADGET HANGOVER" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="min-w-0">
+                <div class="font-mono-editorial text-[8px] uppercase tracking-[0.12em] text-[#7a7368] truncate">Trending</div>
+                <div class="font-serif-editorial text-xs font-bold text-[#161512] group-hover:text-[#153328] leading-snug line-clamp-2">THE AI GADGET HANGOVER</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Share this essay -->
+      <div class="pt-6 flex flex-wrap items-center justify-center gap-3 font-mono-editorial text-[11px] tracking-[0.08em] uppercase">
+        <span class="text-[#7a7368]">Share this essay:</span>
+        <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Fdesign-of-nothing%2F&amp;text=The%20Design%20of%20Nothing%3A%20Why%20the%20Best%20Gadgets%20Disappear%20%7C%20Honest%20Tech%20Finds%20Blog%20%E2%80%94%20https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Fdesign-of-nothing%2F" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] transition">X</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Fdesign-of-nothing%2F" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] transition">Facebook</a>
+        <a href="https://wa.me/?text=The%20Design%20of%20Nothing%3A%20Why%20the%20Best%20Gadgets%20Disappear%20%7C%20Honest%20Tech%20Finds%20Blog%20%E2%80%94%20https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Fdesign-of-nothing%2F" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] transition">WhatsApp</a>
+        <a href="mailto:?subject=The%20Design%20of%20Nothing%3A%20Why%20the%20Best%20Gadgets%20Disappear%20%7C%20Honest%20Tech%20Finds%20Blog&amp;body=The%20Design%20of%20Nothing%3A%20Why%20the%20Best%20Gadgets%20Disappear%20%7C%20Honest%20Tech%20Finds%20Blog%20%E2%80%94%20https%3A%2F%2Fprism-spectrum-1wd.pages.dev%2Fblog%2Fdesign-of-nothing%2F" class="px-3.5 py-1.5 rounded-full bg-[#f0ebe1] hover:bg-[#e5dec9] text-[#1c1b18] transition">Email</a>
+      </div>
+
+      <!-- Bottom Previous / Next Essay Bar -->
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 font-mono-editorial text-xs">
+        <a href="/blog/on-device-ai-explained/" class="px-5 py-2.5 rounded-full bg-[#faf7f2] hover:bg-[#e8e0d0] border border-[#dcd3c2] text-[#1c1b18] transition flex items-center gap-2"><span>←</span><span>Previous Essay</span></a>
+        <a href="/blog/who-invented-the-like-button/" class="px-5 py-2.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] transition flex items-center gap-2"><span>Next Essay</span><span>→</span></a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Site footer -->
+  <footer class="relative z-20 w-full bg-[#050609] border-t border-white/10 text-[#f1efe9] px-5 sm:px-10 lg:px-16 py-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="font-mono-editorial text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold mb-1">Honest Tech Finds</div>
+        <p class="text-xs text-[#f1efe9]/55">Honest Tech Finds — Better Tech Choices. Minus the Noise.</p>
+      </div>
+      <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono-editorial text-xs uppercase tracking-[0.12em]">
+        <a href="/index.html" class="hover:text-amber-300 transition">Home</a>
+        <a href="/products.html" class="hover:text-amber-300 transition">Products</a>
+        <a href="/blogs.html" class="hover:text-amber-300 transition">Blogs</a>
+        <a href="/index.html#about" class="hover:text-amber-300 transition">About</a>
+      </nav>
+      <div class="font-mono-editorial text-[11px] text-[#f1efe9]/40">&copy; 2026 Honest Tech Finds</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cleanUrl = "https://prism-spectrum-1wd.pages.dev/blog/design-of-nothing/";
+      var title = "THE DESIGN OF NOTHING";
+      // Reading progress bar (window scroll on a real page, not a modal scroller).
+      var bar = document.getElementById('readingProgressBar');
+      function updateProgress() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 100;
+        if (bar) bar.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+      // Save / bookmark (same localStorage key the old modal reader used).
+      var savedIds = new Set(JSON.parse(localStorage.getItem('prism-saved-articles') || '[]'));
+      var saveBtn = document.getElementById('bookmarkArticleBtn');
+      var saveIcon = document.getElementById('bookmarkIcon');
+      var saveLabel = document.getElementById('bookmarkLabel');
+      var postId = "design-of-nothing";
+      function renderSave() {
+        var saved = savedIds.has(postId);
+        saveIcon.textContent = saved ? '★' : '☆';
+        saveLabel.textContent = saved ? 'Saved' : 'Save';
+      }
+      if (saveBtn) {
+        renderSave();
+        saveBtn.addEventListener('click', function () {
+          if (savedIds.has(postId)) savedIds.delete(postId);
+          else savedIds.add(postId);
+          try { localStorage.setItem('prism-saved-articles', JSON.stringify([...savedIds])); } catch (e) {}
+          renderSave();
+        });
+      }
+      // Share: copy the clean URL to the clipboard.
+      var shareBtn = document.getElementById('copyShareLinkBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async function () {
+          var text = title + ' — ' + cleanUrl;
+          var copied = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+              copied = true;
+            }
+          } catch (e) {}
+          if (!copied) {
+            var tmp = document.createElement('input');
+            tmp.value = text;
+            document.body.appendChild(tmp);
+            tmp.select();
+            try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+            document.body.removeChild(tmp);
+          }
+          var original = shareBtn.textContent;
+          shareBtn.textContent = copied ? 'Copied!' : 'Copy failed';
+          setTimeout(function () { shareBtn.textContent = original; }, 1600);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

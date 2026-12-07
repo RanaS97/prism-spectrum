@@ -1583,7 +1583,7 @@
             const item = BLOG_ITEMS[idx];
             // Navigate to blogs page with slug/id for deep linking
             const navId = item.slug || item.id || item.title;
-            window.location.href = `blogs.html?slug=${encodeURIComponent(navId)}`;
+            window.location.href = `/blog/${encodeURIComponent(navId)}/`;
           }
         }
         blogsDragging = false;
@@ -1599,7 +1599,7 @@
         const item = BLOG_ITEMS[idx];
         if (!item) return;
         const navId = item.slug || item.id || item.title;
-        window.location.href = `blogs.html?slug=${encodeURIComponent(navId)}`;
+        window.location.href = `/blog/${encodeURIComponent(navId)}/`;
       });
 
       function smoothstepHelix(e0, e1, x) {

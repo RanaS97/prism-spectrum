@@ -7,8 +7,8 @@ Honest Tech Finds is a 3D storefront and editorial site. Blog posts cover trendi
 ## Pages
 
 - [Home](https://prism-spectrum-1wd.pages.dev/): 3D prism hero, trending products marquee (coming soon) and trending blog helix.
-- [Products](https://prism-spectrum-1wd.pages.dev/products.html): full catalog (currently empty — products coming soon). Filter by category (from the database) or search by product name or reel code.
-- [Blogs](https://prism-spectrum-1wd.pages.dev/blogs.html): editorial bookshelf and archive. Filter by blog category, read full articles.
+- [Products](https://prism-spectrum-1wd.pages.dev/products): full catalog (currently empty — products coming soon). Filter by category (from the database) or search by product name or reel code.
+- [Blogs](https://prism-spectrum-1wd.pages.dev/blogs): editorial bookshelf and archive. Filter by blog category, read full articles.
 
 ## Data
 
@@ -18,18 +18,18 @@ Honest Tech Finds is a 3D storefront and editorial site. Blog posts cover trendi
 
 ## Blog posts
 
-- The AI Gadget Hangover (Trending) — posts/ai-gadget-hangover.mdx
-- Your Next Laptop Has an NPU (AI & Future) — posts/laptop-npu-explained.mdx
-- The Internet's Lost Neighborhoods (Hidden Stories of Internet) — posts/lost-neighborhoods-small-web.mdx
-- Wi-Fi 7 Routers: Should You Upgrade or Wait? (Technology) — posts/wifi-7-router-buying-guide.mdx
-- Your Phone Battery Is Lying to You (Trending) — posts/phone-battery-health-guide.mdx
-- The Mechanical Keyboard Rabbit Hole (Design & Craft) — posts/mechanical-keyboard-rabbit-hole.mdx
-- RSS Isn't Dead. It Just Went Underground (Hidden Stories of Internet) — posts/rss-isnt-dead.mdx
-- USB-C Finally Won. So Why Is Your Cable Drawer Still a Mess? (Technology) — posts/usb-c-cable-mess.mdx
-- On-Device AI: Why Your Phone Wants to Think for Itself (AI & Future) — posts/on-device-ai-explained.mdx
-- The Design of Nothing (Design & Craft) — posts/design-of-nothing.mdx
-- Who Actually Invented the Like Button? (Hidden Stories of Internet) — posts/who-invented-the-like-button.mdx
-- E-Ink Tablets Grew Up (Technology) — posts/e-ink-tablets-2026.mdx
+- [The AI Gadget Hangover](https://prism-spectrum-1wd.pages.dev/blog/ai-gadget-hangover/) (Trending) — posts/ai-gadget-hangover.mdx
+- [Your Next Laptop Has an NPU](https://prism-spectrum-1wd.pages.dev/blog/laptop-npu-explained/) (AI & Future) — posts/laptop-npu-explained.mdx
+- [The Internet's Lost Neighborhoods](https://prism-spectrum-1wd.pages.dev/blog/lost-neighborhoods-small-web/) (Hidden Stories of Internet) — posts/lost-neighborhoods-small-web.mdx
+- [Wi-Fi 7 Routers: Should You Upgrade or Wait?](https://prism-spectrum-1wd.pages.dev/blog/wifi-7-router-buying-guide/) (Technology) — posts/wifi-7-router-buying-guide.mdx
+- [Your Phone Battery Is Lying to You](https://prism-spectrum-1wd.pages.dev/blog/phone-battery-health-guide/) (Trending) — posts/phone-battery-health-guide.mdx
+- [The Mechanical Keyboard Rabbit Hole](https://prism-spectrum-1wd.pages.dev/blog/mechanical-keyboard-rabbit-hole/) (Design & Craft) — posts/mechanical-keyboard-rabbit-hole.mdx
+- [RSS Isn't Dead. It Just Went Underground](https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/) (Hidden Stories of Internet) — posts/rss-isnt-dead.mdx
+- [USB-C Finally Won. So Why Is Your Cable Drawer Still a Mess?](https://prism-spectrum-1wd.pages.dev/blog/usb-c-cable-mess/) (Technology) — posts/usb-c-cable-mess.mdx
+- [On-Device AI: Why Your Phone Wants to Think for Itself](https://prism-spectrum-1wd.pages.dev/blog/on-device-ai-explained/) (AI & Future) — posts/on-device-ai-explained.mdx
+- [The Design of Nothing](https://prism-spectrum-1wd.pages.dev/blog/design-of-nothing/) (Design & Craft) — posts/design-of-nothing.mdx
+- [Who Actually Invented the Like Button?](https://prism-spectrum-1wd.pages.dev/blog/who-invented-the-like-button/) (Hidden Stories of Internet) — posts/who-invented-the-like-button.mdx
+- [E-Ink Tablets Grew Up](https://prism-spectrum-1wd.pages.dev/blog/e-ink-tablets-2026/) (Technology) — posts/e-ink-tablets-2026.mdx
 
 ## Blog categories
 
