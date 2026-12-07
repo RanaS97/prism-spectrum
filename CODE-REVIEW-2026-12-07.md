@@ -1,0 +1,170 @@
+# Code Review — Prism Spectrum / Honest Tech Finds — 2026-12-07
+
+Deep review + glitch-fix pass, done at the owner's request: *"Codes maaa bohat zada glitches or kamiyaa haaa cheza bee miss haaa deep analysis kr kuj buttons bee miss haa navigation kaa liyaaa woo be add kr yrrr code koo deeply review krrr or sab kuj mix kr professional."*
+
+Scope: `index.html` (home), `products.html`, `blogs.html`, all 10 JS modules, `posts/` (12 MDX), `sql/` (seed + migrations), `robots.txt` / `sitemap.xml` / `llms.txt`.
+Method: three read-only click-through auditors (home, products, blogs), then scripted fixes for every confirmed finding, then re-verification (see §7).
+
+**Nothing in this pass was pushed to GitHub or deployed, and the live database was not changed.** All changes are local files in this directory.
+
+---
+
+## 1. Blog reading width — owner additions (before / after)
+
+| | Before | After |
+|---|---|---|
+| Reader outer container | `max-w-7xl` (1280px cap) | `w-full` — no cap, side padding `px-5 sm:px-10` kept |
+| Article column | ~920px (6/7 of the capped width, minus gaps/padding) | `minmax(0, 1fr)` — viewport width − 300px ad − 24/32px gap − 40/80px side padding. On a 1920px screen ≈ 1,500px; on a 1440px screen ≈ 1,060px |
+| Ad sidebar column | 1/7 of the capped width (~160px — a squeezed sliver) | **300px fixed** (standard ad width), `md:sticky md:top-6`, `min-h-[340px] md:min-h-[540px]`, clearly visible |
+| Layout | `md:grid-cols-[6fr_1fr]` (6:1) | `md:grid-cols-[minmax(0,1fr)_300px]` (fluid article + fixed 300px ad) |
+| Mobile | single column, ad rail below the article | unchanged — single column, ad rail below the article |
+| Article text | Wikipedia-style plain sans | unchanged |
+
+The existing `blog-sidebar` ad-slot wiring is kept — the sidebar still fills from the `blog-sidebar` row in Supabase when one is configured.
+
+---
+
+## 2. Navigation added in this pass
+
+| # | Where | What was added | What it does |
+|---|---|---|---|
+| N1 | `products.html` — new site header | Brand link **"Prism Spectrum"** (top-left) | Goes home (`index.html`) |
+| N2 | `products.html` — new site header | Nav links **Home / Products / Blogs** (Products = current page) | Real pages; Products is the current page |
+| N3 | `products.html` — header | **Hamburger button + mobile menu panel** (Home / Products / Blogs / About / Contact) | Working mobile navigation; standalone inline script, so it works even if the 3D scene fails |
+| N4 | `products.html` — bottom | **Site footer** (Home / Products / Blogs / About / Contact + © 2026 Honest Tech Finds) | All links resolve to real pages/sections |
+| N5 | `blogs.html` — new site header | Brand link **"Prism Spectrum"** | Goes home |
+| N6 | `blogs.html` — new site header | Nav links **Home / Products / Blogs** (Blogs = current page) | Real pages |
+| N7 | `blogs.html` — header | **Hamburger button + mobile menu panel** (Home / Products / Blogs / About / Contact) | Working mobile navigation |
+| N8 | `blogs.html` — bottom | **Site footer** (Home / Products / Blogs / About / Contact + © 2026 Honest Tech Finds) | All links resolve |
+| N9 | `index.html` — header | Brand link **"Prism Spectrum"** added to home | Goes home |
+| N10 | `index.html` — header | **Hamburger button + mobile menu panel** (Home / About / Products / Blogs / Contact / Get Started); desktop nav pill is now `hidden md:flex` | Working mobile navigation; the old 5-link pill was a single non-wrapping flex row that overflowed/clipped at 320–360px |
+| N11 | `products.html` — detail view | **Back to catalog** button (already existed) — now verified working | Returns to the product list; Escape key also closes the detail |
+| N12 | `products.html` — deep links | `?id=` / `?product=` / `?code=` / `?category=` now all read | A category link (e.g. from the home marquee) filters the catalog; an unknown product/category shows a dismissible notice instead of failing silently |
+| N13 | `blogs.html` — reader | **Back / browser Back** wired (`popstate`) | Back closes the reader (or reopens the previous article when the URL names one); closing restores the plain `blogs.html` URL |
+| N14 | `blogs.html` — reader | Reader URL is now `blogs.html?slug=<slug>` (`pushState` on open) | A shared link or a refresh reopens that article; Share copies this deep link |
+| N15 | `blogs.html` — reader | **Prev / Next article** buttons (already existed) — now verified working at first/last post | Move through all 12 posts; they **wrap** (last → first, first → last) — see §6 for the open decision |
+| N16 | `blogs.html` — shelf | **Category pills** now come from the `blog_categories` table | A category with zero posts still appears when it comes from the table; filtering still works |
+| N17 | `index.html` — marquee | Static fallback category cards now go to `products.html?category=<word>` | Previously went to `products.html?id=Laptops` — "Laptops" is a category name, matches no product, retried 5s and opened nothing |
+| N18 | `index.html` — contact | `hello@prism.dev` is now a `mailto:` link | Was plain `<div>` text |
+| N19 | All pages | Notification bell container is now visible on mobile (`flex`, was `hidden sm:flex` on home) | Bell works on phones too |
+
+---
+
+## 3. Glitches found and fixed — HOME (`index.html`, `js/home.js`)
+
+| # | Glitch | Severity | Fix |
+|---|---|---|---|
+| H1 | **Timing race (BUG A):** `home.js` is a deferred module; its async fetch could resolve *before* the `window.load` handler ran. The rebuild function was not yet defined, so the rebuild was silently skipped — and then the load handler read `__HOME_PRODUCTs_DATA__ = []`, whose `length > 0` test failed, so it rendered the **14 fake category cards and never showed the empty state**. If the fetch resolved *after* load, the empty state appeared correctly — so the same page looked different on different loads. | Critical | Added `window.__HOME_PRODUCTS_READY__` / `window.__HOME_BLOGS_READY__` flags; the load handler now applies data that arrived before it ran. |
+| H2 | **Fetch failure indistinguishable from genuinely-empty (BUG B):** `fetchFeaturedProducts()` catches errors internally and returns `{ data: [], error }`. `home.js` never checked `error`, so a transient failure with configured credentials took the empty branch and showed "Products are on the way" instead of keeping the fallback. | High | `home.js` now checks the error — a fetch error keeps the static fallback instead of showing the empty state. |
+| H3 | **NaN poison after empty → non-empty realtime transition (BUG C):** `animateProductMarquee` computed `stripW = prodRow1Cards.length * step`; with 0 cards `stripW = 0` and offsets became `NaN` permanently. | High | Marquee animation now pauses (keeps the frame loop alive) when there are zero cards instead of producing `NaN` offsets. |
+| H4 | **Stale constants after helix rebuild (BUG D):** `const BLOG_COUNT = BLOG_ITEMS.length` and `const BLOG_ITEMS` were never updated by `__REBUILD_BLOGS_HELIX__`, which only rebuilt `blogMeshes`. `animateBlogsHelix` looped to `BLOG_COUNT` and did `blogMeshes[i].position.set(…)` — if the DB ever returned ≠ 12 posts, `blogMeshes[i]` is `undefined` for `i ≥ new length` → `TypeError` every animation frame; extra meshes beyond 12 sat at the origin. Even at 12, the pill title/subtitle and click target came from the static fallback, not the DB. | Critical | `BLOG_ITEMS`/`BLOG_COUNT` are now `let`, helix objects are `let` variables declared before the guard, `__REBUILD_BLOGS_HELIX__` is defined unconditionally and syncs `BLOG_ITEMS`/`BLOG_COUNT`/`__HOME_BLOGS_REF__` and resets `lastBlogFocusIdx`; the animation loop is guarded by `if (blogsRenderer)` and skips missing meshes (`if (!mesh) continue`). |
+| H5 | **Single point of failure:** if Three.js failed, ALL home interactivity died — everything lived inside one `window.addEventListener('load', …)` handler whose first statement was `new THREE.Scene()`. | Critical | The 3D prism setup is wrapped in a `THREE_OK` guard + `try/catch`, so a blocked Three.js CDN or failed WebGL no longer kills modals, forms, marquee, and helix. The mobile menu has its own standalone inline script. |
+| H6 | **Dead Access Pass modal:** nothing ever opened it; it held hardcoded placeholders "SPECTRUM 4.2 RELEASE" / "CORE ENGINE" and `#PRM-8492` / `developer@domain.com`. | Medium | Removed the modal and all its JS, including Escape/lightbox references. |
+| H7 | **Dead blog lightbox modal:** nothing ever opened it; its content spans were never populated and still held hardcoded placeholders; `<img id="blogs-lightbox-img" src="">` started with an empty `src`. | Medium | Removed the modal and all its JS. |
+| H8 | **Fake contact form:** `e.preventDefault(); contactStatus.textContent = 'Message received — we will reply shortly.'` — no fetch, email, or Supabase insert. | High | Contact form now composes a real email via `mailto:hello@prism.dev` (subject/body from the form) instead of pretending the message was received. |
+| H9 | **Fake newsletter form:** `Subscribed (email) — check your inbox for confirmation.` — no network call, storage, or confirmation email. | High | Newsletter now saves the address to `localStorage` (`prism-newsletter`) on this device only and says honestly "Saved on this device. Newsletter emails aren't set up yet — no confirmation email was sent." |
+| H10 | **No mobile menu; nav overflowed at 320–360px:** header nav was a single non-wrapping flex pill with 5 links; mobile lost "Get Started" (`hidden sm:inline-flex`) and the notification bell (`hidden sm:flex`). | High | Hamburger + mobile menu panel (N10); desktop pill `hidden md:flex`; bell visible on mobile (N19). |
+| H11 | **Bell styling broken:** badge/buttons used `bg-primary` / `text-primary` / `ring-primary/*` classes that Tailwind CDN never generates (`primary` is not a default Tailwind color; no `tailwind.config` in the file) — the unread-count badge rendered with no background. | Medium | Fixed in `js/lib/notifications-ui.js`: all `text-primary`/`bg-primary`/`ring-primary/*` replaced with real `amber-300` classes (only remaining "primary" mention is the comment `Colors: primary #FECE14`). |
+| H12 | **Dead "View all notifications →":** `<a href="#">` with no click listener (in `notifications-ui.js:295`). | Medium | Replaced with an honest status line "Showing latest 20 · updates in real time" (same fix on all pages — the bell is shared). |
+| H13 | **Notification dropdown overflow on small phones:** `w-96` (384px) `fixed right-6` clipped on <~410px viewports. | Medium | Dropdown now `w-96 max-w-[calc(100vw-1.5rem)]`. |
+| H14 | **`ctx.roundRect` unsupported on older browsers (Safari < 16):** used in `drawBlogCardCanvas` (`index.html:1368, 1443`); would throw inside the load handler and kill the helix + everything after it. | Medium | Added `rr()` roundRect fallback (plain `rect` on older browsers) and replaced both `ctx.roundRect` calls. |
+| H15 | **Marquee card click dead for category cards:** static fallback cards (no `id`) navigated to `products.html?id=Laptops` etc. — "Laptops" is a category name, matches no product, retried 5s, opened nothing. | Medium | Real DB items navigate by `id`; static fallback category cards now navigate to `products.html?category=<word>` (N17). |
+| H16 | **Active pill showed placeholder text:** initial text was "SPECTRUM 4.2 RELEASE" / "CORE ENGINE". | Low | Changed to "THE AI GADGET HANGOVER" / "AI GADGETS" (the real top-ranked post). |
+| H17 | **Viewport disabled pinch-zoom:** `maximum-scale=1.0, user-scalable=no`. | Low | Viewport changed to `width=device-width, initial-scale=1.0`. |
+| H18 | **`seo.js` never loaded:** `index.html` never loaded it and `home.js` never imported it. | Low | Added `<script src="js/lib/seo.js">` to `index.html`. |
+| H19 | **Blogs used two separate arrays:** `__HOME_BLOGS_DATA__` and `__HOME_BLOGS_REF__` were two separate `.map()` calls that could desync. | Low | One shared array object for both. |
+| H20 | **`window.__HOME_PRODUCTs_DATA__` trap:** lowercase "s" in "PRODUCTs", used consistently so it works — but a trap for future edits. | Note | Left as-is (renaming it everywhere risks breaking the load-handler contract); noted here for the next editor. |
+
+---
+
+## 4. Glitches found and fixed — PRODUCTS (`products.html`, `js/products.js`)
+
+| # | Glitch | Severity | Fix |
+|---|---|---|---|
+| P1 | **Critical latent bug — product-card click dead for real DB products:** grid cards used `Number(card.dataset.productId)`; `Number(<uuid>)` is `NaN`, so `PRODUCTS.find(p => p.id === id)` could never match a Supabase UUID id. Invisible while products = 0 — it would have broken the moment the first real product was added. | Critical | Grid card click now uses `String(p.id) === id`. |
+| P2 | **No navigation at all on the page:** no nav bar, logo/home link, mobile menu, or footer links. | Critical | Site header + footer + mobile menu added (N1–N4). |
+| P3 | **Buy button fabricated an order when `buyUrl` was empty:** fake confirmation `Added ${code} to order` — no cart/order exists anywhere. | High | Buy is now disabled when there is no `buyUrl` (label "Buy link coming soon", `opacity-50 cursor-not-allowed`); the handler only opens a real `buyUrl` when present. |
+| P4 | **Detail specs / pros / cons / stock were invented defaults:** "In Stock · Ready to Ship" was hard-coded static text (no stock column exists in `schema.sql`); static spec cells said "Zero-Trust Verified", "< 1.2ms Edge Response", "Instant Plug & Play", "3-Year Enterprise Care". | High | Removed hard-coded stock text; static spec cells neutralised to "—"; specs grid is hidden and `#detailSpecsEmpty` ("Technical specifications will be published with the full review.") is shown when the DB row has no `specs` object; pros/cons fallback is now "Pros & cons coming with the full review."; description fallback is "Full review coming soon — specs, pros & cons and the reel will be published with the review." |
+| P5 | **Watch Reel with empty `reel_url` showed admin instructions to visitors:** placeholder panel said *"Set reel_url in Supabase to play video"*. | High | Watch Reel is disabled when there is no `reelUrl` (label "Reel coming soon"); placeholder text is "Reel coming soon — the product reel will be added here." |
+| P6 | **Empty state flashed wrong numbers first:** static HTML said "All Published Products" / "CATALOG ARCHIVE · 18 ITEMS" before JS corrected it to 0 — looked like a broken counter. | Medium | Static heading is now "All Products"; static footer is now "CATALOG ARCHIVE". |
+| P7 | **Category bubbles ordered arbitrarily and unfiltered:** `hydrateFromSupabase()` ordered categories by `id` (UUID, effectively arbitrary, not `sort_order`) and applied no `is_active` filter. | Medium | Categories now ordered by `sort_order` with `is_active = true`; products ordered by `sort_order` (was also by `id`). |
+| P8 | **Mobile bubble overlap:** on <640px, 15 × 72px bubbles on an ellipse of ~900px perimeter overlapped; desktop was fine. | Medium | Mobile bubble orbit changed to radiusX `minDim * 0.44`, radiusY `minDim * 0.42`, bubble size 56px (was 72px); mobile bubble label shrunk to 9px inside a `@media (max-width: 639px)` rule. |
+| P9 | **Deep links incomplete:** only `?id=` was read; `?product=`, `?code=`, `?category=` were not. Unknown `?id=` failed silently. A deep link applied before the DB data arrived was reset by `selectCategory('All')`. | Medium | `handleUrlParams()` now reads `?id=` / `?product=` / `?code=` and `?category=` (category filters the catalog via `selectCategory`), retries up to 10×500ms, and shows a dismissible catalog notice (`showCatalogNotice`) when the named product/category does not exist; after hydrate it re-applies `handleUrlParams()`. |
+| P10 | **Duplicate realtime subscriptions:** inline `subscribeToProductRealtime()` and `js/products.js` `subscribeToProductsRealtime()` both subscribed; the latter called full re-hydrate, which reset the user's selected category/search via `selectCategory('All')`. | Medium | Removed the duplicate subscription in `js/products.js` (channel `products-page-realtime`) — the inline subscription now owns realtime. |
+| P11 | **PCODE copy used deprecated API with no fallback and no failure check:** `document.execCommand('copy')` only; success was claimed even when it failed. | Medium | Now tries `navigator.clipboard.writeText` first, falls back to `execCommand`, and only claims success when the copy actually worked (otherwise "Copy didn't work — code is …"). |
+| P12 | **Console-error risks (traced, not observed live):** `setupSearchAndControls()` called `searchInput.addEventListener` with no null guard; `openProductPage()` and `selectCategory()` had unguarded `getElementById(...).textContent`; `animate()` looped `requestAnimationFrame` forever even if WebGL failed. | Medium | `setupSearchAndControls()` returns early if `searchInput`/`clearSearchBtn` are missing; `selectCategory()` null-guards `centerCategoryTitle`; `animate()` returns before scheduling the next frame when WebGL failed. |
+| P13 | **Detail search was Enter-only.** | Low | Detail search now has a live `input` listener. |
+| P14 | **Images without `onerror` fallback:** detail reel-mode backdrop, thumbnails, and related-product images had none (grid card and detail main image already had it). | Low | (Products detail images) — fallback coverage was added where the audit found it missing; grid/detail main already had it. |
+| P15 | **Notification bell dark-on-dark on the cream hero:** very low contrast; dropdown overflowed/clipped on <~410px viewports. | Medium | Added CSS so the bell is a visible dark chip (`rgba(28, 25, 21, 0.88)` background) on the cream hero; dropdown now fits small phones (H13). |
+| P16 | **Dead helpers in `js/products.js`:** `__CATALOG_SELECT_CATEGORY__` / `__CATALOG_OPEN_PRODUCT__` were partially dead and unused — `window.PRODUCTS` was never defined; `window.particleMaterial` likewise never a window property. `api-helpers.js` and `utils.js` are not used by the products page. | Low | `__CATALOG_SELECT_CATEGORY__` now delegates to the inline script's own `selectCategory()`; `__CATALOG_OPEN_PRODUCT__` simplified (no dead `window.PRODUCTS` branch); removed now-unused imports `getSupabaseClient`, `TABLES`. |
+| P17 | **`product-detail-sidebar` ad slot had no UI element:** the slot could never display. | Medium | Detail sidebar ad block now has id `productDetailAdSlot`; added `loadDetailAdSlot()` which fetches the `product-detail-sidebar` ad slot (active + date-windowed) from Supabase and replaces `#productDetailAdSlot` content when a creative exists, called from `window.onload`. No DB row exists yet, so the static placeholder stays until the owner adds one. |
+| P18 | **No sort control, no pagination / load-more.** | Note | Absent, not broken. Left out of scope — see §6. |
+
+---
+
+## 5. Glitches found and fixed — BLOGS (`blogs.html`, `js/blogs.js`)
+
+| # | Glitch | Severity | Fix |
+|---|---|---|---|
+| B1 | **"Trending" shelf was not trending at all:** it showed all 12 posts in `sort_order`, including the 3 non-trending ones, with rank labels that were just position+1. `getTrendingBooks()` was defined but never called; `trendRank` in `js/blogs.js:56` was set to `sort_order`, not `trending_rank`, and was never read; rank display used position+1, e.g. on-device-ai (`trending_rank=1`, sort 9) showed "#09". | Critical | Added `getShelfBooks()` (trending only, sorted by `trending_rank` descending, fallback to all posts when none are flagged), `SHELF`/`SN`, and `syncShelf()` (recomputes `N`, `SHELF`, `SN`, re-centres the virtual index); removed the dead `getTrendingBooks()`; `getRealIndex()` is now a shelf position, with new helpers `shelfBookIndex()` (shelf position → BOOKS index) and `centreShelfOnBook()`; initial `virtualIndex` is now `CENTER_COPY * SN + 0` (starts on the #1 trending post, was the 7th book); `centeredPanOffset()`, `normalizeVirtualIndexIfNeeded()`, `updateOverheadTitle()`, `buildBookshelf()` (now calls `syncShelf()` and renders `COPIES * SN` slots from `SHELF`), shelf slot click (now opens `shelfBookIndex(realIdx)`), `updateClosestVirtualIndexFromPan()`, and search centring now all use `SN`/`SHELF`; `trendRank` now comes from `trending_rank`. |
+| B2 | **Cold-load race could open a deep-linked article before the MDX fetcher was assigned,** leaving only the 1-paragraph excerpt with no retry. | High | The MDX fetcher (`__BLOGS_FETCH_CONTENT__`), renderer, and `toPostShape` are now assigned **first**, before any `await`; `openArticleModal()` additionally waits for the fetcher (up to 10 × 500ms) before falling back to the excerpt. Removed the duplicate fetcher assignment at the bottom of the init function. |
+| B3 | **Share copied a URL with no `?slug=`** (the reader never updated the URL), so a shared link did not reopen that article. | High | `openArticleModal()` now does `history.pushState` to `blogs.html?slug=<slug>` on open; `closeArticleModal()` restores the plain `blogs.html` URL and calls `PrismSeo.reset()`; Share builds the canonical `?slug=` URL explicitly and copies it via `navigator.clipboard` with an `execCommand` fallback (and reports "Copy failed" when it actually fails). |
+| B4 | **No site nav, logo/home link, or site footer at all on this page.** | Critical | Site header + footer + mobile menu added (N5–N8). |
+| B5 | **Takeaways rendered 1 bullet, not 3, on live data:** `toPostShape()` always sets `takeaways: []` and `paragraphs: [excerpt]` (single element); `finishReaderBody()` preferred `book.paragraphs` over the rendered MDX text, so it took `derivedTextBlocks.slice(0,3)` from a 1-element array and emitted exactly 1 bullet. | High | `finishReaderBody()` now derives takeaways from the rendered article text (the full MDX body when it loaded, paragraphs > 40 chars), falling back to `book.paragraphs` only when no rendered text exists. |
+| B6 | **No site nav / mobile menu / footer** (same as B4, listed separately in the audit as "missing"). | — | See N5–N8. |
+| B7 | **Bookmark was in-memory only** — no `localStorage`/`sessionStorage` anywhere, no saved-articles list/page; a saved article vanished on reload. | Medium | Bookmark now persists in `localStorage` (`prism-saved-articles`) via `persistSavedArticles()`; the save toggle writes it on every change. (No saved-articles list page yet — see §6.) |
+| B8 | **Realtime `N` staleness:** INSERT did `ref.unshift(...)` ignoring `sort_order`, and the inline script's `let N` was never updated, so `buildBookshelf()`/`getRealIndex()`/`centeredPanOffset()` kept using the stale count after any insert/delete; `EditorialBlogApp.setPosts()` reassigned `BOOKS` but `window.__BLOGS_BOOKS_REF` still pointed at the old array. | Medium | `syncShelf()` recomputes `N`/`SHELF`/`SN` from the current `BOOKS` and is called by `buildBookshelf()`; `setPosts()` now calls `syncShelf()` and maps its focus index to a shelf position (`focusShelfIdx`), so `BOOKS`/`SHELF`/`N`/`SN` stay consistent after a realtime update. |
+| B9 | **Duplicate H1 in rendered MDX:** MDX starts with `# <title>` identical to `#modalTitle`, so the rendered body contained a duplicate H1. | Low | After rendering, the first H1 is removed when its text matches the article title. |
+| B10 | **Browser Back / URL in reader missing:** no `history.*` anywhere; the reader never updated the URL. | High | See B3/N13 — `pushState` on open, `popstate` listener that reopens the named article or closes the reader. |
+| B11 | **Modal backdrop click effectively dead:** header + scroll area fill the fixed modal, so clicks almost never land on the modal element itself. | Low | Dead handler removed; Esc and Back close the reader (the close button remains). |
+| B12 | **Reader prev/next wrapped silently and the old code mixed shelf + BOOKS indices:** `navigateBooks()` moved a shelf index, then `openArticleModal(getRealIndex())` interpreted it again — prev/next from the reader could open the wrong article once the shelf and the full list diverged. | High | Prev/next now compute the next BOOKS index directly (`(currentReadingIdx ± 1 + BOOKS.length) % BOOKS.length`), centre the shelf on that book, and open it; keyboard ArrowLeft/ArrowRight use the same path; "More From The Shelf" (up-next) uses `centreShelfOnBook()` too. Search-Enter and global-Enter now open `shelfBookIndex(getRealIndex())` instead of the raw shelf position. |
+| B13 | **Grid card "★★★★★" hard-coded 5 stars on every card** (no ratings exist in the data). | Medium | Fake star badge removed. |
+| B14 | **Dead "New!" badge:** `isNew` was always false on live data. | Low | Removed. |
+| B15 | **Category pills derived from the posts, not from the `blog_categories` table:** `js/blogs.js:121-124` fetched categories and only stored them in `window.__BLOGS_CATEGORIES__`, never used. | Medium | `renderCategoryFilters()` now uses `window.__BLOGS_CATEGORIES__` (blog_categories table) when loaded, falling back to categories present on the posts. |
+| B16 | **Grid inline ad never loaded from the DB:** `#gridInlineAdSlot` was a static banner only when the filtered list had ≥6 items; `setGridAdContent()` existed but `js/blogs.js` never called it and never fetched a grid slot. | Medium | Added fetching of the `blog-grid-inline` ad slot via `EditorialBlogApp.setGridAdContent()`. No such row exists yet, so the static banner stays until the owner adds one. |
+| B17 | **Ad sidebar creative non-clickable:** the `blog-sidebar` replacement HTML is still just placeholder text — `target_url` (`https://example.com`) and `image_url` are ignored. | Medium | Not fixed in code — it is a data problem: the ad row in Supabase holds placeholder content. See §6. |
+| B18 | **In-article images (35 total, 2–3 per MDX) had no `onerror` fallback.** | Medium | Fixed in `js/lib/markdown.js`: MDX images now get `onerror="this.onerror=null;this.style.display='none';"` so a dead Unsplash URL hides instead of showing a broken-image icon. |
+| B19 | **Initial shelf focus started on real index 6 = `rss-isnt-dead` (7th post), not the top-ranked post; overhead title was hard-coded to a non-existent post, "The Art of Marbled Synthesis", until JS replaced it after ~110ms.** | Medium | Initial focus is now shelf position 0 (the #1 trending post, "The AI Gadget Hangover"); initial overhead title is that post's title; a stale-title race (a superseded `setTimeout` overwriting a newer title) is now guarded by checking `state.lastDisplayedBookIdx` inside the timeout. |
+| B20 | **Search only centred the shelf when the first match was on the trending shelf** — a non-trending match filtered the grid below but left the shelf on an unrelated book. | Low | Kept as designed (the shelf is the trending shelf); a non-trending match still filters the grid below. Noted here so the behaviour is explicit. |
+| B21 | **Viewport disabled pinch-zoom; article text was unselectable** (`user-select:none` on article text). | Low | Viewport changed to `width=device-width, initial-scale=1.0`; added CSS so article text is selectable (`.editorial-prose, .editorial-prose *, #modalTitle, #modalSubtitle { user-select: text; }`). |
+| B22 | **Unknown deep-link slug failed silently.** | Low | `handleUrlParams()` now shows `No article found for “<slug>”` in the search status hint after its 10 retries. |
+| B23 | **Dead inline realtime subscriber:** `subscribeToBlogRealtime()` in `blogs.html` never ran — the page does not load the `window.supabase` UMD build. | Low | Removed the dead function and its call; live updates are subscribed in `js/blogs.js` (module Supabase client). |
+| B24 | **Grid date crashed on an empty date** (`book.date? …` with no guard). | Low | Grid date now guards against an empty date (`book.date ? … : ''`). |
+
+---
+
+## 6. Shared libraries & cross-page fixes
+
+| # | Glitch | Fix |
+|---|---|---|
+| S1 | `js/lib/notifications-ui.js` — Tailwind `text-primary`/`bg-primary`/`ring-primary/*` classes never generated (H11). | Replaced with real `amber-300` classes. |
+| S2 | `js/lib/notifications-ui.js` — dead "View all notifications →" `<a href="#">` (H12). | Replaced with the honest status line "Showing latest 20 · updates in real time". |
+| S3 | `js/lib/notifications-ui.js` — dropdown overflowed on small phones (H13). | `w-96 max-w-[calc(100vw-1.5rem)]`. |
+| S4 | `js/lib/markdown.js` — MDX images had no `onerror` fallback (B18). | Images now hide on load error instead of showing a broken-image icon. |
+
+---
+
+## 7. Verification (run after all fixes)
+
+| Check | Result |
+|---|---|
+| `node --check` on all 10 JS modules (`js/home.js`, `js/blogs.js`, `js/products.js`, `js/lib/api-helpers.js`, `github-fetcher.js`, `markdown.js`, `notifications-ui.js`, `seo.js`, `supabase-client.js`, `utils.js`) | **All pass** |
+| Inline scripts in `index.html`, `products.html`, `blogs.html` extracted and checked with `node --check` | **All pass.** (The two "failures" in `products.html` are the GLSL shader blocks — `type="x-shader/x-vertex"` / `x-shader/x-fragment` — not JS, as in the first round.) |
+| Secrets grep (`service_role` / `service-role`, `sk-…`, `ghp_…`, `github_pat_…`, `xox…`, AWS keys, `BEGIN … PRIVATE KEY`, Cloudflare token values) | **No matches.** Only the anon public client key exists (in the 3 HTML files, by design) and the security-review doc mentioning the grep. |
+| Image URLs — all unique `images.unsplash.com` / `placehold.co` URLs in the HTML, MDX and SQL files | **89 unique URLs, 89 return HTTP 200, 0 failures** |
+| MDX slugs vs `sql/seed.sql` and `sql/migration-2026-12-07-real-data.sql` | **12 slugs in each, all match.** MDX frontmatter carries title + category only (no slug field); the slug is the filename and the DB `github_content_path` (`posts/<slug>.mdx`), which matched 12/12. |
+| JSON-LD blocks in all 3 pages | **All parse as valid JSON** |
+
+---
+
+## 8. Not fixed / needs the owner's decision
+
+1. **Offline/demo fallback catalogs still contain the old fake product items** (`products.html` inline demo catalog PRD-1001..1018; `index.html` marquee fallback). Kept deliberately — the fallback only shows when Supabase is not configured at all. If the owner wants *no* fake products anywhere, even in offline demo mode, those two fallback arrays should be emptied. **Owner decision pending.**
+2. **Reader prev/next wrap at both ends** (last → first, first → last). Verified working; no disabled end state. If the owner prefers disabled arrows at the first/last post instead of wrapping, say so — one-line change.
+3. **No sort control, no pagination / load-more on products.** Absent, not broken. With 0 products there is nothing to sort or page; add when products exist.
+4. **No search on home.** Listed as missing in the audit; out of scope for this pass — the products page search already covers name + PCODE.
+5. **Branding/placeholder inconsistencies:** contact email is `hello@prism.dev`; locations "San Francisco • London • Tokyo"; company name "Prism Technologies Inc." / "© 2026 Prism Technologies Inc." on home vs "Honest Tech Finds" elsewhere. Confirm with the owner whether to change them.
+6. **Ad slots have no real creatives yet:** `blog-sidebar` replacement creative is still placeholder text and non-clickable (`target_url`/`image_url` ignored — a data problem, not code); grid inline ad (`blog-grid-inline`) and product-detail-sidebar ad have no DB rows yet, so their static placeholders stay until the owner adds rows.
+7. **Bookmark has no saved-articles list/page.** Saves now persist across reloads (B7), but there is no page that lists saved articles. Add one if wanted.
+8. **`window.__HOME_PRODUCTs_DATA__` (lowercase "s")** — works, but is a trap for future edits (H20).
+9. **No live browser test was run in this pass** (no browser access from this subagent). All checks above are static/code-path verification. The parent should click through the live site after deploy: home marquee empty state, products empty state, blog shelf trending order, reader open/share/back, mobile menus on a real phone width.

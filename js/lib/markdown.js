@@ -48,7 +48,7 @@ function renderInline(text) {
   out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (m, alt, url) => {
     const safe = safeUrl(url);
     if (!safe) return escapeHtml(alt);
-    return `<img src="${safe}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />`;
+    return `<img src="${safe}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" />`;
   });
   // Links: [text](url)
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (m, label, url) => {

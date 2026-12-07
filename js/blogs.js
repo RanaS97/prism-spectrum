@@ -53,7 +53,9 @@ function toPostShape(row, idx) {
   return {
     id: String(row.id ?? `post-${idx + 1}`),
     slug: row.slug || String(row.id ?? `post-${idx + 1}`),
-    trendRank: Number(row.sort_order ?? idx + 1),
+    // Real trending rank from the DB (was: sort_order — the shelf badges
+    // showed position+1, e.g. on-device-ai rank 1 displayed as "#09").
+    trendRank: Number(row.trending_rank ?? 0),
     isTrending: Boolean(row.is_trending),
     isNew: false,
     title: row.title || 'Untitled Essay',
@@ -116,11 +118,32 @@ function subscribeToBlogRealtime() {
 }
 
 (async function init() {
+  // Assign the MDX fetcher + renderer FIRST, before any await: the inline
+  // reader (openArticleModal) can open a deep-linked article while the
+  // Supabase fetches below are still in flight. Previously the fetcher was
+  // assigned only after all fetches resolved, so a fast click / cold-load
+  // deep link rendered the 1-paragraph excerpt with no retry.
+  window.__BLOGS_FETCH_CONTENT__ = async (post) => {
+    const result = await fetchBlogContent(post);
+    return result;
+  };
+
+  // Safe Markdown renderer for the article reader (see js/lib/markdown.js).
+  window.__BLOGS_RENDER_MD__ = renderMarkdown;
+  window.__BLOGS_MD_TO_TEXT__ = markdownToText;
+
+  // Expose toPostShape for real-time updates from blogs.html
+  window.__BLOGS_TO_POST_SHAPE__ = toPostShape;
+
   // Blog categories come from the DB (blog_categories table) — the pills
   // render from the posts' own category field, which is DB data too.
   const { data: categories } = await fetchBlogCategories();
   if (categories && categories.length) {
     window.__BLOGS_CATEGORIES__ = categories;
+  }
+  // Re-render the pills from the DB category table now that it is loaded.
+  if (typeof window.renderCategoryFilters === 'function') {
+    window.renderCategoryFilters();
   }
 
   // Blog sidebar ad slot from the DB (ad_slots, slot_key 'blog-sidebar').
@@ -137,6 +160,23 @@ function subscribeToBlogRealtime() {
     }
   } catch (err) {
     console.warn('[blogs] ad slot load failed:', err);
+  }
+
+  // Archive-grid inline ad slot ('blog-grid-inline'). Previously the grid
+  // banner could never be replaced from the DB — only 'blog-sidebar' was
+  // fetched — so it was static placeholder forever. No such row exists yet,
+  // so the static banner stays until the owner adds one.
+  try {
+    const { data: gridAds } = await fetchAdSlots('blog-grid-inline');
+    const gridAd = Array.isArray(gridAds) && gridAds.length ? gridAds[0] : null;
+    if (gridAd && window.EditorialBlogApp && typeof window.EditorialBlogApp.setGridAdContent === 'function') {
+      const html = gridAd.html_content || '';
+      if (html.trim()) {
+        window.EditorialBlogApp.setGridAdContent(html);
+      }
+    }
+  } catch (err) {
+    console.warn('[blogs] grid ad slot load failed:', err);
   }
 
   const { data: posts } = await fetchBlogPosts({ publishedOnly: true });
@@ -165,19 +205,6 @@ function subscribeToBlogRealtime() {
       window.renderRemainingBlogsGrid('');
     }
   }
-
-  // Expose GitHub MDX fetcher for the inline script's article reader
-  window.__BLOGS_FETCH_CONTENT__ = async (post) => {
-    const result = await fetchBlogContent(post);
-    return result;
-  };
-
-  // Safe Markdown renderer for the article reader (see js/lib/markdown.js).
-  window.__BLOGS_RENDER_MD__ = renderMarkdown;
-  window.__BLOGS_MD_TO_TEXT__ = markdownToText;
-
-  // Expose toPostShape for real-time updates from blogs.html
-  window.__BLOGS_TO_POST_SHAPE__ = toPostShape;
 
   window.dispatchEvent(new CustomEvent('prism:blogs-ready'));
 

@@ -134,7 +134,7 @@ function showToast(notification, duration = 6000) {
         <span class="text-[10px] font-mono uppercase tracking-wider opacity-50">${timeAgo}</span>
         ${!notification.is_read ? `
           <button
-            class="text-[10px] font-mono uppercase tracking-wider text-primary hover:text-yellow-200 transition"
+            class="text-[10px] font-mono uppercase tracking-wider text-amber-300 hover:text-yellow-200 transition"
             data-action="mark-read"
             aria-label="Mark as read"
           >Mark read</button>
@@ -230,7 +230,7 @@ export function createNotificationBell(parent = null) {
     relative flex items-center justify-center w-10 h-10 rounded-full
     bg-white/5 hover:bg-white/10 border border-white/10
     text-zinc-300 hover:text-white transition
-    focus:outline-none focus:ring-2 focus:ring-primary/50
+    focus:outline-none focus:ring-2 focus:ring-amber-300/50
   `;
   notificationBell.setAttribute('aria-label', 'Notifications');
   notificationBell.setAttribute('aria-expanded', 'false');
@@ -240,7 +240,7 @@ export function createNotificationBell(parent = null) {
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
     </svg>
-    <span id="notification-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-black font-mono text-[9px] font-bold flex items-center justify-center hidden">0</span>
+    <span id="notification-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-300 text-black font-mono text-[9px] font-bold flex items-center justify-center hidden">0</span>
   `;
 
   if (parent) {
@@ -276,7 +276,7 @@ function createNotificationDropdown() {
   notificationDropdown = document.createElement('div');
   notificationDropdown.id = 'notification-dropdown';
   notificationDropdown.className = `
-    fixed right-6 top-16 z-[99] w-96 max-h-[480px]
+    fixed right-6 top-16 z-[99] w-96 max-w-[calc(100vw-1.5rem)] max-h-[480px]
     bg-zinc-950/95 backdrop-blur-xl border border-white/10 rounded-2xl
     shadow-[0_30px_90px_rgba(0,0,0,0.95)]
     overflow-hidden flex flex-col
@@ -288,11 +288,11 @@ function createNotificationDropdown() {
   notificationDropdown.innerHTML = `
     <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
       <h3 class="font-semibold text-sm text-white">Notifications</h3>
-      <button id="notification-clear-all" class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 hover:text-primary transition" aria-label="Mark all as read">Mark all read</button>
+      <button id="notification-clear-all" class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 hover:text-amber-300 transition" aria-label="Mark all as read">Mark all read</button>
     </div>
     <div id="notification-list" class="flex-1 overflow-y-auto p-2 space-y-2" role="list"></div>
     <div class="px-4 py-3 border-t border-white/10">
-      <a href="#" id="notification-view-all" class="text-sm font-medium text-primary hover:text-yellow-200 transition inline-flex items-center gap-1">View all notifications →</a>
+      <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Showing latest 20 &middot; updates in real time</span>
     </div>
   `;
 
@@ -377,7 +377,7 @@ function renderNotificationList() {
 
     return `
       <div
-        class="notification-item ${style.bg} ${style.border} border rounded-xl p-3 ${isUnread ? 'bg-opacity-90 ring-1 ring-primary/20' : 'opacity-70'}"
+        class="notification-item ${style.bg} ${style.border} border rounded-xl p-3 ${isUnread ? 'bg-opacity-90 ring-1 ring-amber-300/20' : 'opacity-70'}"
         data-id="${notif.id}"
         role="listitem"
       >
@@ -399,7 +399,7 @@ function renderNotificationList() {
             <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/10">
               <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">${timeAgo}</span>
               ${isUnread ? `
-                <button class="text-[10px] font-mono uppercase tracking-wider text-primary hover:text-yellow-200" data-action="mark-read">Mark read</button>
+                <button class="text-[10px] font-mono uppercase tracking-wider text-amber-300 hover:text-yellow-200" data-action="mark-read">Mark read</button>
               ` : ''}
             </div>
           </div>

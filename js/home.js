@@ -176,8 +176,13 @@ function subscribeToRealtime() {
   }
 
   try {
-    const { data: products } = await fetchFeaturedProducts();
-    if (products && products.length) {
+    const { data: products, error: productsError } = await fetchFeaturedProducts();
+    if (productsError) {
+      // A failed fetch is NOT the same as "zero products": keep the static
+      // fallback visible instead of showing the honest empty state for an
+      // error. (BUG B — previously any error looked like an empty catalog.)
+      console.warn('[home] products fetch error, keeping static fallback:', productsError);
+    } else if (products && products.length) {
       // Order row_group 1 first, then row_group 2: the inline marquee
       // builds row 1 from slice(0, 8) and row 2 from slice(8, 16).
       const items = products
@@ -209,6 +214,11 @@ function subscribeToRealtime() {
   } catch (err) {
     console.warn('[home] products fetch failed, using static fallback:', err);
   }
+  // The load handler reads this flag: data may have arrived BEFORE the
+  // inline load handler defined the rebuild functions (BUG A). When the
+  // flag is set, the load handler applies whatever is in
+  // window.__HOME_PRODUCTs_DATA__ (an array — possibly empty) itself.
+  window.__HOME_PRODUCTS_READY__ = true;
 
   try {
     // Home blogs helix shows TRENDING posts first (is_trending + trending_rank
@@ -219,8 +229,13 @@ function subscribeToRealtime() {
       ({ data: blogs } = await fetchBlogPosts());
     }
     if (blogs && blogs.length) {
-      window.__HOME_BLOGS_DATA__ = blogs.map((b, i) => blogToHelixItem(b, i));
-      window.__HOME_BLOGS_REF = blogs.map((b, i) => blogToHelixItem(b, i));
+      // One array object shared by both names: __HOME_BLOGS_DATA__ (read by
+      // the inline script) and __HOME_BLOGS_REF__ (mutated by real-time
+      // updates). Two separate .map() calls used to create two arrays that
+      // could desync.
+      const helixItems = blogs.map((b, i) => blogToHelixItem(b, i));
+      window.__HOME_BLOGS_DATA__ = helixItems;
+      window.__HOME_BLOGS_REF = helixItems;
       // Same parse-time race as the marquee: re-render with live data now.
       if (typeof window.__REBUILD_BLOGS_HELIX__ === 'function') {
         window.__REBUILD_BLOGS_HELIX__(window.__HOME_BLOGS_REF);
@@ -229,6 +244,7 @@ function subscribeToRealtime() {
   } catch (err) {
     console.warn('[home] blogs fetch failed, using static fallback:', err);
   }
+  window.__HOME_BLOGS_READY__ = true;
 
   // Signal that data fetch has completed (inline script may re-render if dynamic data exists)
   window.dispatchEvent(new CustomEvent('prism:home-data-ready', {

@@ -277,6 +277,24 @@
             z-index: 9;
         }
 
+        /* Notification bell on the cream hero: the bell is dark-themed, so
+           give it a dark chip here or it is near-invisible on cream. */
+        .hero-section #notification-bell {
+            background: rgba(28, 25, 21, 0.88);
+            color: #faf7f2;
+            border-color: rgba(28, 25, 21, 0.25);
+        }
+        .hero-section #notification-bell:hover {
+            background: #1c1915;
+            color: #ffffff;
+        }
+
+        @media (max-width: 639px) {
+            /* 15 bubbles share one small orbit: shrink the label so long
+               category names fit the 56px bubble. */
+            .category-bubble span { font-size: 9px !important; line-height: 1.15; }
+        }
+
         /* Dark Off-White ("Dark White") Backdrop for Below-the-Fold Catalog */
         .royal-green-section {
             background:
@@ -344,8 +362,61 @@
             </svg>
         </a>
 
-        <!-- Notification Bell -->
-        <div id="notification-bell-container" class="absolute top-5 right-5 z-20"></div>
+        <!-- Site navigation: brand + Home / Products / Blogs + bell.
+             The page previously had no way to reach Home or Blogs except
+             the browser Back button. -->
+        <header class="absolute top-0 inset-x-0 z-30 px-4 sm:px-8 pt-4 sm:pt-5 flex items-start justify-between gap-3">
+          <a href="index.html" class="shrink-0 font-mono-editorial text-xs sm:text-sm uppercase tracking-[0.22em] text-[#1c1915] font-semibold hover:text-[#8a6314] transition" aria-label="Honest Tech Finds — home">
+            Prism Spectrum
+          </a>
+          <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-white/60 backdrop-blur-md border border-[#1c1915]/10 rounded-full p-1.5 shadow-sm">
+            <a href="index.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#1c1915]/60 hover:text-[#1c1915] hover:bg-black/5 transition">Home</a>
+            <a href="products.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#1c1915] bg-black/5 transition" aria-current="page">Products</a>
+            <a href="blogs.html" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#1c1915]/60 hover:text-[#1c1915] hover:bg-black/5 transition">Blogs</a>
+          </nav>
+          <div class="flex items-center gap-2 shrink-0">
+            <div id="notification-bell-container"></div>
+            <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-full bg-white/70 backdrop-blur-md border border-[#1c1915]/15 flex items-center justify-center text-[#1c1915] hover:bg-white transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Mobile navigation panel -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-[76px] inset-x-4 z-40 rounded-2xl bg-[#faf7f2]/95 backdrop-blur-xl border border-[#1c1915]/15 shadow-2xl p-2">
+          <a href="index.html" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1c1915] hover:bg-black/5 transition">Home</a>
+          <a href="products.html" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#1c1915] bg-black/5 transition">Products</a>
+          <a href="blogs.html" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1c1915]/70 hover:text-[#1c1915] hover:bg-black/5 transition">Blogs</a>
+          <a href="index.html#about" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1c1915]/70 hover:text-[#1c1915] hover:bg-black/5 transition">About</a>
+          <a href="index.html#contact" class="mobile-menu-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1c1915]/70 hover:text-[#1c1915] hover:bg-black/5 transition">Contact</a>
+        </div>
+
+        <script>
+          // Mobile navigation — standalone so it works even if the main
+          // script below fails.
+          (function () {
+            var btn = document.getElementById('mobile-menu-btn');
+            var menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+            function closeMenu() {
+              menu.classList.add('hidden');
+              btn.setAttribute('aria-expanded', 'false');
+            }
+            btn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              var willOpen = menu.classList.contains('hidden');
+              menu.classList.toggle('hidden');
+              btn.setAttribute('aria-expanded', String(willOpen));
+            });
+            menu.querySelectorAll('.mobile-menu-link').forEach(function (a) {
+              a.addEventListener('click', closeMenu);
+            });
+            document.addEventListener('click', function (e) {
+              if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) closeMenu();
+            });
+            window.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+          })();
+        </script>
     </section>
 
     <!-- =========================================================
@@ -380,7 +451,7 @@
                 </div>
 
                 <h2 id="catalogHeading" class="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-[-0.01em] text-[#181512]">
-                    All Published Products
+                    All Products
                 </h2>
             </div>
 
@@ -399,7 +470,7 @@
 
             <!-- Back to 3D Particle Bubble Footer Bar -->
             <div class="mt-16 pt-8 border-t border-[#1c1915]/15 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-editorial text-xs text-[#1c1915]/65">
-                <span id="catalogFooterStatus">CATALOG ARCHIVE · 18 ITEMS</span>
+                <span id="catalogFooterStatus">CATALOG ARCHIVE</span>
                 <a href="#heroTop" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f5f1e8] hover:bg-white border border-[#1c1915]/15 text-[#1c1915] transition uppercase tracking-[0.12em] shadow-sm">
                     <span>↑</span>
                     <span>Go on top</span>
@@ -407,6 +478,24 @@
             </div>
         </div>
     </section>
+
+    <!-- Site footer: every link resolves to a real page/section. -->
+    <footer class="relative z-20 w-full bg-[#1c1915] text-[#f5f1e8] px-5 sm:px-10 lg:px-16 py-10">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="text-center sm:text-left">
+          <div class="font-mono-editorial text-xs uppercase tracking-[0.22em] text-[#f5d77f] font-semibold mb-1">Prism Spectrum</div>
+          <p class="text-xs text-[#f5f1e8]/60">Honest Tech Finds — Better Tech Choices. Minus the Noise.</p>
+        </div>
+        <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono-editorial text-xs uppercase tracking-[0.12em]">
+          <a href="index.html" class="hover:text-[#f5d77f] transition">Home</a>
+          <a href="products.html" class="hover:text-[#f5d77f] transition">Products</a>
+          <a href="blogs.html" class="hover:text-[#f5d77f] transition">Blogs</a>
+          <a href="index.html#about" class="hover:text-[#f5d77f] transition">About</a>
+          <a href="index.html#contact" class="hover:text-[#f5d77f] transition">Contact</a>
+        </nav>
+        <div class="font-mono-editorial text-[11px] text-[#f5f1e8]/45">&copy; 2026 Honest Tech Finds</div>
+      </div>
+    </footer>
 
     <!-- =========================================================
          3. FULL-SCREEN PRODUCT DETAIL PAGE (MATCHING WIREFRAME)
@@ -510,9 +599,6 @@
                                 <span id="detailCategoryTag" class="font-mono-editorial text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a6314]">
                                     CATEGORY
                                 </span>
-                                <span class="font-mono-editorial text-[10px] uppercase tracking-[0.12em] text-[#1c1915]/50">
-                                    In Stock · Ready to Ship
-                                </span>
                             </div>
 
                             <h1 id="detailProductName" class="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#181512] leading-tight mb-3">
@@ -532,21 +618,22 @@
                             <div id="detailSpecsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                                 <div class="rounded-2xl bg-[#f3ede2] p-3.5">
                                     <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Architecture</div>
-                                    <div id="detailSpecArch" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">Zero-Trust Verified</div>
+                                    <div id="detailSpecArch" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">—</div>
                                 </div>
                                 <div class="rounded-2xl bg-[#f3ede2] p-3.5">
                                     <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Latency / Speed</div>
-                                    <div id="detailSpecSpeed" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">&lt; 1.2ms Edge Response</div>
+                                    <div id="detailSpecSpeed" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">—</div>
                                 </div>
                                 <div class="rounded-2xl bg-[#f3ede2] p-3.5">
                                     <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Deployment</div>
-                                    <div id="detailSpecDeploy" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">Instant Plug &amp; Play</div>
+                                    <div id="detailSpecDeploy" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">—</div>
                                 </div>
                                 <div class="rounded-2xl bg-[#f3ede2] p-3.5">
                                     <div class="font-mono-editorial text-[9px] uppercase tracking-[0.12em] text-[#1c1915]/55">Warranty</div>
-                                    <div id="detailSpecWarranty" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">3-Year Enterprise Care</div>
+                                    <div id="detailSpecWarranty" class="mt-1 text-xs sm:text-sm font-semibold text-[#181512]">—</div>
                                 </div>
                             </div>
+                            <p id="detailSpecsEmpty" class="hidden text-xs sm:text-sm text-[#1c1915]/60">Technical specifications will be published with the full review.</p>
                         </div>
 
                         <!-- PROS & CONS COMPARISON -->
@@ -577,7 +664,7 @@
 
                     <!-- COLUMN 2 (1x WIDTH): DEDICATED AD BLOCK ALONGSIDE DESCRIPTION -->
                     <aside class="min-w-0 flex flex-col">
-                        <div class="flex-1 rounded-3xl bg-[#faf7f2] border border-dashed border-[#8a6314]/45 p-4 flex flex-col justify-between items-center text-center min-h-[220px] shadow-sm">
+                        <div id="productDetailAdSlot" class="flex-1 rounded-3xl bg-[#faf7f2] border border-dashed border-[#8a6314]/45 p-4 flex flex-col justify-between items-center text-center min-h-[220px] shadow-sm">
                             <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#8a6314]/15 text-[#8a6314] font-semibold">
                                 Ad · Reserved
                             </span>
@@ -1121,10 +1208,11 @@
             const h = window.innerHeight;
             const minDim = Math.min(w, h);
 
-            // Responsive orbit radius so bubbles hug the outer halo of the 3D sphere cleanly
-            const radiusX = w < 640 ? minDim * 0.40 : Math.min(w * 0.31, 335);
-            const radiusY = w < 640 ? minDim * 0.36 : Math.min(h * 0.34, 290);
-            const bubbleSize = w < 640 ? 72 : 90;
+            // 15 bubbles share one orbit: on phones use smaller bubbles on
+            // a wider ellipse or they overlap each other and the centre title.
+            const radiusX = w < 640 ? minDim * 0.44 : Math.min(w * 0.31, 335);
+            const radiusY = w < 640 ? minDim * 0.42 : Math.min(h * 0.34, 290);
+            const bubbleSize = w < 640 ? 56 : 90;
 
             bubbles.forEach((bubble, idx) => {
                 const cat = CATEGORIES[idx];
@@ -1158,7 +1246,7 @@
 
             // Update permanent center typography inside the 3D bubble (pure category name only)
             const centerTitle = document.getElementById('centerCategoryTitle');
-            centerTitle.textContent = categoryId === 'All' ? 'All Products' : categoryId;
+            if (centerTitle) centerTitle.textContent = categoryId === 'All' ? 'All Products' : categoryId;
 
             // Subtle energy pulse on 3D sphere when switching category
             if (particleMaterial) {
@@ -1264,7 +1352,7 @@
                                     </a>
                                 ` : `
                                     <span class="mt-2 font-mono-editorial text-[10px] text-white/60">
-                                        Set reel_url in Supabase to play video
+                                        Reel coming soon — the product reel will be added here.
                                     </span>
                                 `}
                             </div>
@@ -1299,38 +1387,63 @@
             document.getElementById('detailBuyPrice').textContent = `$${Number(product.price || 0).toFixed(2)}`;
             document.getElementById('detailPcodeText').textContent = product.code;
 
+            // Buy button: honest state. No buyUrl (and no cart/checkout on
+            // this site) means a disabled "coming soon" button, never a
+            // fake "Added to order" confirmation.
+            const buyBtn = document.getElementById('detailBuyBtn');
+            const buyLabel = buyBtn ? buyBtn.querySelector('span:first-child') : null;
+            if (buyBtn) {
+                if (product.buyUrl) {
+                    buyBtn.disabled = false;
+                    buyBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    if (buyLabel) buyLabel.textContent = 'Buy Now';
+                } else {
+                    buyBtn.disabled = true;
+                    buyBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                    if (buyLabel) buyLabel.textContent = 'Buy link coming soon';
+                }
+            }
+
+            // Watch Reel button: same rule — no reel_url means an honest
+            // disabled "Reel coming soon" state, never a dead click.
+            const reelBtn = document.getElementById('detailWatchReelBtn');
+            const reelLabel = document.getElementById('detailWatchReelLabel');
+            if (reelBtn) {
+                const hasReel = Boolean((product.reelUrl || '').trim());
+                reelBtn.disabled = !hasReel;
+                reelBtn.classList.toggle('opacity-50', !hasReel);
+                reelBtn.classList.toggle('cursor-not-allowed', !hasReel);
+                if (reelLabel) reelLabel.textContent = hasReel ? 'Watch Reel' : 'Reel coming soon';
+            }
+
             // Populate All Info Section (Database Description, Specs, Pros & Cons)
             document.getElementById('detailCategoryTag').textContent = product.category;
             document.getElementById('detailProductName').textContent = product.name;
             document.getElementById('detailProductDesc').textContent =
                 product.description ||
-                `Engineered within our ${product.category} division, the ${product.name} (${product.code}) combines continuous real-time protection, ultra-low latency hardware acceleration, and seamless enterprise integration.`;
+                'Full review coming soon — specs, pros & cons and the reel will be published with the review.';
 
-            const defaultSpecs = {
-                arch: 'Zero-Trust Verified Core',
-                speed: '< 1.2ms Edge Response',
-                deploy: 'Instant Plug & Play',
-                warranty: '3-Year Enterprise Care'
-            };
-            const specs = product.specs || {};
-            document.getElementById('detailSpecArch').textContent = specs.arch || specs.architecture || defaultSpecs.arch;
-            document.getElementById('detailSpecSpeed').textContent = specs.speed || specs.latency || defaultSpecs.speed;
-            document.getElementById('detailSpecDeploy').textContent = specs.deploy || specs.deployment || defaultSpecs.deploy;
-            document.getElementById('detailSpecWarranty').textContent = specs.warranty || defaultSpecs.warranty;
+            // No invented specs: if the DB row has no specs object, say so
+            // instead of showing hardcoded "Zero-Trust / <1.2ms" claims.
+            const specs = product.specs || null;
+            const specsGrid = document.getElementById('detailSpecsGrid');
+            const specsEmpty = document.getElementById('detailSpecsEmpty');
+            if (specsGrid) specsGrid.classList.toggle('hidden', !specs);
+            if (specsEmpty) specsEmpty.classList.toggle('hidden', Boolean(specs));
+            if (specs) {
+                document.getElementById('detailSpecArch').textContent = specs.arch || specs.architecture || '—';
+                document.getElementById('detailSpecSpeed').textContent = specs.speed || specs.latency || '—';
+                document.getElementById('detailSpecDeploy').textContent = specs.deploy || specs.deployment || '—';
+                document.getElementById('detailSpecWarranty').textContent = specs.warranty || '—';
+            }
 
+            // No invented pros/cons: without DB data, say so.
             const prosList = Array.isArray(product.pros) && product.pros.length
                 ? product.pros
-                : [
-                    'Dedicated hardware-isolated architecture',
-                    'Ultra-low latency real-time performance',
-                    'Seamless integration across cloud and edge nodes'
-                ];
+                : ['Pros & cons coming with the full review.'];
             const consList = Array.isArray(product.cons) && product.cons.length
                 ? product.cons
-                : [
-                    'Requires initial policy configuration on first setup',
-                    'Enterprise telemetry requires active license key'
-                ];
+                : ['Pros & cons coming with the full review.'];
 
             document.getElementById('detailProsList').innerHTML = prosList
                 .map(item => `<li class="flex items-start gap-2"><span class="text-[#23572f] font-bold">+</span><span>${escHtml(item)}</span></li>`)
@@ -1554,8 +1667,10 @@
             // Attach click listeners to open full-screen product detail page
             grid.querySelectorAll('.editorial-product-card').forEach((card) => {
                 card.addEventListener('click', () => {
-                    const id = Number(card.dataset.productId);
-                    const found = PRODUCTS.find((p) => p.id === id);
+                    // IDs are UUID strings from the DB — Number(uuid) is NaN
+                    // and no card would ever open.
+                    const id = card.dataset.productId;
+                    const found = PRODUCTS.find((p) => String(p.id) === id);
                     if (found) openProductPage(found);
                 });
             });
@@ -1578,6 +1693,8 @@
             const searchInput = document.getElementById('searchInput');
             const clearSearchBtn = document.getElementById('clearSearchBtn');
             const detailSearchInput = document.getElementById('detailSearchInput');
+
+            if (!searchInput || !clearSearchBtn) return;
 
             searchInput.addEventListener('input', (e) => {
                 state.searchQuery = e.target.value;
@@ -1611,6 +1728,13 @@
             if (backToCatalogBtn) backToCatalogBtn.addEventListener('click', closeProductPage);
 
             if (detailSearchInput) {
+                // Live search in the detail view too (was Enter-only).
+                detailSearchInput.addEventListener('input', () => {
+                    state.searchQuery = detailSearchInput.value;
+                    if (searchInput) searchInput.value = state.searchQuery;
+                    clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+                    updateUIAndRenderProducts();
+                });
                 detailSearchInput.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter') {
                         state.searchQuery = detailSearchInput.value;
@@ -1636,25 +1760,37 @@
             if (detailBuyBtn) {
                 detailBuyBtn.addEventListener('click', () => {
                     if (!currentDetailProduct) return;
+                    // There is no cart or checkout on this site: without a
+                    // real buyUrl the button is disabled in openProductPage
+                    // and this never fires. Never fake an order.
                     if (currentDetailProduct.buyUrl) {
                         window.open(currentDetailProduct.buyUrl, '_blank', 'noopener,noreferrer');
-                    } else {
-                        showDetailFeedback(`Added ${currentDetailProduct.code} to order`);
                     }
                 });
             }
 
             const detailPcodeBtn = document.getElementById('detailPcodeBtn');
             if (detailPcodeBtn) {
-                detailPcodeBtn.addEventListener('click', () => {
+                detailPcodeBtn.addEventListener('click', async () => {
                     if (!currentDetailProduct) return;
-                    const tempInput = document.createElement('input');
-                    tempInput.value = currentDetailProduct.code;
-                    document.body.appendChild(tempInput);
-                    tempInput.select();
-                    try { document.execCommand('copy'); } catch (err) {}
-                    document.body.removeChild(tempInput);
-                    showDetailFeedback(`Copied ${currentDetailProduct.code}`);
+                    const code = currentDetailProduct.code;
+                    let copied = false;
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            await navigator.clipboard.writeText(code);
+                            copied = true;
+                        }
+                    } catch (err) { /* fall through to legacy copy */ }
+                    if (!copied) {
+                        const tempInput = document.createElement('input');
+                        tempInput.value = code;
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+                        document.body.removeChild(tempInput);
+                    }
+                    // Only claim success when the copy actually worked.
+                    showDetailFeedback(copied ? `Copied ${code}` : `Copy didn’t work — code is ${code}`);
                 });
             }
 
@@ -1682,9 +1818,10 @@
         }
 
         function animate() {
-            requestAnimationFrame(animate);
-
+            // If WebGL failed, stop the loop entirely instead of spinning
+            // requestAnimationFrame forever doing nothing.
             if (!renderer || !scene || !camera) return;
+            requestAnimationFrame(animate);
 
             const elapsedTime = clock.getElapsedTime();
             particleMaterial.uniforms.uTime.value = elapsedTime;
@@ -1789,8 +1926,8 @@
                 const client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
 
                 const [productsRes, categoriesRes] = await Promise.all([
-                    client.from(SUPABASE_CONFIG.productsTable).select('*').order('id', { ascending: true }),
-                    client.from(SUPABASE_CONFIG.categoriesTable).select('*').order('id', { ascending: true })
+                    client.from(SUPABASE_CONFIG.productsTable).select('*').order('sort_order', { ascending: true }),
+                    client.from(SUPABASE_CONFIG.categoriesTable).select('*').eq('is_active', true).order('sort_order', { ascending: true })
                 ]);
 
                 const dbCategories = (!categoriesRes.error && Array.isArray(categoriesRes.data))
@@ -1809,6 +1946,10 @@
 
                 rebuildCategoriesFromData(PRODUCTS, dbCategories);
                 selectCategory('All', false);
+                // A deep link (?id= / ?category=) applied before the DB data
+                // arrived was reset by selectCategory('All') above — apply it
+                // again now that the data is here.
+                handleUrlParams();
             } catch (err) {
                 console.warn('Supabase sync skipped, using local catalog:', err);
                 rebuildCategoriesFromData(PRODUCTS);
@@ -1839,9 +1980,45 @@
         /* ------------------------------------------------------------------ */
 /*  URL Parameter Handling — Deep Link from Home Page                 */
 /* ------------------------------------------------------------------ */
+        // Small dismissible notice shown in the catalog (used when a deep
+        // link names a product/category that does not exist).
+        function showCatalogNotice(message) {
+            const grid = document.getElementById('productGrid');
+            if (!grid || document.getElementById('catalogNotice')) return;
+            const note = document.createElement('div');
+            note.id = 'catalogNotice';
+            note.className = 'col-span-full flex items-center justify-between gap-3 rounded-2xl bg-[#f5d77f]/25 border border-[#8a6314]/30 px-4 py-3 text-left';
+            note.innerHTML = `<span class="text-xs sm:text-sm text-[#1c1915]">${escHtml(message)}</span><button type="button" aria-label="Dismiss" class="shrink-0 w-7 h-7 rounded-full bg-[#1c1915]/10 hover:bg-[#1c1915]/20 flex items-center justify-center text-[#1c1915]">✕</button>`;
+            note.querySelector('button').addEventListener('click', () => note.remove());
+            grid.prepend(note);
+        }
+
         function handleUrlParams() {
             const params = new URLSearchParams(window.location.search);
-            const productId = params.get('id');
+            const productId = params.get('id') || params.get('product') || params.get('code');
+            const category = params.get('category');
+            if (category) {
+                // Filter the catalog by category (?category=Laptops — the
+                // target of the home marquee's category cards).
+                const checkAndSelect = () => {
+                    const known = CATEGORIES.some(c => c.id === category);
+                    if (!known) return false;
+                    selectCategory(category, true);
+                    return true;
+                };
+                if (!checkAndSelect()) {
+                    let attempts = 0;
+                    const timer = setInterval(() => {
+                        attempts += 1;
+                        if (checkAndSelect() || attempts >= 10) {
+                            clearInterval(timer);
+                            if (attempts >= 10) {
+                                showCatalogNotice(`No category named “${category}” — showing all products.`);
+                            }
+                        }
+                    }, 500);
+                }
+            }
             if (productId) {
                 // Wait for products to load, then open the product
                 const checkAndOpen = () => {
@@ -1858,7 +2035,13 @@
                     let attempts = 0;
                     const timer = setInterval(() => {
                         attempts += 1;
-                        if (checkAndOpen() || attempts >= 10) clearInterval(timer);
+                        if (checkAndOpen() || attempts >= 10) {
+                            clearInterval(timer);
+                            // Unknown ?id= used to fail silently: say so.
+                            if (attempts >= 10) {
+                                showCatalogNotice(`We couldn’t find a product for “${productId}” — showing the full catalog.`);
+                            }
+                        }
                     }, 500);
                 }
             }
@@ -1904,12 +2087,41 @@
             }
         }
 
+        /* ------------------------------------------------------------------ */
+        /*  Detail sidebar ad slot — previously no UI element existed for   */
+        /*  the 'product-detail-sidebar' slot, so it could never display.   */
+        /*  The aside is #productDetailAdSlot; a configured creative        */
+        /*  replaces the static placeholder, otherwise it stays.            */
+        /* ------------------------------------------------------------------ */
+        async function loadDetailAdSlot() {
+            const slotEl = document.getElementById('productDetailAdSlot');
+            if (!slotEl || !SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey || !window.supabase) return;
+            try {
+                const client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+                const now = new Date().toISOString();
+                const { data, error } = await client
+                    .from('ad_slots')
+                    .select('*')
+                    .eq('slot_key', 'product-detail-sidebar')
+                    .eq('is_active', true)
+                    .or(`start_at.is.null,start_at.lte.${now}`)
+                    .or(`end_at.is.null,end_at.gte.${now}`)
+                    .limit(1);
+                if (!error && Array.isArray(data) && data.length && (data[0].html_content || '').trim()) {
+                    slotEl.innerHTML = data[0].html_content;
+                }
+            } catch (err) {
+                console.warn('[catalog] detail ad slot load failed:', err);
+            }
+        }
+
         window.onload = function () {
             initThreeScene();
             setupSearchAndControls();
             hydrateFromSupabase();
             handleUrlParams();
             subscribeToProductRealtime();
+            loadDetailAdSlot();
 
             // Initialize Notifications UI
             if (typeof initNotifications === 'function') {
