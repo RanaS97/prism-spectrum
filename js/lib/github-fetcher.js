@@ -8,11 +8,15 @@
  *
  * Fallback: if GitHub is unreachable or the file is missing, returns a clear
  * "content unavailable" message so the reader modal never shows a blank screen.
+ * Fetches abort after 8s (see fetchWithTimeout) so a slow raw.githubusercontent.com
+ * can never hang a page indefinitely.
  * =============================================================================
 
 /**
  * Resolve environment config for GitHub.
  */
+import { fetchWithTimeout } from './utils.js';
+
 function _getEnv(name) {
   if (typeof process !== 'undefined' && process.env && process.env[name]) {
     return process.env[name];
@@ -60,7 +64,7 @@ export async function fetchMarkdown(contentPath) {
   }
 
   try {
-    const res = await fetch(url, { cache: 'no-cache' });
+    const res = await fetchWithTimeout(url, { cache: 'no-cache' }, 8000);
     if (!res.ok) {
       if (res.status === 404) {
         return {

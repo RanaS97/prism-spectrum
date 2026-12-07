@@ -6,6 +6,15 @@
  * Reads SUPABASE_URL and SUPABASE_ANON_KEY from environment variables set on
  * Cloudflare Pages (or from window.* globals for local dev / inline config).
  *
+ * The Supabase JS library is SELF-HOSTED (js/vendor/supabase.min.js, the
+ * official v2 UMD build), loaded as a classic script in <head> on every page
+ * before any module executes — so window.supabase is available here. It used
+ * to be imported from cdn.jsdelivr.net at module-load time; when jsdelivr
+ * hung, the whole module graph stalled and no page could load its data.
+ * If the local build is missing for any reason, getSupabaseClient() returns
+ * null and every helper falls back gracefully (empty data / honest empty
+ * states) instead of throwing.
+ *
  * Tables used by this app:
  *   - products        (home marquee + catalog grid + detail modal)
  *   - categories      (catalog filter bubbles)
@@ -14,7 +23,19 @@
  * =============================================================================
  */
 
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { fetchWithTimeout } from './utils.js';
+
+// Resolve createClient from the self-hosted UMD global (loaded in <head>).
+function _getCreateClient() {
+  if (
+    typeof window !== 'undefined' &&
+    window.supabase &&
+    typeof window.supabase.createClient === 'function'
+  ) {
+    return window.supabase.createClient;
+  }
+  return null;
+}
 
 // ---- Resolve configuration ---------------------------------------------------
 function _getEnv(name) {
@@ -61,8 +82,20 @@ export function getSupabaseClient() {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
     return null;
   }
+  const createClient = _getCreateClient();
+  if (!createClient) {
+    console.warn(
+      '[supabase] local client build (js/vendor/supabase.min.js) not loaded; using fallback data'
+    );
+    return null;
+  }
   _client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
+    // Every REST call through this client aborts after 8s instead of
+    // hanging the page forever when the API is slow or unreachable.
+    global: {
+      fetch: (url, options = {}) => fetchWithTimeout(url, options, 8000),
+    },
   });
   return _client;
 }

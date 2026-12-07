@@ -96,3 +96,38 @@ export function mergeDeep(target, source) {
   }
   return out;
 }
+
+/**
+ * fetch() with a hard timeout (default 8s). The site's pages used to hang
+ * indefinitely when a CDN or API was slow — a stalled request must never
+ * block rendering or data hydration. On timeout the promise rejects with
+ * an AbortError named 'TimeoutError' so callers can tell it apart.
+ * An already-provided caller signal is honoured as well (aborting it also
+ * aborts this request).
+ */
+export async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const callerSignal = options.signal;
+  if (callerSignal) {
+    if (callerSignal.aborted) {
+      controller.abort();
+    } else {
+      callerSignal.addEventListener('abort', () => controller.abort(), {
+        once: true,
+      });
+    }
+  }
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } catch (err) {
+    if (err && err.name === 'AbortError' && !callerSignal?.aborted) {
+      const timeoutErr = new Error(`Request timed out after ${timeoutMs}ms: ${url}`);
+      timeoutErr.name = 'TimeoutError';
+      throw timeoutErr;
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
