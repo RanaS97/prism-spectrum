@@ -9,8 +9,9 @@
  * Also exposes category-selection and product-detail helpers for the inline
  * script's orbit bubbles and product cards.
  *
- * If Supabase is not configured, hydrateFromSupabase falls back to the static
- * arrays and the page looks identical.
+ * If Supabase is not configured, the catalog stays empty and the page
+ * shows the honest "products coming soon" empty state — there is no
+ * built-in demo catalog any more.
  * =============================================================================
 
 import {

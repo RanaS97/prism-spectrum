@@ -29,7 +29,10 @@
  * 'blog-article-inline'): a static "Reserved Ad Space" placeholder inserted
  * after the middle block of the article body, swapped at runtime with the
  * real creative from Supabase when a row exists for that slot. With no row
- * the honest placeholder stays. The sidebar ad rail is untouched.
+ * the honest placeholder stays. The sidebar ad rail (slot_key
+ * 'blog-sidebar') is wired the same way: its content div carries an id
+ * and a module script fetches the slot at runtime, falling back to the
+ * honest placeholder when no row exists.
  *
  * Usage: node scripts/generate-blog-pages.mjs [--check]
  *   --check   verify the 12 pages exist and contain their title/canonical,
@@ -479,7 +482,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
   <link rel="stylesheet" href="../../css/site.css" />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <!-- Fonts (self-hosted — no more fonts.googleapis.com) -->
+  <!-- Fonts (Google Fonts, loaded non-blocking via media=print onload — not self-hosted) -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" /></noscript>
@@ -521,6 +524,8 @@ ${JSON.stringify(jsonLd, null, 2)}
     /* A real creative loaded into the mid-article ad box must not inherit
        the article-image treatment above (full-width, 520px cap, cover). */
     .mid-article-ad img { width: auto; max-width: 100%; height: auto; max-height: none; margin: 0 auto; border-radius: 0.75rem; display: block; object-fit: contain; }
+    /* Same guard for a real creative swapped into the sidebar ad rail. */
+    #blogSidebarAdContent img { max-width: 100%; height: auto; border-radius: 0.75rem; display: block; margin: 0 auto; }
     /* Image caption: an italic-only paragraph directly under an image. */
     .editorial-prose p > em:only-child {
       display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
@@ -623,14 +628,17 @@ ${insertMidArticleAd(post.bodyHtml)}
         </div>
       </article>
 
-      <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH) -->
-      <aside class="min-w-0 flex flex-col">
+      <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH).
+           id="blogSidebarAdContent" is the swap target for the real
+           'blog-sidebar' creative (see the module script at the bottom);
+           with no Supabase row the honest placeholder below stays. -->
+      <aside id="blogSidebarAd" class="min-w-0 flex flex-col">
         <div class="md:sticky md:top-20 flex-1 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 flex flex-col justify-between min-h-[340px] md:min-h-[540px]">
           <div class="flex flex-col items-center gap-1 mb-3 text-center">
             <span class="font-mono-editorial text-[8px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-[#e6decb] text-[#5e574c]">Ad · Reserved</span>
             <span class="font-mono-editorial text-[8px] text-[#8c8477]">Vertical Slot</span>
           </div>
-          <div class="flex-1 rounded-2xl bg-[#faf7f2] border border-[#e3dbcd] p-4 flex flex-col items-center justify-center text-center shadow-inner">
+          <div id="blogSidebarAdContent" class="flex-1 rounded-2xl bg-[#faf7f2] border border-[#e3dbcd] p-4 flex flex-col items-center justify-center text-center shadow-inner">
             <div class="w-10 h-10 rounded-full bg-[#153328]/10 text-[#153328] flex items-center justify-center font-serif-editorial font-bold text-lg mb-3">✦</div>
             <h4 class="font-serif-editorial text-lg font-bold text-[#161512] leading-snug mb-2">Reserved Ad Space</h4>
             <p class="text-[11px] text-[#696257] leading-relaxed mb-4">Vertical placement reserved for sponsor banners or partner promotions.</p>
@@ -692,9 +700,16 @@ ${recCards}
         <a href="/products.html" class="hover:text-amber-300 transition">Products</a>
         <a href="/blogs.html" class="hover:text-amber-300 transition">Blogs</a>
         <a href="/index.html#about" class="hover:text-amber-300 transition">About</a>
+        <a href="/index.html#about" class="hover:text-amber-300 transition">Disclosure</a>
       </nav>
       <div class="font-mono-editorial text-[11px] text-[#f1efe9]/40">&copy; 2026 Honest Tech Finds</div>
     </div>
+    <!-- Affiliate disclosure (same wording as the Disclosure modal on the home page):
+         links here may earn a small commission at no extra cost to the reader,
+         and that never decides what we recommend. -->
+    <p class="max-w-6xl mx-auto mt-6 pt-5 border-t border-white/10 text-center text-[11px] leading-relaxed text-[#f1efe9]/45">
+      Affiliate disclosure: links on this site may be affiliate links — if you buy through one, we may earn a small commission at no extra cost to you. Products are listed through established affiliate programs, and that never decides what we recommend.
+    </p>
   </footer>
 
   <script>
@@ -758,12 +773,49 @@ ${recCards}
     })();
   </script>
 
-  <!-- Mid-article ad: load the real creative from Supabase (ad_slots,
-       slot_key 'blog-article-inline'), mirroring the blogs.js sidebar
-       pattern. With no row, the honest "Reserved Ad Space" placeholder
-       above stays. The creative is swapped in only when the row exists. -->
+  <!-- Article ads: load the real creatives from Supabase (ad_slots),
+       mirroring the blogs.js sidebar pattern. Mid-article box uses slot
+       key 'blog-article-inline'; the sidebar rail uses 'blog-sidebar'.
+       With no row, the honest "Reserved Ad Space" placeholders above stay.
+       A creative is swapped in only when its row exists. -->
   <script type="module">
     import { fetchAdSlots } from '../../js/lib/api-helpers.js';
+    // Swap one ad row into a placeholder box: raw HTML creative first,
+    // otherwise an image (linked when the row carries a target URL).
+    // Returns false when there is nothing to show — caller keeps the
+    // honest placeholder.
+    function renderAdInto(box, ad) {
+      if (!box || !ad) return false;
+      if (ad.html_content && ad.html_content.trim()) {
+        box.innerHTML = ad.html_content;
+        return true;
+      }
+      if (ad.image_url) {
+        const img = document.createElement('img');
+        img.src = ad.image_url;
+        img.alt = ad.title || 'Sponsored';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.onerror = () => { img.style.display = 'none'; };
+        if (ad.target_url) {
+          const a = document.createElement('a');
+          a.href = ad.target_url;
+          a.target = '_blank';
+          a.rel = 'noopener sponsored';
+          a.appendChild(img);
+          box.innerHTML = '';
+          box.appendChild(a);
+        } else {
+          box.innerHTML = '';
+          box.appendChild(img);
+        }
+        return true;
+      }
+      return false;
+    }
+    // One direct fetchAdSlots call per slot, mirroring the original
+    // mid-article pattern (kept literal so the generator --check can
+    // verify each slot key is fetched on every article page).
     (async () => {
       const box = document.getElementById('midArticleAdContent');
       if (!box) return;
@@ -771,32 +823,21 @@ ${recCards}
         const { data } = await fetchAdSlots('blog-article-inline');
         const ad = Array.isArray(data) && data.length ? data[0] : null;
         if (!ad) return; // no row yet — keep the honest placeholder
-        if (ad.html_content && ad.html_content.trim()) {
-          box.innerHTML = ad.html_content;
-          return;
-        }
-        if (ad.image_url) {
-          const img = document.createElement('img');
-          img.src = ad.image_url;
-          img.alt = ad.title || 'Sponsored';
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          img.onerror = () => { img.style.display = 'none'; };
-          if (ad.target_url) {
-            const a = document.createElement('a');
-            a.href = ad.target_url;
-            a.target = '_blank';
-            a.rel = 'noopener sponsored';
-            a.appendChild(img);
-            box.innerHTML = '';
-            box.appendChild(a);
-          } else {
-            box.innerHTML = '';
-            box.appendChild(img);
-          }
-        }
+        renderAdInto(box, ad);
       } catch (e) {
         console.warn('[blog] mid-article ad load failed:', e);
+      }
+    })();
+    (async () => {
+      const box = document.getElementById('blogSidebarAdContent');
+      if (!box) return;
+      try {
+        const { data } = await fetchAdSlots('blog-sidebar');
+        const ad = Array.isArray(data) && data.length ? data[0] : null;
+        if (!ad) return; // no row yet — keep the honest placeholder
+        renderAdInto(box, ad);
+      } catch (e) {
+        console.warn('[blog] sidebar ad load failed:', e);
       }
     })();
   </script>
@@ -852,6 +893,9 @@ function main() {
         ['share', html.includes(encodeURIComponent(cleanUrl))],
         ['mid-article ad (exactly 1)', (html.match(/id="midArticleAd"/g) || []).length === 1],
         ['mid-article ad slot fetch', html.includes(`fetchAdSlots('blog-article-inline')`)],
+        ['sidebar ad slot fetch', html.includes(`fetchAdSlots('blog-sidebar')`)],
+        ['sidebar ad content id', html.includes('id="blogSidebarAdContent"')],
+        ['affiliate disclosure', html.includes('Affiliate disclosure: links on this site may be affiliate links')],
       ];
       for (const [name, passed] of checks) {
         if (!passed) { console.error(`FAIL ${post.slug}: ${name}`); ok = false; }

@@ -23,12 +23,12 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Honest Tech Finds" />
   <meta name="theme-color" content="#0b120e" />
-  <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/products.html" />
+  <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/product/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Honest Tech Finds" />
   <meta property="og:title" content="Product Not Listed Yet | Honest Tech Finds" />
   <meta property="og:description" content="This product isn't listed yet — our first honest picks are coming soon. Browse the full catalog at Honest Tech Finds." />
-  <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/products.html" />
+  <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/product/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Product Not Listed Yet | Honest Tech Finds" />
@@ -58,7 +58,7 @@
   </script>
     <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
     <link rel="stylesheet" href="../css/site.css" />
-    <!-- Google Fonts (self-hosted — no more fonts.googleapis.com) -->
+    <!-- Google Fonts, loaded non-blocking via media=print onload — not self-hosted -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" /></noscript>
@@ -272,9 +272,9 @@
                                 </span>
                             </div>
 
-                            <h1 id="detailProductName" class="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#181512] leading-tight mb-3">
+                            <h2 id="detailProductName" class="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#181512] leading-tight mb-3">
                                 Product Name
-                            </h1>
+                            </h2>
 
                             <p id="detailProductDesc" class="text-sm sm:text-base text-[#3b362f] leading-relaxed">
                                 Full product overview and technical architecture details.
@@ -385,12 +385,14 @@
         <div class="text-center sm:text-left">
           <div class="font-mono-editorial text-xs uppercase tracking-[0.22em] text-[#f5d77f] font-semibold mb-1">Honest Tech Finds</div>
           <p class="text-xs text-[#f5f1e8]/60">Honest Tech Finds — Better Tech Choices. Minus the Noise.</p>
+          <p class="text-[11px] leading-relaxed text-[#f5f1e8]/55 mt-2 max-w-sm">Affiliate disclosure: links on Honest Tech Finds may be affiliate links — if you buy through one, we may earn a small commission at no extra cost to you. That never decides what we recommend.</p>
         </div>
         <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono-editorial text-xs uppercase tracking-[0.12em]">
           <a href="../index.html" class="hover:text-[#f5d77f] transition">Home</a>
           <a href="../products.html" class="hover:text-[#f5d77f] transition">Products</a>
           <a href="../blogs.html" class="hover:text-[#f5d77f] transition">Blogs</a>
           <a href="../index.html#about" class="hover:text-[#f5d77f] transition">About</a>
+          <a href="../index.html#about" class="hover:text-[#f5d77f] transition">Disclosure</a>
         </nav>
         <div class="font-mono-editorial text-[11px] text-[#f5f1e8]/45">&copy; 2026 Honest Tech Finds</div>
       </div>
@@ -453,7 +455,7 @@
 
             var cleanUrl = code
                 ? SITE + '/product/?code=' + encodeURIComponent(code)
-                : SITE + '/products.html';
+                : SITE + '/product/';
 
             // Point canonical / OG at the detail URL up front; a real product
             // upgrades title + description below via PrismSeo.productSeo().
@@ -499,7 +501,7 @@
                     name: row.name || row.title || ('Product #' + (index + 1)),
                     category: (row.category || row.category_name || 'General').trim(),
                     price: Number(row.price ?? 0),
-                    code: (row.code || row.pcode || row.product_code || ('PRD-' + (1001 + index))).trim(),
+                    code: (row.code || row.pcode || row.product_code || ('ITEM-' + (row.id ?? index + 1))).trim(),
                     image: row.image_url || row.image || ('https://placehold.co/700x700/12141c/d4af37?text=' + encodeURIComponent(row.code || 'ITEM')),
                     galleryImages: Array.isArray(row.gallery_images) ? row.gallery_images : null,
                     description: row.description || row.details || '',
@@ -814,6 +816,51 @@
             bindActions();
             loadProduct();
         })();
+    </script>
+
+    <!-- Product detail sidebar ad: load the real creative from Supabase
+         (ad_slots, slot_key 'product-detail-sidebar'), mirroring the
+         blog-article-inline pattern. The aside #productDetailAdSlot is on
+         this visible page — the products.html overlay loader could never
+         reach it. With no row (or no creative) the honest "Reserved Ad
+         Space" placeholder above stays. -->
+    <script type="module">
+      import { fetchAdSlots } from '../js/lib/api-helpers.js';
+      (async () => {
+        const box = document.getElementById('productDetailAdSlot');
+        if (!box) return;
+        try {
+          const { data } = await fetchAdSlots('product-detail-sidebar');
+          const ad = Array.isArray(data) && data.length ? data[0] : null;
+          if (!ad) return; // no row yet — keep the honest placeholder
+          if (ad.html_content && ad.html_content.trim()) {
+            box.innerHTML = ad.html_content;
+            return;
+          }
+          if (ad.image_url) {
+            const img = document.createElement('img');
+            img.src = ad.image_url;
+            img.alt = ad.title || 'Sponsored';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.onerror = () => { img.style.display = 'none'; };
+            if (ad.target_url) {
+              const a = document.createElement('a');
+              a.href = ad.target_url;
+              a.target = '_blank';
+              a.rel = 'noopener sponsored';
+              a.appendChild(img);
+              box.innerHTML = '';
+              box.appendChild(a);
+            } else {
+              box.innerHTML = '';
+              box.appendChild(img);
+            }
+          }
+        } catch (e) {
+          console.warn('[product] detail ad load failed:', e);
+        }
+      })();
     </script>
 </body>
 </html>

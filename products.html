@@ -23,12 +23,12 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Honest Tech Finds" />
   <meta name="theme-color" content="#0b120e" />
-  <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/products.html" />
+  <link rel="canonical" href="https://prism-spectrum-1wd.pages.dev/products" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Honest Tech Finds" />
   <meta property="og:title" content="Tech Products, Honest Reviews & Reel Codes | Honest Tech Finds" />
   <meta property="og:description" content="Browse honest tech products by category, or search by name or reel code (PCODE). Every product shows its reel, price and full specs." />
-  <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/products.html" />
+  <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/products" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tech Products, Honest Reviews & Reel Codes | Honest Tech Finds" />
@@ -59,7 +59,7 @@
   </script>
     <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
     <link rel="stylesheet" href="css/site.css" />
-    <!-- Google Fonts (self-hosted — no more fonts.googleapis.com) -->
+    <!-- Google Fonts, loaded non-blocking via media=print onload — not self-hosted -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" /></noscript>
@@ -483,12 +483,14 @@
         <div class="text-center sm:text-left">
           <div class="font-mono-editorial text-xs uppercase tracking-[0.22em] text-[#f5d77f] font-semibold mb-1">Honest Tech Finds</div>
           <p class="text-xs text-[#f5f1e8]/60">Honest Tech Finds — Better Tech Choices. Minus the Noise.</p>
+          <p class="text-[11px] leading-relaxed text-[#f5f1e8]/55 mt-2 max-w-sm">Affiliate disclosure: links on Honest Tech Finds may be affiliate links — if you buy through one, we may earn a small commission at no extra cost to you. That never decides what we recommend.</p>
         </div>
         <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono-editorial text-xs uppercase tracking-[0.12em]">
           <a href="index.html" class="hover:text-[#f5d77f] transition">Home</a>
           <a href="products.html" class="hover:text-[#f5d77f] transition">Products</a>
           <a href="blogs.html" class="hover:text-[#f5d77f] transition">Blogs</a>
           <a href="index.html#about" class="hover:text-[#f5d77f] transition">About</a>
+          <a href="index.html#about" class="hover:text-[#f5d77f] transition">Disclosure</a>
         </nav>
         <div class="font-mono-editorial text-[11px] text-[#f5f1e8]/45">&copy; 2026 Honest Tech Finds</div>
       </div>
@@ -598,9 +600,9 @@
                                 </span>
                             </div>
 
-                            <h1 id="detailProductName" class="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#181512] leading-tight mb-3">
+                            <h2 id="detailProductName" class="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#181512] leading-tight mb-3">
                                 Product Name
-                            </h1>
+                            </h2>
 
                             <p id="detailProductDesc" class="text-sm sm:text-base text-[#3b362f] leading-relaxed">
                                 Full product overview and technical architecture details.
@@ -924,153 +926,11 @@
         ];
         window.__CAT_CATEGORIES_REF = CATEGORIES;
 
-        // Curated 18-product catalog with Clean High-Resolution Photography, Name, Price & Product Code
-        const PRODUCTS = window.__CATALOG_PRODUCTS__ || [
-            {
-                id: 1,
-                name: 'AetherCore Smart HUD Visor',
-                category: 'Wearables',
-                price: 349.00,
-                code: 'PRD-1001',
-                image: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 2,
-                name: 'Solstice Zero-Trust Firewall Suite',
-                category: 'Networking & Wi-Fi',
-                price: 179.00,
-                code: 'PRD-1002',
-                image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 3,
-                name: 'Vortex Autonomous Threat Sentinel',
-                category: 'Gaming',
-                price: 289.00,
-                code: 'PRD-1003',
-                image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 4,
-                name: 'Nebula Quantum Encrypted Storage',
-                category: 'Storage & Memory',
-                price: 159.00,
-                code: 'PRD-1004',
-                image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 5,
-                name: 'Monolith Mesh VPN Hardware Gateway',
-                category: 'Networking & Wi-Fi',
-                price: 225.00,
-                code: 'PRD-1005',
-                image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 6,
-                name: 'Obsidian Pro Packet Analyzer',
-                category: 'Computer Accessories',
-                price: 240.00,
-                code: 'PRD-1006',
-                image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 7,
-                name: 'Quantum Hardware Key Titan',
-                category: 'Computer Accessories',
-                price: 89.00,
-                code: 'PRD-1007',
-                image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 8,
-                name: 'Lumina Biometric Edge Terminal',
-                category: 'Smart Home',
-                price: 315.00,
-                code: 'PRD-1008',
-                image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 9,
-                name: 'Chrono-Mesh Deepfake Guard Engine',
-                category: 'Gaming',
-                price: 199.00,
-                code: 'PRD-1009',
-                image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 10,
-                name: 'Pulse Zero-Knowledge Cold Archive',
-                category: 'Storage & Memory',
-                price: 219.00,
-                code: 'PRD-1010',
-                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 11,
-                name: 'Helios DDoS Edge Mitigation Node',
-                category: 'Networking & Wi-Fi',
-                price: 279.00,
-                code: 'PRD-1011',
-                image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 12,
-                name: 'Halo Cognitive Anomaly Sandbox',
-                category: 'Computer Accessories',
-                price: 164.00,
-                code: 'PRD-1012',
-                image: 'https://images.unsplash.com/photo-1507146153580-69a1fe6d8aa1?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 13,
-                name: 'Eclipse Endpoint Shield Pro',
-                category: 'Networking & Wi-Fi',
-                price: 148.00,
-                code: 'PRD-1013',
-                image: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 14,
-                name: 'Kevlar Air-Gapped Data Diode',
-                category: 'Computer Accessories',
-                price: 390.00,
-                code: 'PRD-1014',
-                image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 15,
-                name: 'Spectra Predictive Intrusion Core',
-                category: 'Gaming',
-                price: 299.00,
-                code: 'PRD-1015',
-                image: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 16,
-                name: 'Hyperion Distributed Shard Vault',
-                category: 'Storage & Memory',
-                price: 134.00,
-                code: 'PRD-1016',
-                image: 'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 17,
-                name: 'Tactile Stealth DNS Router Appliance',
-                category: 'Networking & Wi-Fi',
-                price: 265.00,
-                code: 'PRD-1017',
-                image: 'https://images.unsplash.com/photo-1520869562399-e772f042f422?auto=format&fit=crop&w=700&q=85'
-            },
-            {
-                id: 18,
-                name: 'Titanium Pro Vector Indexer',
-                category: 'Computer Accessories',
-                price: 188.00,
-                code: 'PRD-1018',
-                image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=700&q=85'
-            }
-        ];
+        // No built-in demo catalog: the catalog comes only from Supabase.
+        // An empty array means a Supabase failure (or zero rows) renders
+        // the honest "products coming soon" empty state — never invented
+        // products with invented names and prices.
+        const PRODUCTS = window.__CATALOG_PRODUCTS__ || [];
         window.__CAT_PRODUCTS_REF = PRODUCTS;
 
         // Application Filter State (built-in unified name & product code search)
@@ -1874,7 +1734,7 @@
                 name: row.name || row.title || `Product #${index + 1}`,
                 category: (row.category || row.category_name || 'General').trim(),
                 price: Number(row.price ?? 0),
-                code: (row.code || row.pcode || row.product_code || `PRD-${1001 + index}`).trim(),
+                code: (row.code || row.pcode || row.product_code || `ITEM-${row.id ?? index + 1}`).trim(),
                 image: row.image_url || row.image || `https://placehold.co/700x700/12141c/d4af37?text=${encodeURIComponent(row.code || 'ITEM')}`,
                 galleryImages: Array.isArray(row.gallery_images) ? row.gallery_images : null,
                 description: row.description || row.details || '',
@@ -1922,7 +1782,8 @@
 
         async function hydrateFromSupabase() {
             if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey || !window.supabase) {
-                // Keep built-in fallback catalog & categories active until Supabase keys are supplied
+                // No Supabase config: there is no local catalog any more —
+                // the empty PRODUCTS array renders the honest empty state.
                 rebuildCategoriesFromData(PRODUCTS);
                 updateUIAndRenderProducts();
                 return;
@@ -1943,8 +1804,7 @@
                 if (!productsRes.error && Array.isArray(productsRes.data)) {
                     // Supabase answered: trust it completely. Zero rows means
                     // the catalog is genuinely empty — show the honest empty
-                    // state instead of the built-in demo catalog. The demo
-                    // catalog is only for when Supabase is not configured.
+                    // state. There is no demo catalog any more.
                     const normalized = productsRes.data.map((row, idx) => normalizeSupabaseProduct(row, idx));
                     PRODUCTS.length = 0;
                     PRODUCTS.push(...normalized);
@@ -1957,7 +1817,7 @@
                 // again now that the data is here.
                 handleUrlParams();
             } catch (err) {
-                console.warn('Supabase sync skipped, using local catalog:', err);
+                console.warn('Supabase sync failed; showing the honest empty state:', err);
                 rebuildCategoriesFromData(PRODUCTS);
                 updateUIAndRenderProducts();
             }
