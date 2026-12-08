@@ -18,6 +18,7 @@
   <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blog/usb-c-cable-mess/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1585298723682-7115561c51b7?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
   <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-08" />
   <meta property="article:section" content="Technology" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="USB-C Finally Won. So Why Is Your Cable Drawer Still a Mess? | Honest Tech Finds Blog" />
@@ -41,7 +42,7 @@
     "url": "https://prism-spectrum-1wd.pages.dev"
   },
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-08",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://prism-spectrum-1wd.pages.dev/blog/usb-c-cable-mess/"
@@ -49,6 +50,97 @@
   "articleSection": "Technology",
   "inLanguage": "en",
   "url": "https://prism-spectrum-1wd.pages.dev/blog/usb-c-cable-mess/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are all USB-C cables the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. USB-C is a plug shape, not a standard, so identical-looking cables can do very different things. One may charge a laptop at 100 watts and carry a 4K display signal, while another charges a phone slowly and moves data at USB 2.0 speeds. The capabilities depend on the wires and chips inside, not the plug's shape."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I tell if a USB-C cable is fast?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the wattage and data speed on the listing, and look for a certification logo. Plug it into a laptop and check the charging wattage in the battery settings: if the laptop expects 65W and reports 15W, the cable is slow. Copy a file to an external drive — a USB 2.0 cable crawls at around 30 megabytes per second."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What wattage USB-C cable do I need for a laptop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most laptops, 60W is enough, 100W covers nearly everything, and 240W is the new ceiling. Buy a certified cable rated for at least the wattage your laptop and charger support — a cable rated below them becomes the bottleneck and your laptop charges slowly without warning you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does USB-C carry video to a monitor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some cables do, and some never will. A cable needs DisplayPort alternate mode to carry a monitor signal, and a charging-only cable will never do it. USB4 and Thunderbolt cables carry video, while cheaper cables often carry power only, so check the listing before assuming a cable will run your display."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prism-spectrum-1wd.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blogs",
+      "item": "https://prism-spectrum-1wd.pages.dev/blogs.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "USB-C Finally Won. So Why Is Your Cable Drawer Still a Mess?",
+      "item": "https://prism-spectrum-1wd.pages.dev/blog/usb-c-cable-mess/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "USB-C Finally Won. So Why Is Your Cable Drawer Still a Mess?",
+  "description": "USB-C is one shape, not one standard. Which wattage and speed labels matter, what the EU law did not fix, and the three cables you actually need.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "The labels that actually help",
+      "text": "For charging, look for the wattage: 60W is enough for most laptops, 100W covers nearly everything, and 240W is the new ceiling. For video, a cable needs DisplayPort alternate mode; a charging-only cable will never carry a monitor signal."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "How to test a cable you already own",
+      "text": "Plug the cable into your laptop and check the charging wattage in the battery settings: if it expects 65W and reports 15W, that cable is a slow one. Copy a large file to an external drive — a USB 2.0 cable crawls at around 30 megabytes per second, while a 10 gigabit cable is several times faster."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "The honest buying guide",
+      "text": "You need three cables, not thirty: one short, certified USB4 cable for your desk, one long 100W braided cable for the couch or bed, and one small cable that lives in your bag. Buy them from a brand you recognize, check the wattage and speed on the listing, and throw away the unmarked cables that came free with something in 2019."
+    }
+  ]
 }
   </script>
   <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
@@ -124,6 +216,22 @@
     }
     .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
     .editorial-prose pre code { background: transparent; padding: 0; }
+    /* GFM comparison tables — flat like the rest of the reader: no outer
+       border, no shadow, no background; hairline row separators only.
+       (css/site.css has no prose table rules — Tailwind's reset only sets
+       border-collapse — so these live here with the other prose rules.) */
+    .editorial-prose .md-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .editorial-prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .editorial-prose th {
+      text-align: left; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; padding: 0.5rem 0.75rem 0.5rem 0;
+      border-bottom: 2px solid #153328; white-space: nowrap;
+    }
+    .editorial-prose td {
+      padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid #e6dfd3;
+      vertical-align: top; color: #262420;
+    }
+    .editorial-prose th:last-child, .editorial-prose td:last-child { padding-right: 0; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #f3eee6; }
     ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
@@ -154,6 +262,7 @@
         <span id="bookmarkIcon">☆</span>
         <span id="bookmarkLabel">Save</span>
       </button>
+      <a href="/saved.html" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">Saved</a>
       <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
         Share
       </button>
@@ -189,28 +298,34 @@
             <span class="text-[#7a7368] font-normal">·</span>
             <span class="text-[#7a7368] font-normal">DECEMBER 07, 2026</span>
             <span class="text-[#7a7368] font-normal">·</span>
-            <span class="text-[#7a7368] font-normal">6 min read</span>
+            <span class="text-[#7a7368] font-normal">7 min read</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">USB-C FINALLY WON. SO WHY IS YOUR CABLE DRAWER STILL A MESS?</h1>
           <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">CABLES &amp; PORTS</p>
+
+          <div id="shortAnswer" class="short-answer mt-5 rounded-2xl bg-[#f0ebe1] px-4 py-3.5 sm:px-5">
+            <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-1.5">The short answer</div>
+            <p class="text-[15px] leading-relaxed text-[#262420] m-0">USB-C is only a plug shape, not a promise. Identical-looking cables can charge at different wattages, move data at speeds from 480 Mbps to 80 Gbps, and may or may not carry video. Check the wattage, speed, and certification on the listing before you buy.</p>
+          </div>
         </div>
 
         <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
-<p>After a decade of promises, USB-C has won. Your phone, your laptop, your headphones, and your tablet all use the same oval port. The European Union made it the law. The drawer full of different chargers is finally supposed to be history. So why does plugging in a cable still feel like a gamble?</p>
+<p>After a decade of promises, USB-C has won: your phone, laptop, headphones, and tablet all use the same oval port, and the European Union made it the law. The drawer full of different chargers is supposed to be history. So why does plugging in a cable still feel like a gamble?</p>
 <h2>One plug, many different cables</h2>
-<p>The problem is that USB-C is a shape, not a standard. Two cables can look identical and do completely different things. One charges your laptop at 100 watts and carries a 4K display signal. Another charges your phone slowly and transfers data at speeds from 2008. A third does nothing but charge, and slowly at that. The plug fits everywhere. The capabilities do not follow.</p>
-<p>This happened because USB-C was designed to be everything at once: a charging port, a data port, a video port, and an audio port, with optional features manufacturers can include or skip. The USB-IF, the group behind the standard, tried to fix the confusion with logos — little printed marks showing speed and power — but most cables have no logo at all, and nobody reads the ones that do.</p>
+<p>USB-C is a shape, not a standard. Two cables can look identical and do completely different things: one charges your laptop at 100 watts and carries a 4K display signal, another charges your phone slowly and transfers data at speeds from 2008, and a third does nothing but charge — slowly. The plug fits everywhere; the capabilities don&#39;t follow.</p>
+<p>USB-C was designed to be everything at once — charging, data, video, and audio — with optional features manufacturers can include or skip. The USB-IF, the group behind the standard, tried to fix the confusion with logos showing speed and power, but most cables have no logo at all, and nobody reads the ones that do.</p>
 <h2>A brief history: from cable chaos to one port</h2>
-<p>It is worth remembering how bad things were before. In the 2000s, every phone had its own charger: Nokia&#39;s thin pin, Samsung&#39;s wide plug, Sony Ericsson&#39;s odd connector, and a dozen others. Micro-USB helped, but it was fragile, one-way, and slow. The first USB-C cables arrived in 2015, and the pitch was simple: one reversible connector for everything, from phones to laptops to monitors.</p>
-<p>Adoption took nearly a decade, and it took a law to finish the job. Android switched quickly, laptops followed, and Apple held out with Lightning until the EU&#39;s common-charger rule forced the iPhone 15, in 2023, to adopt USB-C. By the end of 2024 every new phone sold in the EU had to use it, with laptops following in 2026. The port war is over; the cable war is still being fought.</p>
+<p>Before USB-C, every phone had its own charger: Nokia&#39;s thin pin, Samsung&#39;s wide plug, Sony Ericsson&#39;s odd connector, and a dozen others. Micro-USB helped, but it was fragile, one-way, and slow. The first USB-C cables arrived in 2015 with a simple pitch: one reversible connector for everything.</p>
+<p>Adoption took nearly a decade, and a law to finish the job. Android switched quickly, laptops followed, and Apple held out with Lightning until the EU&#39;s common-charger rule forced the iPhone 15, in 2023, to adopt USB-C. By the end of 2024 every new phone sold in the EU had to use it, with laptops following in 2026.</p>
 <p><img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A desk with a laptop, monitor, phone, tablet and earbuds" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
-<p><em>Photo: a desk full of devices that all charge over USB-C — the one-port dream, finally real.</em></p>
+<p><em>Photo: devices that all charge over USB-C — the one-port dream, finally real.</em></p>
 <h2>The alphabet soup: USB 3.2, USB4, and Thunderbolt</h2>
-<p>If the cables are confusing, the names are worse. The USB-IF has renamed its speeds so many times that even professionals lose track. Here is the short version that actually matters: USB 2.0 moves data at 480 megabits per second, which is the speed of most cheap cables and most charging cables. USB 3.2 Gen 1 runs at 5 gigabits per second, Gen 2 at 10, and Gen 2x2 at 20 — but a cable has to be built with the right wires inside to reach any of them, and most are not.</p>
-<p>USB4 is the current full-fat standard: 40 gigabits per second, video output, and laptop charging in one cable. Thunderbolt 3 and 4, Intel&#39;s premium version, also run at 40 gigabits per second with stricter guarantees — every Thunderbolt cable must do video and fast data, which is why they cost more. Thunderbolt 5 doubles that to 80. A cable labelled USB4 or Thunderbolt is the top of the range; one labelled nothing at all is the bottom.</p>
-<p><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A close-up of a circuit board" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
-<p><em>Photo: a close-up of a circuit board — the chips inside the cable decide what it can actually do.</em></p>
+<p>The names are worse than the cables. USB 2.0 moves data at 480 megabits per second, the speed of most cheap and charging cables. USB 3.2 Gen 1 runs at 5 gigabits per second, Gen 2 at 10, and Gen 2x2 at 20 — but a cable needs the right wires inside to reach any of them, and most don&#39;t have them.</p>
+<p>USB4 is the current full-fat standard: 40 gigabits per second, video output, and laptop charging in one cable. Thunderbolt 3 and 4, Intel&#39;s premium version, also run at 40 gigabits per second with stricter guarantees — every Thunderbolt cable must do video and fast data. Thunderbolt 5 doubles that to 80. A cable labelled USB4 or Thunderbolt is the top of the range; one labelled nothing at all is the bottom.</p>
+<h2>USB-C cable types at a glance</h2>
+<div class="md-table-wrap"><table><thead><tr><th>Cable type</th><th>Data speed</th><th>Video to a monitor</th><th>What it&#39;s good for</th></tr></thead><tbody><tr><td>Charging-only cable</td><td>480 Mbps (USB 2.0)</td><td>No</td><td>Slow phone charging</td></tr><tr><td>USB 3.2 Gen 1</td><td>5 Gbps</td><td>Yes, with DisplayPort alt mode</td><td>Everyday transfers</td></tr><tr><td>USB 3.2 Gen 2</td><td>10 Gbps</td><td>Yes, with DisplayPort alt mode</td><td>External drives</td></tr><tr><td>USB 3.2 Gen 2x2</td><td>20 Gbps</td><td>Yes, with DisplayPort alt mode</td><td>Fast external storage</td></tr><tr><td>USB4</td><td>40 Gbps</td><td>Yes</td><td>Desk cable: charge, data, display</td></tr><tr><td>Thunderbolt 3 / 4</td><td>40 Gbps</td><td>Yes, guaranteed</td><td>Docks and fast drives</td></tr><tr><td>Thunderbolt 5</td><td>80 Gbps</td><td>Yes, guaranteed</td><td>Fastest docks</td></tr></tbody></table></div>
 <h2>The labels that actually help</h2>
+<p>For charging, look for the wattage: 60W is enough for most laptops, 100W covers nearly everything, and 240W is the new ceiling. For video, a cable needs DisplayPort alternate mode; a charging-only cable will never carry a monitor signal.</p>
 
           <div id="midArticleAd" class="mid-article-ad my-8 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 sm:p-5" role="complementary" aria-label="Advertisement">
             <div class="flex items-center justify-center gap-2 mb-3">
@@ -224,21 +339,42 @@
             </div>
             <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
           </div>
-<p>There are only a few numbers worth knowing. For charging, look for the wattage: 60W is enough for most laptops, 100W covers nearly everything, and 240W is the new ceiling for the hungriest machines. For data, USB 3.2 Gen 2 means 10 gigabits per second, and USB4 means 40 — the difference matters if you move large video files or use an external drive. For video, a cable needs to support DisplayPort alternate mode; a charging-only cable will never carry a monitor signal, no matter how expensive it looks.</p>
-<p>A good rule for the drawer: buy cables that are certified. A certified USB4 cable costs more than a mystery cable from a marketplace listing, but it does everything it claims to, and it will not quietly throttle your laptop to a trickle charge.</p>
+<p><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A close-up of a circuit board" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
+<p><em>Photo: a circuit board — the chips inside the cable decide what it can do.</em></p>
 <h2>How to test a cable you already own</h2>
-<p>You do not need to throw everything away — you need to know what you have. Plug the cable into your laptop and check the charging wattage in the battery settings: if it expects 65W and reports 15W, that cable is a slow one. Next, copy a large file to an external drive; a USB 2.0 cable will crawl at around 30 megabytes per second, while a 10 gigabit cable will be several times faster. For video, just try it: a cable that supports DisplayPort alternate mode will light up your monitor immediately, and one that does not will do nothing at all.</p>
+<p>Plug the cable into your laptop and check the charging wattage in the battery settings: if it expects 65W and reports 15W, that cable is a slow one. Copy a large file to an external drive — a USB 2.0 cable crawls at around 30 megabytes per second, while a 10 gigabit cable is several times faster.</p>
 <h2>What the EU law did and did not fix</h2>
-<p>The EU&#39;s common-charger rule forced every new phone and laptop sold in Europe to use USB-C, which is why Apple finally switched the iPhone. That fixed the port. It did not fix the cable. Manufacturers still ship slow cables in the box with fast devices, and the law says nothing about how clearly a cable must declare what it can do.</p>
-<p>The law&#39;s scope is also narrower than the headlines suggested. It covers phones, tablets, cameras, headphones, and eventually laptops — but not every gadget, and not the rest of the world, even if manufacturers now mostly ship one version globally for simplicity.</p>
-<p>The result is a strange victory: one port for everything, and a drawer where you still have to remember which cable is the good one. Label them. A strip of tape and a marker — &quot;100W + video&quot;, &quot;phone only&quot; — saves more frustration than any new purchase.</p>
+<p>The EU&#39;s common-charger rule forced every new phone and laptop sold in Europe to use USB-C, which is why Apple finally switched the iPhone. That fixed the port, not the cable: manufacturers still ship slow cables with fast devices.</p>
+<p>The law&#39;s scope is narrower than the headlines suggested: phones, tablets, cameras, headphones, and eventually laptops — but not every gadget, and not the rest of the world. The result is a strange victory: one port for everything, and a drawer where you still have to remember which cable is the good one. Label them — a strip of tape and a marker (&quot;100W + video&quot;, &quot;phone only&quot;) saves more frustration than any new purchase.</p>
 <p><img src="https://images.unsplash.com/photo-1601524909162-ae8725290836?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A laptop connected to an external monitor with a phone beside it" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
-<p><em>Photo: a laptop driving an external monitor with a phone beside it — one good cable can run this whole desk.</em></p>
+<p><em>Photo: a laptop driving a monitor, phone beside it — one good cable runs this whole desk.</em></p>
 <h2>The honest buying guide</h2>
-<p>You need three cables, not thirty. One short, certified USB4 cable for your desk — it charges, transfers, and drives a display. One long 100W braided cable for the couch or bed. One small cable that lives in your bag. Buy them from a brand you recognize, check the wattage and speed on the listing, and throw away the unmarked cables that came free with something in 2019.</p>
-<p>When you are shopping, read the listing the way you would read a spec sheet, not an advertisement. Look for the words &quot;certified&quot;, the wattage number, and the data speed — and be suspicious of any listing that mentions neither. A cable that costs a little more and tells you exactly what it does is cheaper than a bargain cable that silently charges your laptop at a tenth of its normal speed for a year.</p>
-<p>USB-C won the war. The mess in the drawer is the peace treaty, and it is still being negotiated, one label at a time.</p>
+<p>You need three cables, not thirty: one short, certified USB4 cable for your desk, one long 100W braided cable for the couch or bed, and one small cable that lives in your bag. Buy them from a brand you recognize, check the wattage and speed on the listing, and throw away the unmarked cables that came free with something in 2019.</p>
+<p>When you&#39;re shopping, read the listing like a spec sheet, not an advertisement: look for &quot;certified&quot;, the wattage number, and the data speed, and be suspicious of any listing that mentions neither. A cable that costs a little more and tells you exactly what it does beats a bargain cable that silently charges your laptop at a tenth of its normal speed for a year. A slow cable can also quietly wear down your phone — see our <a href="/blog/phone-battery-health-guide/">phone battery health guide</a> — and if your laptop does the heavy lifting, see <a href="/blog/laptop-npu-explained/">how the NPU in modern laptops works</a> or browse the <a href="/category/computer-accessories/">computer accessories hub</a>.</p>
+<p>USB-C won the war. The mess in the drawer is the peace treaty, still being negotiated one label at a time.</p>
         </div>
+
+        <section id="faq" class="faq-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Frequently asked questions</h2>
+            <h3>Are all USB-C cables the same?</h3>
+            <p>No. USB-C is a plug shape, not a standard, so identical-looking cables can do very different things. One may charge a laptop at 100 watts and carry a 4K display signal, while another charges a phone slowly and moves data at USB 2.0 speeds. The capabilities depend on the wires and chips inside, not the plug&#39;s shape.</p>
+            <h3>How can I tell if a USB-C cable is fast?</h3>
+            <p>Check the wattage and data speed on the listing, and look for a certification logo. Plug it into a laptop and check the charging wattage in the battery settings: if the laptop expects 65W and reports 15W, the cable is slow. Copy a file to an external drive — a USB 2.0 cable crawls at around 30 megabytes per second.</p>
+            <h3>What wattage USB-C cable do I need for a laptop?</h3>
+            <p>For most laptops, 60W is enough, 100W covers nearly everything, and 240W is the new ceiling. Buy a certified cable rated for at least the wattage your laptop and charger support — a cable rated below them becomes the bottleneck and your laptop charges slowly without warning you.</p>
+            <h3>Does USB-C carry video to a monitor?</h3>
+            <p>Some cables do, and some never will. A cable needs DisplayPort alternate mode to carry a monitor signal, and a charging-only cable will never do it. USB4 and Thunderbolt cables carry video, while cheaper cables often carry power only, so check the listing before assuming a cable will run your display.</p>
+        </section>
+
+        <section id="sources" class="sources-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Sources &amp; further reading</h2>
+          <ul>
+            <li><a href="https://digital-strategy.ec.europa.eu/en/policies/common-charger" target="_blank" rel="noopener">Common charger — European Commission</a></li>
+            <li><a href="https://www.usb.org/" target="_blank" rel="noopener">USB Implementers Forum (USB-IF)</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/USB-C" target="_blank" rel="noopener">USB-C — Wikipedia</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/USB4" target="_blank" rel="noopener">USB4 — Wikipedia</a></li>
+          </ul>
+        </section>
       </article>
 
       <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH).
@@ -273,15 +409,15 @@
 
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">01</span>
-                <span>After a decade of promises, USB-C has won.</span>
+                <span>After a decade of promises, USB-C has won: your phone, laptop, headphones, and tablet all use the same oval port, and the European Union made it the law.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">02</span>
-                <span>The problem is that USB-C is a shape, not a standard.</span>
+                <span>USB-C is a shape, not a standard.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">03</span>
-                <span>This happened because USB-C was designed to be everything at once: a charging port, a data port, a video port, and an audio port, with optional features manufacturers can include or skip.</span>
+                <span>USB-C was designed to be everything at once — charging, data, video, and audio — with optional features manufacturers can include or skip.</span>
               </li>
           </ul>
         </div>

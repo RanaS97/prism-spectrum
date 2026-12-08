@@ -4,6 +4,10 @@
 
 Honest Tech Finds is a 3D storefront and editorial site. Blog posts cover trending tech, AI and hidden stories of the internet. Product listings are coming soon — the catalog is currently empty and the site says so honestly instead of showing placeholder products.
 
+## Full text
+
+- [llms-full.txt](https://prism-spectrum-1wd.pages.dev/llms-full.txt): the complete text of all 12 articles below, plus key site facts (what the site is, the 14 categories, the honest affiliate model). Regenerated whenever posts change.
+
 ## Pages
 
 - [Home](https://prism-spectrum-1wd.pages.dev/): 3D prism hero, trending products marquee (coming soon) and trending blog helix.
@@ -17,6 +21,8 @@ Honest Tech Finds is a 3D storefront and editorial site. Blog posts cover trendi
 - Product pictures use image links (image_url) and reels use video links (reel_url) stored in the database.
 
 ## Blog posts
+
+All 12 articles were refreshed and humanised on 2026-12-08 (short answers, FAQs, sources, comparison tables); the full text is in [llms-full.txt](https://prism-spectrum-1wd.pages.dev/llms-full.txt).
 
 - [The AI Gadget Hangover](https://prism-spectrum-1wd.pages.dev/blog/ai-gadget-hangover/) (Trending) — posts/ai-gadget-hangover.mdx
 - [Your Next Laptop Has an NPU](https://prism-spectrum-1wd.pages.dev/blog/laptop-npu-explained/) (AI & Future) — posts/laptop-npu-explained.mdx

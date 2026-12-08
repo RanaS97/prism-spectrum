@@ -18,6 +18,7 @@
   <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blog/who-invented-the-like-button/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
   <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-08" />
   <meta property="article:section" content="Hidden Stories of Internet" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Who Actually Invented the Like Button? | Honest Tech Finds Blog" />
@@ -41,7 +42,7 @@
     "url": "https://prism-spectrum-1wd.pages.dev"
   },
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-08",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://prism-spectrum-1wd.pages.dev/blog/who-invented-the-like-button/"
@@ -49,6 +50,72 @@
   "articleSection": "Hidden Stories of Internet",
   "inLanguage": "en",
   "url": "https://prism-spectrum-1wd.pages.dev/blog/who-invented-the-like-button/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who invented the like button?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No one person did. Vimeo shipped a like button in 2005, FriendFeed made liking a social gesture, and Facebook made it universal with its 2009 launch. Inside Facebook, Leah Pearlman is often credited with the idea and Justin Rosenstein built the first version, originally called the Awesome Button."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When did Facebook launch the like button?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Facebook launched the like button in 2009, after months of debate over a thumb, a star, or just the word like. Within a year the thumb was everywhere, and the word like changed meaning: no longer just a verb, but a button, a count, and a currency. Facebook later added Reactions in 2016."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there no dislike button on Facebook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Facebook team debated it and decided against a dislike button, reasoning it would poison the feed with negativity. Almost every platform that followed copied that choice, and the dislike became a feature users kept asking for and never got. The like was designed as encouragement, not a way to vote things down."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did the inventors of the like button regret it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Justin Rosenstein calls the button \"bright dings of pseudo-pleasure\" and now works on reducing addictive design, while Leah Pearlman has spoken about seeing an idea born from kindness turned into a ranking system. They built it — and they are the ones now saying the quiet part out loud."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prism-spectrum-1wd.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blogs",
+      "item": "https://prism-spectrum-1wd.pages.dev/blogs.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Who Actually Invented the Like Button?",
+      "item": "https://prism-spectrum-1wd.pages.dev/blog/who-invented-the-like-button/"
+    }
+  ]
 }
   </script>
   <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
@@ -124,6 +191,22 @@
     }
     .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
     .editorial-prose pre code { background: transparent; padding: 0; }
+    /* GFM comparison tables — flat like the rest of the reader: no outer
+       border, no shadow, no background; hairline row separators only.
+       (css/site.css has no prose table rules — Tailwind's reset only sets
+       border-collapse — so these live here with the other prose rules.) */
+    .editorial-prose .md-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .editorial-prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .editorial-prose th {
+      text-align: left; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; padding: 0.5rem 0.75rem 0.5rem 0;
+      border-bottom: 2px solid #153328; white-space: nowrap;
+    }
+    .editorial-prose td {
+      padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid #e6dfd3;
+      vertical-align: top; color: #262420;
+    }
+    .editorial-prose th:last-child, .editorial-prose td:last-child { padding-right: 0; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #f3eee6; }
     ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
@@ -154,6 +237,7 @@
         <span id="bookmarkIcon">☆</span>
         <span id="bookmarkLabel">Save</span>
       </button>
+      <a href="/saved.html" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">Saved</a>
       <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
         Share
       </button>
@@ -189,29 +273,33 @@
             <span class="text-[#7a7368] font-normal">·</span>
             <span class="text-[#7a7368] font-normal">DECEMBER 07, 2026</span>
             <span class="text-[#7a7368] font-normal">·</span>
-            <span class="text-[#7a7368] font-normal">6 min read</span>
+            <span class="text-[#7a7368] font-normal">7 min read</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">WHO ACTUALLY INVENTED THE LIKE BUTTON?</h1>
           <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">SOCIAL WEB</p>
+
+          <div id="shortAnswer" class="short-answer mt-5 rounded-2xl bg-[#f0ebe1] px-4 py-3.5 sm:px-5">
+            <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-1.5">The short answer</div>
+            <p class="text-[15px] leading-relaxed text-[#262420] m-0">No one person invented the like button. Vimeo shipped a like in 2005, FriendFeed made it a social gesture, and Facebook made it universal with its 2009 launch, built by a team including Leah Pearlman and Justin Rosenstein. It began as a small kindness and became the internet&#39;s scoreboard.</p>
+          </div>
         </div>
 
         <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
-<p>It is the most-clicked button in human history. A small thumb, a small heart, a single tap that says: I saw this, I liked it, keep going. It feels like it has always existed. But the like button was invented, argued over, and nearly killed several times before it took over the world — and the story of who invented it is messier than any single name.</p>
+<p>It&#39;s the most-clicked button in human history: a small thumb, a small heart, a single tap that says I saw this, I liked it, keep going. It feels like it has always existed. But the like button was invented, argued over, and nearly killed several times before it took over the world — and the story of who invented it is messier than any single name.</p>
 <h2>The problem it was solving</h2>
-<p>In the early 2000s, social sites had a problem: most people never posted anything. They read, they lurked, they enjoyed — and they left no trace. For a site trying to figure out what people liked, silent readers were invisible. Comments were the only signal, and commenting takes effort. The sites needed a way for the quiet majority to say something without saying anything.</p>
-<p>The first attempts were clumsy. Some sites used five-star ratings, borrowed from movie reviews. Others used &quot;favorites,&quot; a star you could save for yourself. Both failed for the same reason: they felt like work, and they felt private. A star rating is a judgment. A favorite is a bookmark. Neither says &quot;I liked this&quot; to the person who made it.</p>
+<p>In the early 2000s, social sites had a problem: most people never posted anything. They read, they lurked, they enjoyed — and they left no trace. For a site trying to figure out what people liked, silent readers were invisible, and commenting takes effort. The sites needed a way for the quiet majority to say something without saying anything.</p>
+<p>The first attempts were clumsy. Some sites used five-star ratings, borrowed from movie reviews; others used &quot;favorites,&quot; a star you could save for yourself. Both failed for the same reason: they felt like work, and they felt private. A star rating is a judgment, a favorite is a bookmark — neither says &quot;I liked this&quot; to the person who made it.</p>
 <h2>Before the like: stars, karma, and diggs</h2>
-<p>The like was the winner of a decade-long experiment in how strangers should react to each other online. Slashdot gave its users karma points, Digg let users &quot;digg&quot; a story up the front page, and Reddit, founded in 2005, built its entire structure on upvotes and downvotes.</p>
-<p>YouTube tried five-star ratings first, then replaced them with a simple like and dislike in 2010 after discovering that almost every rating was either one star or five — a scale nobody needed. Flickr&#39;s &quot;favorite&quot; star, launched in 2004, was closer to the mark: one click, no score, a small note to the photographer. Each was a partial answer: the missing piece was making the gesture public, lightweight, and warm.</p>
+<p>The like was the winner of a decade-long experiment in how strangers should react to each other online: Slashdot gave its users karma points, Digg let users &quot;digg&quot; a story up the front page, and Reddit, founded in 2005, built its structure on upvotes and downvotes.</p>
+<p>YouTube tried five-star ratings first, then replaced them with a simple like and dislike in 2010, after discovering almost every rating was either one star or five. Flickr&#39;s &quot;favorite&quot; star, launched in 2004, was closer: one click, no score, a small note to the photographer. Each was a partial answer — the missing piece was making the gesture public, lightweight, and warm.</p>
 <p><img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone showing a Social Media folder with app icons" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
-<p><em>Photo: a phone showing a folder of social media apps — every one of them now runs on the like.</em></p>
+<p><em>Photo: a phone showing a folder of social media apps — every one now runs on the like.</em></p>
 <h2>The first thumbs</h2>
-<p>The earliest like-like feature most people remember came from a small site called Vimeo, which added a &quot;like&quot; button to videos in 2005. Around the same time, a startup called FriendFeed let users click &quot;like&quot; on posts in a shared feed. FriendFeed&#39;s team — including engineers who had worked on Gmail — understood something important: a like is not a rating, it is a social gesture. It is a nod across a room.</p>
-<p>Facebook watched, waited, and then shipped its own version in 2009. It was not the first like button. It was the one with a billion people behind it. Within a year, the thumb was everywhere, and the word &quot;like&quot; had changed meaning: it was no longer just a verb, it was a button, a count, and a currency.</p>
+<p>The earliest like-like feature most people remember came from Vimeo, which added a &quot;like&quot; button to videos in 2005. Around the same time, a startup called FriendFeed let users click &quot;like&quot; on posts in a shared feed. FriendFeed&#39;s team — including engineers who had worked on Gmail — understood something important: a like isn&#39;t a rating, it&#39;s a social gesture. It&#39;s a nod across a room.</p>
+<p>Facebook watched, waited, then shipped its own version in 2009. It wasn&#39;t the first like button — it was the one with a billion people behind it. Within a year, the thumb was everywhere, and &quot;like&quot; had changed meaning: no longer just a verb, but a button, a count, and a currency.</p>
 <h2>Inside Facebook&#39;s 2009 launch</h2>
-<p>The story inside Facebook is better documented than most internet history, and it is stranger than the legend. The button was originally called the &quot;Awesome Button,&quot; and the team debated for months whether it should be a thumb, a star, or just the word &quot;like.&quot; One engineer, Justin Rosenstein, built the first version; another, Leah Pearlman, is often credited with the idea itself, after noticing that people wanted a way to respond to posts that were sad or serious without writing &quot;I like this&quot; underneath a friend&#39;s bad news.</p>
+<p>The story inside Facebook is stranger than the legend. The button was originally called the &quot;Awesome Button,&quot; and the team debated for months whether it should be a thumb, a star, or just the word &quot;like.&quot; Engineer Justin Rosenstein built the first version; Leah Pearlman is often credited with the idea itself, after noticing people wanted a way to respond to sad or serious posts without writing &quot;I like this&quot; underneath a friend&#39;s bad news.</p>
 <p>There was a real argument about the negative case: if you can like something, should you be able to dislike it? The team decided against it, reasoning that it would poison the feed with negativity — a choice every platform that followed copied, and the &quot;dislike&quot; became a feature users begged for and never got.</p>
-<p><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Colourful 3D icons of social media apps" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 
           <div id="midArticleAd" class="mid-article-ad my-8 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 sm:p-5" role="complementary" aria-label="Advertisement">
             <div class="flex items-center justify-center gap-2 mb-3">
@@ -225,21 +313,41 @@
             </div>
             <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
           </div>
-<p><em>Photo: colourful 3D icons of social media apps — the like became the shared language of all of them.</em></p>
+<p><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Colourful 3D icons of social media apps" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
+<p><em>Photo: colourful 3D icons of social media apps — the like became their shared language.</em></p>
 <h2>The like goes everywhere: hearts, reactions, and the count</h2>
-<p>Once Facebook proved the model, every platform adopted it in its own dialect. Twitter resisted for years with its star-shaped &quot;favorite,&quot; then gave in and switched to a heart in 2015, admitting that new users understood a heart instantly and had no idea what a star meant. Instagram had a heart from the start, and the double-tap to like became one of the most natural gestures in computing — so natural that people now double-tap photos in apps that do nothing at all.</p>
+<p>Once Facebook proved the model, every platform adopted it in its own dialect. Twitter resisted for years with its star-shaped &quot;favorite,&quot; then switched to a heart in 2015, admitting new users understood a heart instantly and had no idea what a star meant. Instagram had a heart from the start, and the double-tap to like became one of the most natural gestures in computing.</p>
 <p>Facebook expanded the vocabulary in 2016 with Reactions — love, laughter, sadness, anger — after years of users demanding a way to respond to bad news without &quot;liking&quot; it. But the count stayed, and the number next to the thumb became the scoreboard of the internet: creators checked it, brands paid for it, and teenagers measured themselves against it.</p>
 <h2>The consequences nobody predicted</h2>
-<p>The inventors of the like button were solving a small problem: how to let quiet readers respond. They accidentally built the engine of the modern internet. Likes became the signal that algorithms use to decide what goes viral, which means they decide what millions of people see every day. Creators began optimizing for likes instead of quality. Teenagers began measuring their worth in them. Platforms later hid the counts, trying to undo what the button had done to people&#39;s heads.</p>
+<p>The inventors were solving a small problem: how to let quiet readers respond. They accidentally built the engine of the modern internet. Likes became the signal algorithms use to decide what goes viral — which means they decide what millions of people see every day. Creators began optimising for likes instead of quality, teenagers began measuring their worth in them, and platforms later hid the counts, trying to undo what the button had done. The like is a close cousin of the algorithm-driven feeds in <a href="/blog/rss-isnt-dead/">RSS Isn&#39;t Dead. It Just Went Underground</a> — both decide what you see, in very different ways.</p>
 <h2>What the inventors say now</h2>
-<p>Some of the people who built the first like buttons have said publicly that they regret it — not the button itself, but what it became when it was attached to an algorithm that rewards outrage. A nod across a room is a kind gesture. A nod counted, ranked, and fed into a machine that shows you more of whatever got nodded at is something else entirely.</p>
-<p>Justin Rosenstein has described the button as &quot;bright dings of pseudo-pleasure&quot; and now works on reducing addictive design. Leah Pearlman has spoken about how the idea came from kindness — a way to support a friend without commenting on sad news — and how strange it feels to see that kindness turned into a ranking system. These are not outsiders complaining about a product they never understood. They are the people who built it, saying the quiet part out loud.</p>
+<p>Justin Rosenstein calls the button &quot;bright dings of pseudo-pleasure&quot; and now works on reducing addictive design; Leah Pearlman has spoken about how the idea came from kindness, and how strange it feels to see that kindness turned into a ranking system. These aren&#39;t outsiders complaining — they&#39;re the people who built it, saying the quiet part out loud.</p>
 <p><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop and a phone in a cafe" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
-<p><em>Photo: a person scrolling on a laptop and a phone in a cafe — the like follows us everywhere we read.</em></p>
+<p><em>Photo: a person scrolling on a laptop and a phone in a cafe — the like follows us everywhere.</em></p>
 <h2>The honest history</h2>
-<p>So who invented the like button? No one person, and everyone at once: Vimeo shipped it first, FriendFeed made it social, Facebook made it universal, and a hundred small forums had been experimenting with the idea for years before any of them. The like button is not an invention. It is an idea whose time came — and then stayed, and then took over.</p>
-<p>The next time you tap it, remember what it was meant to be: the smallest possible act of encouragement, from one person to another, with no count attached. The internet would be a kinder place if it still worked that way.</p>
+<p>So who invented the like button? No one person, and everyone at once: Vimeo shipped it first, FriendFeed made it social, Facebook made it universal. The like button isn&#39;t an invention. It&#39;s an idea whose time came — and then stayed, and then took over.</p>
+<p>The next time you tap it, remember what it was meant to be: the smallest possible act of encouragement, from one person to another, with no count attached. For another story about an open idea that refused to die, read <a href="/blog/lost-neighborhoods-small-web/">The Lost Neighbourhoods of the Small Web</a>.</p>
         </div>
+
+        <section id="faq" class="faq-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Frequently asked questions</h2>
+            <h3>Who invented the like button?</h3>
+            <p>No one person did. Vimeo shipped a like button in 2005, FriendFeed made liking a social gesture, and Facebook made it universal with its 2009 launch. Inside Facebook, Leah Pearlman is often credited with the idea and Justin Rosenstein built the first version, originally called the Awesome Button.</p>
+            <h3>When did Facebook launch the like button?</h3>
+            <p>Facebook launched the like button in 2009, after months of debate over a thumb, a star, or just the word like. Within a year the thumb was everywhere, and the word like changed meaning: no longer just a verb, but a button, a count, and a currency. Facebook later added Reactions in 2016.</p>
+            <h3>Why is there no dislike button on Facebook?</h3>
+            <p>The Facebook team debated it and decided against a dislike button, reasoning it would poison the feed with negativity. Almost every platform that followed copied that choice, and the dislike became a feature users kept asking for and never got. The like was designed as encouragement, not a way to vote things down.</p>
+            <h3>Did the inventors of the like button regret it?</h3>
+            <p>Justin Rosenstein calls the button &quot;bright dings of pseudo-pleasure&quot; and now works on reducing addictive design, while Leah Pearlman has spoken about seeing an idea born from kindness turned into a ranking system. They built it — and they are the ones now saying the quiet part out loud.</p>
+        </section>
+
+        <section id="sources" class="sources-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Sources &amp; further reading</h2>
+          <ul>
+            <li><a href="https://www.theguardian.com/technology/2017/oct/05/smartphone-addiction-silicon-valley-dystopia" target="_blank" rel="noopener">Smartphone addiction: Silicon Valley dystopia — The Guardian</a></li>
+            <li><a href="https://en.wikibooks.org/wiki/Professionalism%2FJustin_Rosenstein_and_the_Like_Button" target="_blank" rel="noopener">Justin Rosenstein and the Like Button — Wikibooks</a></li>
+          </ul>
+        </section>
       </article>
 
       <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH).
@@ -274,7 +382,7 @@
 
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">01</span>
-                <span>It is the most-clicked button in human history.</span>
+                <span>It&amp;#39;s the most-clicked button in human history: a small thumb, a small heart, a single tap that says I saw this, I liked it, keep going.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">02</span>

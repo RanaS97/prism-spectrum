@@ -1,6 +1,10 @@
-# Prism Spectrum — Full-Stack Dynamic 3D Web
+# Honest Tech Finds
 
-A unified full-stack application built from three standalone 3D HTML designs, powered by a **Supabase + GitHub hybrid architecture** and deployed on **Cloudflare Pages**.
+An independent tech guide — tested picks, plain-words reviews and buying guides, with an honest affiliate model. We publish 12 long-form essays and guides across 14 real product categories. There are no product listings yet — products are coming later.
+
+When a page links to a product, that link may earn us a commission if you buy through it. A commission never decides what we recommend. Affiliate programs such as Amazon Associates are named only as examples of established programs — Amazon Associates is not active on this site.
+
+Live site: [https://prism-spectrum-1wd.pages.dev](https://prism-spectrum-1wd.pages.dev)
 
 ## Design
 

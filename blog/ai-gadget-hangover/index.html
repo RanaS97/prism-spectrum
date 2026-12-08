@@ -18,6 +18,7 @@
   <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blog/ai-gadget-hangover/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
   <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-08" />
   <meta property="article:section" content="Trending" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The AI Gadget Hangover | Honest Tech Finds Blog" />
@@ -41,7 +42,7 @@
     "url": "https://prism-spectrum-1wd.pages.dev"
   },
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-08",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://prism-spectrum-1wd.pages.dev/blog/ai-gadget-hangover/"
@@ -49,6 +50,72 @@
   "articleSection": "Trending",
   "inLanguage": "en",
   "url": "https://prism-spectrum-1wd.pages.dev/blog/ai-gadget-hangover/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why did the Humane AI Pin fail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Pin was slow, often wrong, and overheated in normal use, with a projector nearly unreadable in daylight. It cost $699 plus $24 a month yet couldn't do basics like setting a timer. When HP bought Humane's AI platform for $116 million in February 2025, the Pin's servers went dark on 28 February, and every device stopped working."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happened to the Rabbit R1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The R1 was a $199 pocket companion launched at CES 2024 that promised to use apps on your behalf. Reviewers found it couldn't reliably do what its demo showed, so Rabbit spent years shipping software updates to close the gap. It kept working — unlike the AI Pin — but it never became the phone replacement its launch promised."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you still buy a Humane AI Pin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, and you shouldn't try. Sales stopped in February 2025, and the Pin's servers went dark on 28 February 2025, so existing devices lost calling, messaging, AI answers, and cloud access. Even a second-hand Pin can't do any of the things it was sold for — it's a reminder, not a working gadget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will AI gadgets replace smartphones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by replacing them. The first wave proved that a phone is really a camera, a map, a bank, and a lifeline sharing one screen, and no single-trick gadget can match that. The winning ideas — translation, transcription, voice notes — survived by moving inside phones, earbuds, and watches, where they help without asking you to carry anything extra."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prism-spectrum-1wd.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blogs",
+      "item": "https://prism-spectrum-1wd.pages.dev/blogs.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The AI Gadget Hangover: What Humane and Rabbit Taught Us",
+      "item": "https://prism-spectrum-1wd.pages.dev/blog/ai-gadget-hangover/"
+    }
+  ]
 }
   </script>
   <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
@@ -124,6 +191,22 @@
     }
     .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
     .editorial-prose pre code { background: transparent; padding: 0; }
+    /* GFM comparison tables — flat like the rest of the reader: no outer
+       border, no shadow, no background; hairline row separators only.
+       (css/site.css has no prose table rules — Tailwind's reset only sets
+       border-collapse — so these live here with the other prose rules.) */
+    .editorial-prose .md-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .editorial-prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .editorial-prose th {
+      text-align: left; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; padding: 0.5rem 0.75rem 0.5rem 0;
+      border-bottom: 2px solid #153328; white-space: nowrap;
+    }
+    .editorial-prose td {
+      padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid #e6dfd3;
+      vertical-align: top; color: #262420;
+    }
+    .editorial-prose th:last-child, .editorial-prose td:last-child { padding-right: 0; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #f3eee6; }
     ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
@@ -154,6 +237,7 @@
         <span id="bookmarkIcon">☆</span>
         <span id="bookmarkLabel">Save</span>
       </button>
+      <a href="/saved.html" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">Saved</a>
       <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
         Share
       </button>
@@ -193,22 +277,26 @@
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">THE AI GADGET HANGOVER</h1>
           <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">AI GADGETS</p>
+
+          <div id="shortAnswer" class="short-answer mt-5 rounded-2xl bg-[#f0ebe1] px-4 py-3.5 sm:px-5">
+            <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-1.5">The short answer</div>
+            <p class="text-[15px] leading-relaxed text-[#262420] m-0">The first wave of AI gadgets failed because they tried to replace the phone instead of helping it. Humane&#39;s AI Pin shut down in February 2025, and Rabbit&#39;s R1 never matched its launch demo. The ideas that survived — translation, transcription, voice notes — now live inside phones, earbuds, and watches, where they work better.</p>
+          </div>
         </div>
 
         <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
-<p>For a brief, dizzying moment, it felt like the smartphone was finished. Two small startups promised to replace it entirely: one with a pin you wear on your chest, the other with a pocket companion that books your taxis and orders your food. The demos were magical. Investors poured in money, tech journalists wrote breathless headlines, and ordinary buyers queued up to be part of the future. The reality was a hangover the whole industry is still nursing — a headache made of missed calls, misunderstood commands, and devices gathering dust in drawers.</p>
-<p>The story matters because it was not really about two products. It was about a pattern the tech industry repeats every decade: a genuinely interesting idea, wrapped in a device that asks you to give up everything that already works. The pin and the pocket companion were not bad because their teams lacked talent. They were bad because they misunderstood what a phone actually is. A phone is not one gadget. It is a camera, a map, a bank, a notebook, a games console, and a lifeline to the people you love, all sharing one screen. Replacing that with a single trick was always going to be a hard sell.</p>
+<p>For a brief, dizzying moment, it felt like the smartphone was finished. Two small startups promised to replace it: one with a pin you wear on your chest, the other with a pocket companion that books taxis and orders food. The demos were magical. The reality was a hangover the whole industry is still nursing — missed calls, misunderstood commands, and devices gathering dust in drawers.</p>
+<p>The story matters because it was never really about two products. It was about a pattern the tech industry repeats every decade: a genuinely interesting idea, wrapped in a device that asks you to give up everything that already works. The pin and the pocket companion weren&#39;t bad because their teams lacked talent. They were bad because they misunderstood what a phone actually is: a camera, a map, a bank, a notebook, and a lifeline to the people you love, all sharing one screen.</p>
 <h2>The demo is not the product</h2>
-<p>Both devices arrived on stage with the same trick: a charismatic founder, a dark room, and a task performed flawlessly on the first try. What the demos hid was everything a product has to do the other 99 percent of the time — work in bad signal, understand mumbled speech in a noisy street, and answer a question it has never heard before. A demo is a rehearsed performance with a script, a charged battery, and a perfect connection. Real life is a crowded train, a dying battery, and a question you phrase badly because you are in a hurry.</p>
-<p>An AI gadget lives or dies on its worst day, not its best demo. A phone can fall back to a screen, a keyboard, an app. A screenless gadget has no fallback at all. When the voice assistant misunderstands you for the third time, there is nothing to tap, nothing to correct, and nowhere to hide. That is not a design choice. It is a cliff. Every interaction becomes a gamble: will it understand me this time, or will I have to repeat myself to a small box while strangers stare?</p>
+<p>Both devices arrived on stage with the same trick: a charismatic founder, a dark room, and a task performed flawlessly on the first try. What the demos hid was everything a product has to do the other 99 percent of the time — work in bad signal, understand mumbled speech on a noisy street, and answer a question it has never heard before. A demo is a rehearsed performance with a script, a charged battery, and a perfect connection. Real life is a crowded train, a dying battery, and a question you phrase badly because you&#39;re in a hurry.</p>
+<p>An AI gadget lives or dies on its worst day, not its best demo. A phone can fall back to a screen, a keyboard, an app. A screenless gadget has no fallback at all. When the voice assistant misunderstands you for the third time, there&#39;s nothing to tap and nowhere to hide. That&#39;s not a design choice. It&#39;s a cliff. The launches were stagecraft as much as engineering — the same design-first theatre we wrote about in <a href="/blog/design-of-nothing/">The Design of Nothing</a>.</p>
 <p><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A small AI gadget and smartphone on a desk" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: a small AI device sitting beside a smartphone on a desk.</em></p>
 <h2>The subscription trap</h2>
-<p>The second lesson was about the bill. One of these gadgets cost hundreds of dollars and then asked for a monthly subscription on top, plus a phone number it did not need. People did the maths quickly: they already owned a phone that did all of this, with a better microphone, a better camera, and no monthly fee for the privilege. The pitch was freedom from the phone, but the price was a second phone bill for a device that did less.</p>
-<p>A gadget that needs the cloud for every single answer is renting you its brain. If the company struggles, your device gets dumber overnight. If the company disappears, you own an expensive paperweight. Buyers learned to ask a new question before buying any AI hardware: what does this do if the company goes away? The honest answer for a cloud-only gadget is usually &quot;almost nothing.&quot; That is a strange thing to accept for something you paid hundreds of dollars to own. Ownership used to mean the thing kept working. With these devices, ownership meant a licence to keep paying.</p>
+<p>The second lesson was about the bill. Humane&#39;s AI Pin cost $699, then asked for $24 a month on top, plus a phone number of its own. People did the maths fast: they already owned a phone that did all of this, with a better microphone, a better camera, and no monthly fee for the privilege. The pitch was freedom from the phone. The price was a second phone bill for a device that did less.</p>
+<p>A gadget that needs the cloud for every single answer is renting you its brain. If the company struggles, your device gets dumber overnight. If the company disappears, you own an expensive paperweight. That isn&#39;t hypothetical. In February 2025, HP bought Humane&#39;s AI platform, its patents, and most of its staff for $116 million — and the Pin itself wasn&#39;t part of the deal. Its servers went dark on 28 February 2025, and every Pin lost its calling, messaging, AI answers, and cloud access the same day.</p>
 <h2>The reviews that broke the spell</h2>
-<p>The turning point came not from a competitor but from reviewers. Patient, detailed reviews showed the devices failing at ordinary tasks: taking minutes to answer simple questions, hallucinating facts, misreading handwriting, and overheating in normal use. One famous review called a device the worst product ever reviewed, and the clip travelled further than any launch event ever had. That sounds cruel, but it was useful. It punctured the idea that scepticism about AI gadgets was just a lack of imagination.</p>
-<p><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a voice assistant device at home" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
+<p>The turning point came not from a competitor but from reviewers. Patient, detailed reviews showed the devices failing at ordinary tasks: taking minutes to answer simple questions, hallucinating facts, misreading handwriting, and overheating in normal use. Marques Brownlee called the AI Pin the worst product he had ever reviewed, and the clip travelled further than any launch event ever had. That sounds cruel, but it was useful.</p>
 
           <div id="midArticleAd" class="mid-article-ad my-8 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 sm:p-5" role="complementary" aria-label="Advertisement">
             <div class="flex items-center justify-center gap-2 mb-3">
@@ -222,18 +310,39 @@
             </div>
             <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
           </div>
+<p>Rabbit&#39;s R1, the $199 pocket companion from CES 2024, got a gentler verdict but the same lesson. Reviewers found it couldn&#39;t reliably do what its launch demo had promised — booking, ordering, and using apps on your behalf — and the company spent the next two years shipping software updates to close the gap. The R1 kept working, which is more than the Pin managed, but it never became the phone replacement its launch had promised.</p>
+<p><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a voice assistant device at home" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: a person talking to a voice assistant device at home.</em></p>
 <h2>What actually survived</h2>
-<p>It would be wrong to call the whole experiment a failure. The ideas that worked were the small ones. Real-time translation in your ear. A camera that reads a menu aloud. A voice memo that turns itself into a to-do list. These are features, not replacements for the phone — and features are exactly where they ended up. The best ideas from both devices now live inside phones, earbuds, and watches, where they belong.</p>
-<p>That migration is the real legacy of the AI gadget wave. It proved that people do want ambient, voice-first help — just not as a separate device they have to charge, carry, and pay for monthly. They want it inside the devices they already carry, available when it helps and invisible when it does not. The earbuds that translate a conversation, the phone camera that explains a sign, the watch that takes a note while you drive: these are the pin&#39;s ideas, rescued from the pin&#39;s mistakes.</p>
-<p>There is a second survivor, too: a more honest conversation about AI hardware itself. Before this wave, a beautiful demo was often enough to raise money and win headlines. After it, buyers and investors alike started asking harder questions about latency, accuracy, privacy, and what happens when the servers go dark. That scepticism is healthy. It is the difference between a market that funds magic tricks and a market that funds products.</p>
+<p>It would be wrong to call the whole experiment a failure. The ideas that worked were the small ones. Real-time translation in your ear. A camera that reads a menu aloud. A voice memo that turns itself into a to-do list. These are features, not replacements for the phone — and features are exactly where they ended up. The best ideas from both devices now live inside phones, earbuds, and watches, where they belong. Most of them now run as <a href="/blog/on-device-ai-explained/">on-device AI</a> — the same tricks, without the second device, the second bill, or the second charger.</p>
 <h2>The honest test for the next one</h2>
 <p>The next AI gadget is already being teased somewhere, and the pitch will sound familiar. Before you believe it, run it through three questions.</p>
 <p>First, what does it do that my phone cannot do better? Second, what happens when it misunderstands me — is there a screen, a button, any way back? Third, what does it cost over two years, including the subscription, and what do I own if the company folds?</p>
-<p>If a gadget cannot answer all three clearly, wait for version two. Or version three. The smartphone was not killed by a pin or a pocket rabbit. It was killed, slowly, by a thousand small conveniences — and whatever replaces it will have to earn that trust the same slow way, one ordinary Tuesday at a time.</p>
+<p>If a gadget can&#39;t answer all three clearly, wait for version two. Or version three. The smartphone wasn&#39;t killed by a pin or a pocket companion — and whatever replaces it will have to earn that trust the same slow way.</p>
 <p><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A robot hand reaching toward a human hand" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: a robot hand reaching toward a human hand, a symbol of AI meeting everyday life.</em></p>
         </div>
+
+        <section id="faq" class="faq-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Frequently asked questions</h2>
+            <h3>Why did the Humane AI Pin fail?</h3>
+            <p>The Pin was slow, often wrong, and overheated in normal use, with a projector nearly unreadable in daylight. It cost $699 plus $24 a month yet couldn&#39;t do basics like setting a timer. When HP bought Humane&#39;s AI platform for $116 million in February 2025, the Pin&#39;s servers went dark on 28 February, and every device stopped working.</p>
+            <h3>What happened to the Rabbit R1?</h3>
+            <p>The R1 was a $199 pocket companion launched at CES 2024 that promised to use apps on your behalf. Reviewers found it couldn&#39;t reliably do what its demo showed, so Rabbit spent years shipping software updates to close the gap. It kept working — unlike the AI Pin — but it never became the phone replacement its launch promised.</p>
+            <h3>Can you still buy a Humane AI Pin?</h3>
+            <p>No, and you shouldn&#39;t try. Sales stopped in February 2025, and the Pin&#39;s servers went dark on 28 February 2025, so existing devices lost calling, messaging, AI answers, and cloud access. Even a second-hand Pin can&#39;t do any of the things it was sold for — it&#39;s a reminder, not a working gadget.</p>
+            <h3>Will AI gadgets replace smartphones?</h3>
+            <p>Not by replacing them. The first wave proved that a phone is really a camera, a map, a bank, and a lifeline sharing one screen, and no single-trick gadget can match that. The winning ideas — translation, transcription, voice notes — survived by moving inside phones, earbuds, and watches, where they help without asking you to carry anything extra.</p>
+        </section>
+
+        <section id="sources" class="sources-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Sources &amp; further reading</h2>
+          <ul>
+            <li><a href="https://www.theverge.com/24126502/humane-ai-pin-review" target="_blank" rel="noopener">The Verge — Humane AI Pin review: Not Even Close</a></li>
+            <li><a href="https://www.hp.com/us-en/newsroom/press-releases/2025/hp-accelerates-ai-software-investments-to-transform-the-future-of-work.html" target="_blank" rel="noopener">HP — HP Accelerates AI Software Investments to Transform the Future of Work</a></li>
+            <li><a href="https://www.rabbit.tech/" target="_blank" rel="noopener">Rabbit — rabbit.tech</a></li>
+          </ul>
+        </section>
       </article>
 
       <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH).
@@ -272,7 +381,7 @@
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">02</span>
-                <span>The story matters because it was not really about two products.</span>
+                <span>The story matters because it was never really about two products.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">03</span>

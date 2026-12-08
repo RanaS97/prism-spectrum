@@ -18,6 +18,7 @@
   <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blog/lost-neighborhoods-small-web/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
   <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-08" />
   <meta property="article:section" content="Hidden Stories of Internet" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Internet&#39;s Lost Neighborhoods: Life Before the Algorithm | Honest Tech Finds Blog" />
@@ -41,7 +42,7 @@
     "url": "https://prism-spectrum-1wd.pages.dev"
   },
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-08",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://prism-spectrum-1wd.pages.dev/blog/lost-neighborhoods-small-web/"
@@ -49,6 +50,72 @@
   "articleSection": "Hidden Stories of Internet",
   "inLanguage": "en",
   "url": "https://prism-spectrum-1wd.pages.dev/blog/lost-neighborhoods-small-web/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the small web?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The small web is the part of the internet made of personal homepages, tiny forums, newsletters, and independent blogs — sites run by people, not platforms. It has no feed and no algorithm: you find things through links people chose, bookmarks, and RSS, the way the early web worked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did the old internet really die?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It shrank, went quiet, and kept going. Hobby forums, independent blogs, and newsletters still exist in large numbers — they're just harder to find, because search engines and feeds now point at platforms instead. Neocities alone passed one million hosted personal sites in February 2025."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a webring?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A webring is a ring of websites that link to each other in a circle, so you can walk from one person's corner of the internet to the next. Each site links to the next one on the same theme, and following the ring was how people discovered new sites before search engines and feeds took over."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I find small personal websites?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with one topic you genuinely love and look for people writing about it on their own sites. Use an RSS reader to follow their blogs, try a search engine like Marginalia that surfaces small non-commercial sites, or browse Neocities. Then link to the ones you like — a blogroll is how the small web grows."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prism-spectrum-1wd.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blogs",
+      "item": "https://prism-spectrum-1wd.pages.dev/blogs.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The Internet's Lost Neighborhoods: Life Before the Algorithm",
+      "item": "https://prism-spectrum-1wd.pages.dev/blog/lost-neighborhoods-small-web/"
+    }
+  ]
 }
   </script>
   <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
@@ -124,6 +191,22 @@
     }
     .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
     .editorial-prose pre code { background: transparent; padding: 0; }
+    /* GFM comparison tables — flat like the rest of the reader: no outer
+       border, no shadow, no background; hairline row separators only.
+       (css/site.css has no prose table rules — Tailwind's reset only sets
+       border-collapse — so these live here with the other prose rules.) */
+    .editorial-prose .md-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .editorial-prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .editorial-prose th {
+      text-align: left; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; padding: 0.5rem 0.75rem 0.5rem 0;
+      border-bottom: 2px solid #153328; white-space: nowrap;
+    }
+    .editorial-prose td {
+      padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid #e6dfd3;
+      vertical-align: top; color: #262420;
+    }
+    .editorial-prose th:last-child, .editorial-prose td:last-child { padding-right: 0; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #f3eee6; }
     ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
@@ -154,6 +237,7 @@
         <span id="bookmarkIcon">☆</span>
         <span id="bookmarkLabel">Save</span>
       </button>
+      <a href="/saved.html" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">Saved</a>
       <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
         Share
       </button>
@@ -193,22 +277,27 @@
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">THE INTERNET&#39;S LOST NEIGHBORHOODS</h1>
           <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">WEB HISTORY</p>
+
+          <div id="shortAnswer" class="short-answer mt-5 rounded-2xl bg-[#f0ebe1] px-4 py-3.5 sm:px-5">
+            <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-1.5">The short answer</div>
+            <p class="text-[15px] leading-relaxed text-[#262420] m-0">The small web — personal homepages, tiny forums, newsletters, and webrings — never died; it shrank and went quiet while a few platforms took over. It&#39;s worth revisiting because it got three things right: slowness, smallness, and generous linking. Start with one topic you love, follow independent blogs with an RSS reader, and link to things you like.</p>
+          </div>
         </div>
 
         <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
-<p>Before the feed, there were neighborhoods. Small forums, personal homepages, webrings, and message boards where the same few hundred people showed up every day, knew each other&#39;s usernames, and argued about the same topics for years. Nobody called it a community strategy. It was just where you went after school or work — the same way you might walk to the same corner shop every evening, not because it is the best shop in the world, but because it is yours.</p>
-<p>That internet feels impossibly distant now. Today, most of what we call the internet is five or six enormous platforms, each one deciding what we see next. But the old web was not a smaller version of today&#39;s web. It was a different kind of place entirely, with different rules, different manners, and a different idea of what it meant to belong somewhere online.</p>
+<p>Before the feed, there were neighborhoods: small forums, personal homepages, webrings, and message boards where the same few hundred people showed up every day, knew each other&#39;s usernames, and argued about the same topics for years. Nobody called it a community strategy. It was just where you went after school or work, like walking to the same corner shop every evening — not because it is the best shop in the world, but because it is yours.</p>
+<p>Today, most of what we call the internet is five or six enormous platforms, each deciding what we see next. But the old web was not a smaller version of today&#39;s web. It was a different kind of place entirely, with different rules, different manners, and a different idea of what it meant to belong somewhere online.</p>
 <h2>A web made of front doors</h2>
-<p>In the late nineties and early two-thousands, the web was built out of front doors. Every site had a homepage with links to its friends. A webring was literally a ring of sites that linked to each other in a circle, so you could walk from one person&#39;s corner of the internet to the next, like wandering a street. You did not scroll. You wandered, and wandering was the point.</p>
-<p>Discovery was slow and human. Someone you trusted linked to something interesting. You bookmarked it. You came back tomorrow. There was no algorithm deciding what you should see next, because there was no next — there was only the page in front of you and the links its author chose to share. A personal homepage might list a dozen favourite sites, each one chosen by a person, not by an engagement metric. Following a link felt like accepting a recommendation from a friend, because in a very real sense, it was.</p>
+<p>In the late nineties and early two-thousands, the web was built from front doors. Every site had a homepage with links to its friends. A webring was a ring of sites that linked to each other in a circle, so you could wander from one person&#39;s corner of the internet to the next. You did not scroll. You wandered, and wandering was the point.</p>
+<p>Discovery was slow and human. Someone you trusted linked to something interesting. You bookmarked it. You came back tomorrow. There was no algorithm — only the page in front of you and the links its author chose to share. A personal homepage might list a dozen favourite sites, each one chosen by a person. Following a link felt like a recommendation from a friend, because it was.</p>
 <p><img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="An old desktop computer glowing in a dark room" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: a person writing at an old desktop computer, the way the early web was built.</em></p>
 <h2>Why the neighborhoods emptied</h2>
-<p>The neighborhoods did not die because people stopped liking them. They emptied because the big platforms offered something the small web could not: everyone was already there. A forum with two hundred members cannot compete with a network where your whole school, office, and family already have accounts. Convenience won, the way it usually does. Why maintain a separate account, remember a separate password, and check a separate site, when everything and everyone was in one feed?</p>
-<p>But something was lost in the move. On a forum, you were a regular. Your post history was your reputation, and moderators were people you knew, not an automated system. On a feed, you are an audience. The algorithm decides what you see, the platform decides what is allowed, and your neighbors are whoever the recommendation engine thinks you will argue with today.</p>
+<p>The neighborhoods did not die because people stopped liking them. They emptied because the big platforms offered something the small web could not: everyone was already there. A forum with two hundred members cannot compete with a network where your whole school, office, and family already have accounts. Convenience won, the way it usually does. Why keep a separate account, a separate password, and a separate site, when everything and everyone was in one feed?</p>
+<p>Something was lost in the move. On a forum, you were a regular: your post history was your reputation, and moderators were people you knew. On a feed, you are an audience, and the <a href="/blog/who-invented-the-like-button/">like button</a> is the only vote you get.</p>
 <h2>The small web never actually died</h2>
-<p>Here is the part the nostalgia usually misses: the small web never disappeared. It shrank, went quiet, and kept going. Personal blogs, tiny forums, newsletters, and independent sites still exist in large numbers. They are just harder to find, because the search engines and feeds that once pointed at them now point at platforms instead.</p>
-<p>Some of those places never left at all. Hobby forums for everything from vintage cameras to beekeeping are still active, with members who have known each other for a decade or more. Independent blogs still publish long, careful writing that would never survive a feed&#39;s demand for constant novelty. Newsletters, the email revival of the personal homepage, have brought back the direct relationship between writer and reader: no algorithm in between, just an inbox and a person who chose to subscribe.</p>
+<p>The small web never disappeared. It shrank, went quiet, and kept going. Personal blogs, tiny forums, newsletters, and independent sites still exist in large numbers. They are just harder to find, because search engines and feeds now point at platforms instead.</p>
+<p>Some of those places never left at all. Hobby forums for everything from vintage cameras to beekeeping are still active, with members who have known each other for a decade. Independent blogs still publish long, careful writing that would never survive a feed&#39;s demand for constant novelty. Newsletters have brought back the direct relationship between writer and reader: no algorithm in between, just an inbox and a person who chose to subscribe.</p>
 <p><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A group of people working together on laptops" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 
           <div id="midArticleAd" class="mid-article-ad my-8 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 sm:p-5" role="complementary" aria-label="Advertisement">
@@ -224,18 +313,40 @@
             <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
           </div>
 <p><em>Photo: people working together on laptops, sharing ideas in a small community.</em></p>
-<p>And lately, something is stirring. People are tired of feeds that make them angry and tired. Newsletters are booming. Independent blogs are being linked again. Small communities on the open web are growing, slowly, the way neighborhoods do — one person inviting another, one link at a time. The revival is not a mass migration. It is a quiet drift: a reader who starts an RSS feed, a writer who moves their essays off a platform and onto their own site, a group of friends who start a forum because they are tired of arguing in public.</p>
+<p>And lately, something is stirring. People are tired of feeds that make them angry and tired. Newsletters are booming. Independent blogs are being linked again. Small communities are growing, slowly, the way neighborhoods do — one person inviting another, one link at a time. The revival is a quiet drift: a reader who starts an RSS feed, a writer who moves their essays onto their own site, a group of friends who start a forum.</p>
+<p>Neocities, a free host for personal sites, passed one million hosted sites in February 2025, and search engines like Marginalia surface small, non-commercial sites. The small web isn&#39;t a memory — it&#39;s a neighbourhood with a population.</p>
 <h2>What the old web got right</h2>
-<p>It is easy to romanticise the past, and the old web had real problems: it was harder to use, slower, cliquey, and often unwelcoming to newcomers. But it got three things right that the feed era forgot. First, slowness was a feature. When publishing took effort and reading took time, people said less and meant more. Second, smallness was a feature. A community of two hundred people can have norms, inside jokes, and genuine trust in a way a network of two billion cannot. Third, linking was an act of generosity. Recommending another person&#39;s page cost you nothing and gave them everything — a reader, a little attention, a sign that someone was paying attention.</p>
-<p>Those three ideas are not nostalgia. They are design choices, and they can be chosen again. A newsletter that arrives once a week instead of demanding daily attention is choosing slowness. A forum that stays small on purpose is choosing smallness. A blogroll — that old-fashioned list of sites you like — is choosing generosity. None of these require leaving the modern internet. They just require building a small corner of it on purpose.</p>
+<p>The old web had real problems: it was harder to use, slower, cliquey, and often unwelcoming to newcomers. But it got three things right that the feed era forgot. First, slowness was a feature: when publishing took effort and reading took time, people said less and meant more. Second, smallness was a feature: a community of two hundred people can have norms, inside jokes, and genuine trust in a way a network of two billion cannot. Third, linking was an act of generosity: recommending another person&#39;s page cost you nothing and gave them a reader.</p>
+<p>Those three ideas are not nostalgia — they are design choices, and they can be chosen again. A weekly newsletter instead of a daily feed is choosing slowness. A forum that stays small on purpose is choosing smallness. A blogroll is choosing generosity.</p>
 <h2>How to visit</h2>
-<p>You do not need to delete your accounts or make a grand gesture. Start small. Follow a few independent blogs with an RSS reader. Bookmark a forum about something you actually care about. Link to things you like from your own corner of the web, the way people used to.</p>
-<p>Start with one topic you genuinely love, not one you feel you should follow. Find the people writing about it on their own sites — the ones who have been writing for years, not the ones chasing trends. Subscribe to their newsletter, or add their feed to a reader, and give yourself a week of reading them instead of scrolling.</p>
+<p>You do not need to delete your accounts or make a grand gesture. Start small. Follow a few independent blogs with an <a href="/blog/rss-isnt-dead/">RSS reader</a>. Bookmark a forum about something you care about. Link to things you like from your own corner of the web.</p>
+<p>Start with one topic you genuinely love. Find the people writing about it on their own sites — the ones who have been writing for years, not chasing trends. Give yourself a week of reading them instead of scrolling.</p>
 <p><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Friends sharing a laptop and laughing together" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: friends sharing a laptop and laughing together, the spirit of the small web.</em></p>
-<p>If you write anything yourself, consider giving it a home of its own — even a simple page with your name on it, and links to the things you like. You do not need an audience of thousands. A dozen regular readers who come back because they like your corner is a neighbourhood, and a neighbourhood is enough.</p>
-<p>The internet&#39;s lost neighborhoods are still there, a few streets over from the feed. They are quieter, slower, and a little harder to find. That is exactly what makes them worth visiting. The feed will still be there when you get back. The neighbourhood, if you visit often enough, might start to feel like home again.</p>
+<p>If you write anything yourself, give it a home of its own — even a simple page with your name on it, and links to the things you like. You do not need an audience of thousands.</p>
+<p>The internet&#39;s lost neighborhoods are still there, a few streets over from the feed — quieter, slower, and worth visiting. The feed will still be there when you get back.</p>
         </div>
+
+        <section id="faq" class="faq-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Frequently asked questions</h2>
+            <h3>What is the small web?</h3>
+            <p>The small web is the part of the internet made of personal homepages, tiny forums, newsletters, and independent blogs — sites run by people, not platforms. It has no feed and no algorithm: you find things through links people chose, bookmarks, and RSS, the way the early web worked.</p>
+            <h3>Did the old internet really die?</h3>
+            <p>No. It shrank, went quiet, and kept going. Hobby forums, independent blogs, and newsletters still exist in large numbers — they&#39;re just harder to find, because search engines and feeds now point at platforms instead. Neocities alone passed one million hosted personal sites in February 2025.</p>
+            <h3>What is a webring?</h3>
+            <p>A webring is a ring of websites that link to each other in a circle, so you can walk from one person&#39;s corner of the internet to the next. Each site links to the next one on the same theme, and following the ring was how people discovered new sites before search engines and feeds took over.</p>
+            <h3>How can I find small personal websites?</h3>
+            <p>Start with one topic you genuinely love and look for people writing about it on their own sites. Use an RSS reader to follow their blogs, try a search engine like Marginalia that surfaces small non-commercial sites, or browse Neocities. Then link to the ones you like — a blogroll is how the small web grows.</p>
+        </section>
+
+        <section id="sources" class="sources-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Sources &amp; further reading</h2>
+          <ul>
+            <li><a href="https://www.neocities.org/" target="_blank" rel="noopener">Neocities — neocities.org</a></li>
+            <li><a href="https://indieweb.org/" target="_blank" rel="noopener">IndieWeb — indieweb.org</a></li>
+            <li><a href="https://search.marginalia.nu/" target="_blank" rel="noopener">Marginalia Search — search.marginalia.nu</a></li>
+          </ul>
+        </section>
       </article>
 
       <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH).
@@ -270,15 +381,15 @@
 
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">01</span>
-                <span>Before the feed, there were neighborhoods.</span>
+                <span>Before the feed, there were neighborhoods: small forums, personal homepages, webrings, and message boards where the same few hundred people showed up every day, knew each other&amp;#39;s usernames, and argued about the same topics for years.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">02</span>
-                <span>That internet feels impossibly distant now.</span>
+                <span>Today, most of what we call the internet is five or six enormous platforms, each deciding what we see next.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">03</span>
-                <span>In the late nineties and early two-thousands, the web was built out of front doors.</span>
+                <span>In the late nineties and early two-thousands, the web was built from front doors.</span>
               </li>
           </ul>
         </div>

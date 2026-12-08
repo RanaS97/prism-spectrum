@@ -18,6 +18,7 @@
   <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blog/on-device-ai-explained/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
   <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-08" />
   <meta property="article:section" content="AI &amp; Future" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="On-Device AI: Why Your Phone Wants to Think for Itself | Honest Tech Finds Blog" />
@@ -41,7 +42,7 @@
     "url": "https://prism-spectrum-1wd.pages.dev"
   },
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-08",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://prism-spectrum-1wd.pages.dev/blog/on-device-ai-explained/"
@@ -49,6 +50,72 @@
   "articleSection": "AI & Future",
   "inLanguage": "en",
   "url": "https://prism-spectrum-1wd.pages.dev/blog/on-device-ai-explained/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is on-device AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On-device AI means the model runs on your phone, laptop, or wearable instead of on a company's server. Your voice, photos, and messages are processed by the device's own chip, using an NPU, and never sent anywhere. Models like Apple's on-device model and Google's Gemini Nano are shrunk through quantisation to fit in a few gigabytes of memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is on-device AI more private than cloud AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Data that never leaves the device cannot leak or be subpoenaed from a server, so privacy is enforced by physics, not by a policy document. But the promise holds if the company is clear about the line: a feature marketed as private that sends requests to the cloud misleads users about a boundary that isn't real."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does on-device AI work without the internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. With no round trip to a server, transcription, translation, and photo edits start instantly and keep working in airplane mode. If a feature works with no signal at all, it is genuinely on-device; if it stops the moment you lose connection, it was running in the cloud all along."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an NPU in a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An NPU, or neural processing unit, is a part of a phone chip built to run the matrix math neural networks are made of. Apple's Neural Engine, Qualcomm's Hexagon, and Google's Tensor include one alongside the CPU and GPU. A flagship phone's NPU delivers tens of trillions of operations per second, enough to run AI models all day on battery."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prism-spectrum-1wd.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blogs",
+      "item": "https://prism-spectrum-1wd.pages.dev/blogs.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "On-Device AI: Why Your Phone Wants to Think for Itself",
+      "item": "https://prism-spectrum-1wd.pages.dev/blog/on-device-ai-explained/"
+    }
+  ]
 }
   </script>
   <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
@@ -124,6 +191,22 @@
     }
     .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
     .editorial-prose pre code { background: transparent; padding: 0; }
+    /* GFM comparison tables — flat like the rest of the reader: no outer
+       border, no shadow, no background; hairline row separators only.
+       (css/site.css has no prose table rules — Tailwind's reset only sets
+       border-collapse — so these live here with the other prose rules.) */
+    .editorial-prose .md-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .editorial-prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .editorial-prose th {
+      text-align: left; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; padding: 0.5rem 0.75rem 0.5rem 0;
+      border-bottom: 2px solid #153328; white-space: nowrap;
+    }
+    .editorial-prose td {
+      padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid #e6dfd3;
+      vertical-align: top; color: #262420;
+    }
+    .editorial-prose th:last-child, .editorial-prose td:last-child { padding-right: 0; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #f3eee6; }
     ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
@@ -154,6 +237,7 @@
         <span id="bookmarkIcon">☆</span>
         <span id="bookmarkLabel">Save</span>
       </button>
+      <a href="/saved.html" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">Saved</a>
       <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
         Share
       </button>
@@ -193,23 +277,27 @@
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">ON-DEVICE AI: WHY YOUR PHONE WANTS TO THINK FOR ITSELF</h1>
           <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">EDGE AI</p>
+
+          <div id="shortAnswer" class="short-answer mt-5 rounded-2xl bg-[#f0ebe1] px-4 py-3.5 sm:px-5">
+            <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-1.5">The short answer</div>
+            <p class="text-[15px] leading-relaxed text-[#262420] m-0">On-device AI runs models on your phone&#39;s own chip instead of a distant server, so features work offline, answer faster, and your voice and photos never leave the device. Small models handle narrow jobs well but can&#39;t match cloud giants at open-ended reasoning, so honest products use a hybrid of both.</p>
+          </div>
         </div>
 
         <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
-<p>For the last few years, every smart feature on your phone has quietly phoned home. You ask for a transcription, a translation, or a photo edit, and the request travels to a distant server, gets processed, and comes back. It works — until the connection drops, the server is busy, or you start wondering who else is reading your voice notes. On-device AI is the industry&#39;s answer: do the thinking on the phone itself.</p>
+<p>For the last few years, every smart feature on your phone has quietly phoned home: you ask for a transcription, a translation, or a photo edit, and the request travels to a distant server, gets processed, and comes back. It works — until the connection drops, the server is busy, or you start wondering who else is reading your voice notes. On-device AI is the industry&#39;s answer: do the thinking on the phone itself.</p>
 <h2>What changes when the AI lives in your pocket</h2>
-<p>Running AI locally changes three things at once. The first is speed. There is no round trip to a server, so transcription, translation, and photo edits start instantly and keep working in airplane mode. The second is privacy. Your voice, your photos, and your messages never leave the device, which is a meaningful difference when the task involves your health records or your children&#39;s photos. The third is cost: the company running the service does not have to pay for server time on every request, so the feature can stay free.</p>
-<p>None of this is new in principle. Your phone has been doing on-device face recognition and keyboard predictions for years. What changed is scale: the models got small enough, and the chips got fast enough, that much bigger jobs — summarizing a long article, translating a conversation live, removing a stranger from a photo — now fit in your pocket.</p>
+<p>Running AI locally changes three things at once: speed, privacy, and cost. There&#39;s no round trip to a server, so transcription, translation, and photo edits start instantly and keep working in airplane mode. Your voice, photos, and messages never leave the device — a real difference when the task involves health records or your children&#39;s photos. And the company doesn&#39;t have to pay for server time on every request, so the feature can stay free.</p>
+<p>None of this is new in principle — your phone has done on-device face recognition and keyboard predictions for years. What changed is scale: the models got small enough, and the chips got fast enough, that bigger jobs like live translation and removing a stranger from a photo now fit in your pocket.</p>
 <p><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A smartphone held in one hand" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
-<p><em>Photo: a smartphone held in one hand — the computer that now does its own thinking.</em></p>
+<p><em>Photo: a smartphone in one hand — the computer that now does its own thinking.</em></p>
 <h2>The hardware that made it possible: NPUs</h2>
-<p>The quiet hero of on-device AI is a piece of silicon most people have never heard of: the NPU, or neural processing unit. Modern phone chips — Apple&#39;s Neural Engine, Qualcomm&#39;s Hexagon, Google&#39;s Tensor — now include a dedicated NPU alongside the CPU and GPU, designed to do one thing very efficiently: run the matrix math that neural networks are made of. A flagship phone today delivers tens of trillions of operations per second from its NPU, a figure that would have required a server rack a decade ago.</p>
-<p>Laptops have joined in too: Intel&#39;s Core Ultra, AMD&#39;s Ryzen AI, and Apple&#39;s M-series chips all ship with NPUs, and Microsoft&#39;s Copilot+ PCs require one. The point is efficiency, not raw speed — an NPU can run a small model all day on battery power, which is exactly what a phone or laptop needs.</p>
+<p>The quiet hero of on-device AI is a piece of silicon most people have never heard of: the NPU, or neural processing unit. Modern phone chips — Apple&#39;s Neural Engine, Qualcomm&#39;s Hexagon, Google&#39;s Tensor — include a dedicated NPU alongside the CPU and GPU, built to run the matrix math neural networks are made of. A flagship phone&#39;s NPU now delivers tens of trillions of operations per second, a figure that would have needed a server rack a decade ago.</p>
+<p>Laptops have joined in too: Intel&#39;s Core Ultra, AMD&#39;s Ryzen AI, and Apple&#39;s M-series chips all ship with NPUs, and Microsoft&#39;s Copilot+ PCs require one. The point is efficiency — an NPU can run a small model all day on battery power. For the laptop side, see <a href="/blog/laptop-npu-explained/">what the NPU in your next laptop actually does</a> and the <a href="/category/laptops/">laptops hub</a>.</p>
 <h2>What actually runs on-device today</h2>
-<p>The list is longer than most people realize. Dictation and live captions run locally on modern phones, turning speech into text without sending a word anywhere. Live translation — two people speaking different languages, each hearing the other in their own tongue — now works on-device on flagship phones. Photo tools like object removal, unblur, and night-mode processing run on the phone&#39;s NPU before the image ever leaves the gallery. Face unlock, spam filtering, keyboard predictions, and on-device voice assistants all run locally too.</p>
-<p>The newest arrivals are the small language models: Apple&#39;s on-device model behind Apple Intelligence, Google&#39;s Gemini Nano, and similar compact models from other makers. These are language models with a few billion parameters, shrunk down through a technique called quantization — storing their numbers in fewer bits so the whole model fits in a few gigabytes of memory. They can summarize a thread or proofread a note without a connection — less capable than the cloud giants, but yours, and they work in a tunnel.</p>
+<p>The list is longer than most people realise. Dictation and live captions run locally, turning speech into text without sending a word anywhere. Live translation now works on-device on flagship phones. Photo tools like object removal, unblur, and night-mode processing run on the phone&#39;s NPU before the image leaves the gallery. Face unlock, spam filtering, keyboard predictions, and voice assistants all run locally too.</p>
+<p>The newest arrivals are the small language models: Apple&#39;s on-device model behind Apple Intelligence, Google&#39;s Gemini Nano, and similar compact models. They have a few billion parameters, shrunk through quantisation — storing their numbers in fewer bits so the model fits in a few gigabytes of memory. They can summarise a thread or proofread a note offline: less capable than the cloud giants, but yours, and they work in a tunnel.</p>
 <h2>The trade-off nobody mentions</h2>
-<p>Small models are not as clever as big ones. A model that fits on a phone has a fraction of the knowledge of the giant models running in data centers, and it shows. On-device AI is excellent at narrow, well-defined jobs: transcribe this, translate that, sharpen this photo. It is weaker at open-ended reasoning, long documents, and anything that needs knowledge of the wider world.</p>
 
           <div id="midArticleAd" class="mid-article-ad my-8 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 sm:p-5" role="complementary" aria-label="Advertisement">
             <div class="flex items-center justify-center gap-2 mb-3">
@@ -223,19 +311,40 @@
             </div>
             <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
           </div>
-<p>That is why the honest products use a hybrid: small jobs on the device, hard jobs in the cloud, with a clear line between them. The trick is knowing which is which. If a feature works in airplane mode, it is on-device. If it stops the moment you lose signal, it was never really yours.</p>
+<p>Small models are not as clever as big ones. A model that fits on a phone has a fraction of the knowledge of the giant models in data centers, and it shows. On-device AI is excellent at narrow jobs — transcribe this, translate that, sharpen this photo — and weaker at open-ended reasoning, long documents, and anything needing knowledge of the wider world.</p>
+<p>That&#39;s why the honest products use a hybrid: small jobs on the device, hard jobs in the cloud. If a feature works in airplane mode, it&#39;s on-device; if it stops the moment you lose signal, it was never really yours.</p>
 <p><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A smartwatch on a wrist" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
-<p><em>Photo: a smartwatch — small devices like this can only run AI locally, so on-device models are their only option.</em></p>
+<p><em>Photo: a smartwatch — small devices can only run AI locally.</em></p>
 <h2>The privacy line: hybrid done right vs done badly</h2>
-<p>On-device processing is the strongest privacy promise a company can make, because it is enforced by physics rather than by a policy document — data that never leaves the device cannot leak, be sold, or be subpoenaed from a server. But the promise only holds if the company is honest about where the line is: a feature marketed as &quot;private&quot; that quietly sends your request to the cloud teaches users to trust a boundary that does not exist.</p>
-<p>The cautionary tale is Microsoft&#39;s Recall, announced in 2024: a feature that screenshotted everything on a Windows PC and analyzed it locally. The processing was on-device, but the idea of a searchable archive of everything you had ever seen on your screen alarmed security researchers so much that Microsoft delayed the launch and rebuilt it with encryption and opt-in controls. The lesson is that &quot;on-device&quot; is not automatically safe — what matters is what is stored, who can read it, and whether you chose it.</p>
+<p>On-device processing is the strongest privacy promise a company can make, because it&#39;s enforced by physics rather than by a policy document — data that never leaves the device can&#39;t leak, be sold, or be subpoenaed from a server. But the promise only holds if the company is honest about where the line is: a feature marketed as &quot;private&quot; that quietly sends your request to the cloud teaches users to trust a boundary that doesn&#39;t exist.</p>
+<p>The cautionary tale is Microsoft&#39;s Recall, announced in 2024: a feature that screenshotted everything on a Windows PC and analysed it locally. The idea of a searchable archive of everything you&#39;d ever seen on your screen alarmed security researchers so much that Microsoft delayed the launch and rebuilt it with encryption and opt-in controls. The lesson: &quot;on-device&quot; isn&#39;t automatically safe — what matters is what is stored, who can read it, and whether you chose it.</p>
 <h2>What to look for as a buyer</h2>
-<p>The practical signs of good on-device AI are easy to test. Does live transcription work without internet? Does the photo editor remove objects while you are offline? Does the voice assistant answer basic questions in a tunnel? If yes, the phone is doing real local work, and that work will still be there in five years, long after the company&#39;s servers have changed.</p>
-<p>Ask two questions before you buy: which features work in airplane mode, and can I see — in plain language — what leaves the device? A manufacturer that answers both clearly is selling you a real feature. One that hides behind the word &quot;AI&quot; is selling you a logo.</p>
+<p>The signs of good on-device AI are easy to test: does live transcription work without internet? Does the photo editor remove objects while you&#39;re offline? Does the voice assistant answer basic questions in a tunnel? If yes, the phone is doing real local work that will still be there in five years, long after the company&#39;s servers have changed.</p>
+<p>Ask two questions before you buy: which features work in airplane mode, and can I see — in plain language — what leaves the device? A manufacturer that answers both clearly is selling a real feature; one that hides behind &quot;AI&quot; is selling a logo. The same scepticism pays off elsewhere — see our <a href="/blog/ai-gadget-hangover/">AI gadget hangover</a> and the <a href="/category/smartphones/">smartphones hub</a>.</p>
 <h2>What comes next</h2>
-<p>The next step is not bigger models on your phone, but smaller ones in more places: earbuds that translate in real time, glasses that describe the world to you, watches that summarize your day. The pattern is the same every time — a job that once needed a server moves onto the device, and then it becomes something you stop thinking about.</p>
-<p>On-device AI will not arrive with a keynote and fireworks. It will arrive the way good infrastructure always does: gradually, then all at once. One day your phone translates a conversation without a connection, summarizes a meeting without uploading it, and edits a photo without asking a server for permission — and you will stop noticing, because it will simply feel like the phone works. That is the point. The best AI is the kind you never have to think about, because it never leaves your pocket.</p>
+<p>The next step isn&#39;t bigger models on your phone, but smaller ones in more places: earbuds that translate in real time, glasses that describe the world, watches that summarise your day. It will arrive gradually, then all at once — until your phone translates a conversation without a connection, and you stop noticing, because it simply feels like the phone works.</p>
         </div>
+
+        <section id="faq" class="faq-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Frequently asked questions</h2>
+            <h3>What is on-device AI?</h3>
+            <p>On-device AI means the model runs on your phone, laptop, or wearable instead of on a company&#39;s server. Your voice, photos, and messages are processed by the device&#39;s own chip, using an NPU, and never sent anywhere. Models like Apple&#39;s on-device model and Google&#39;s Gemini Nano are shrunk through quantisation to fit in a few gigabytes of memory.</p>
+            <h3>Is on-device AI more private than cloud AI?</h3>
+            <p>Yes. Data that never leaves the device cannot leak or be subpoenaed from a server, so privacy is enforced by physics, not by a policy document. But the promise holds if the company is clear about the line: a feature marketed as private that sends requests to the cloud misleads users about a boundary that isn&#39;t real.</p>
+            <h3>Does on-device AI work without the internet?</h3>
+            <p>Yes. With no round trip to a server, transcription, translation, and photo edits start instantly and keep working in airplane mode. If a feature works with no signal at all, it is genuinely on-device; if it stops the moment you lose connection, it was running in the cloud all along.</p>
+            <h3>What is an NPU in a phone?</h3>
+            <p>An NPU, or neural processing unit, is a part of a phone chip built to run the matrix math neural networks are made of. Apple&#39;s Neural Engine, Qualcomm&#39;s Hexagon, and Google&#39;s Tensor include one alongside the CPU and GPU. A flagship phone&#39;s NPU delivers tens of trillions of operations per second, enough to run AI models all day on battery.</p>
+        </section>
+
+        <section id="sources" class="sources-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Sources &amp; further reading</h2>
+          <ul>
+            <li><a href="https://www.apple.com/apple-intelligence/" target="_blank" rel="noopener">Apple Intelligence — Apple</a></li>
+            <li><a href="https://developer.android.com/ai/gemini-nano" target="_blank" rel="noopener">Gemini Nano — Android Developers</a></li>
+            <li><a href="https://pcnmobile.com/microsoft-delayed-windows-recall-after-security-concerns-what-changed-and-when-it-arrived/" target="_blank" rel="noopener">Why Microsoft delayed Recall — PCNMobile</a></li>
+          </ul>
+        </section>
       </article>
 
       <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH).
@@ -270,15 +379,15 @@
 
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">01</span>
-                <span>For the last few years, every smart feature on your phone has quietly phoned home.</span>
+                <span>For the last few years, every smart feature on your phone has quietly phoned home: you ask for a transcription, a translation, or a photo edit, and the request travels to a distant server, gets processed, and comes back.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">02</span>
-                <span>Running AI locally changes three things at once.</span>
+                <span>Running AI locally changes three things at once: speed, privacy, and cost.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">03</span>
-                <span>None of this is new in principle.</span>
+                <span>None of this is new in principle — your phone has done on-device face recognition and keyboard predictions for years.</span>
               </li>
           </ul>
         </div>

@@ -1,19 +1,20 @@
 ---
 title: "Your Next Laptop Has an NPU. Here's What It Actually Does"
 category: "AI & Future"
+short_answer: "An NPU is a small, power-efficient chip that runs AI jobs like background blur, live captions, and noise removal on your laptop without waking the processor or draining the battery. Don't pay extra for one in 2026 — buy the laptop you like, and treat a capable NPU as a bonus that will matter more as software catches up."
 ---
 
 # Your Next Laptop Has an NPU. Here's What It Actually Does
 
-Open a laptop listing today and you will see a new acronym next to the processor: NPU, the neural processing unit. It is marketed like a revolution. In practice it is something much more ordinary and much more useful — a small, efficient chip that runs AI jobs without waking up the rest of the machine. It will not change your life this year. It will quietly make a handful of everyday things better, and that is exactly the point.
+Open a [laptop](/category/laptops/) listing today and you will see a new acronym next to the processor: NPU, the neural processing unit — marketed like a revolution. In practice it is something much more ordinary and much more useful — a small, efficient chip that runs AI jobs without waking up the rest of the machine. It will quietly make a handful of everyday things better.
 
-The confusion is understandable. Laptop makers have spent years selling you on speed: faster processors, more cores, bigger numbers. Now they are selling you on a different kind of speed — the speed of a small task done locally, instantly, without draining the battery. To understand whether that matters to you, it helps to know what the chip actually is, what it does today, and what the marketing numbers do and do not mean.
+Laptop makers have spent years selling you on speed: faster processors, more cores, bigger numbers. Now they are selling you on a different kind of speed — a small task done locally, instantly, without draining the battery.
 
 ## What an NPU is, in plain words
 
-Your laptop already has a CPU for general work and a GPU for graphics. An NPU is a third specialist. It is designed for one job: running machine-learning calculations, the kind behind voice transcription, background blur, photo enhancement, and live captions. It does that job using far less power than the CPU or GPU would, which means these features can run all day without draining the battery or spinning up the fans.
+Your laptop already has a CPU and a GPU. An NPU is a third specialist. It is designed for one job: running machine-learning calculations — voice transcription, background blur, photo enhancement, live captions. It does that job using far less power than the CPU or GPU would, so these features can run all day without draining the battery.
 
-Think of it like the difference between hiring a general handyman and a locksmith. The handyman can pick a lock eventually. The locksmith does it in seconds, quietly, with the right tools. The NPU is the locksmith for AI math. The CPU can run the same calculations — it is a general-purpose chip, and it can do almost anything — but it does them slowly and wastefully, the way a handyman picks a lock with a paperclip. The GPU is faster, but it is a power-hungry beast built for rendering game worlds, and waking it up for a background blur is like hiring a crane to hang a picture.
+Think of it as the difference between a general handyman and a locksmith. The handyman can pick a lock eventually. The locksmith does it in seconds, quietly, with the right tools. The CPU can run the same calculations, but it does them slowly and wastefully — the way a handyman picks a lock with a paperclip. The GPU is faster, but it is built for rendering game worlds, and waking it up for a background blur is like hiring a crane to hang a picture.
 
 ![A modern laptop on a desk showing its screen](https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80)
 
@@ -21,17 +22,25 @@ Think of it like the difference between hiring a general handyman and a locksmit
 
 ## What it does for you right now
 
-Today, the honest list of things an NPU actually improves is short but real. Video calls look and sound better: background blur, eye-contact correction, and noise removal run on the NPU instead of heating up the processor. Live captions and transcription work offline, which matters on a plane or in a place with bad internet. Photo apps remove objects and upscale images faster. And Windows and macOS are quietly moving small AI features onto the NPU so the battery lasts longer while they run.
+Today, the honest list of things an NPU actually improves is short but real. Video calls look and sound better: background blur, eye-contact correction, and noise removal run on the NPU instead of heating up the processor. Live captions and transcription work offline, which matters on a plane or in a place with bad internet. Photo apps remove objects and upscale images faster.
 
-Offline transcription is the second genuinely useful benefit. Dictate a note, caption a video, or transcribe a lecture without an internet connection, and the NPU handles it on the device. For students, journalists, and anyone who works in places with unreliable Wi-Fi, that is a real change, not a demo feature.
+Offline transcription is the second genuinely useful benefit. Dictate a note, caption a video, or transcribe a lecture without an internet connection, and the NPU handles it on the device.
 
-What it does not do — yet — is make your laptop magically intelligent. It will not write your reports, and it will not turn a slow laptop into a fast one. Most of the big AI features people talk about still run in the cloud, on servers far away, because they need far more power than any laptop chip can provide. A chatbot that can reason about a long document, or an image generator that paints in seconds, needs a data centre. The NPU handles the small, constant jobs. The cloud still handles the big, occasional ones.
+What it does not do — yet — is make your laptop magically intelligent. It will not write your reports or turn a slow laptop into a fast one. Most big AI features still run in the cloud, because they need far more power than any laptop chip can provide. The NPU handles the small, constant jobs. The cloud still handles the big, occasional ones — the split our [on-device AI explainer](/blog/on-device-ai-explained/) goes into in more detail.
 
 ## The number that matters, and the one that doesn't
 
-Manufacturers advertise TOPS — trillions of operations per second — the way they used to advertise gigahertz. A bigger TOPS number sounds better, and it is not meaningless: it tells you how much AI math the chip can chew through. But it tells you nothing about which apps actually use the NPU, how good those apps are, or whether the feature you want runs locally at all.
+Manufacturers advertise TOPS — trillions of operations per second — the way they used to advertise gigahertz. A bigger number sounds better, and it is not meaningless: it tells you how much AI math the chip can chew through. But it says nothing about which apps actually use the NPU.
 
-Here is the practical test. Before paying extra for a high-TOPS laptop, check the software you actually use. Does your video app offload blur to the NPU? Does your photo editor? Does your operating system? If the answer is no for everything you run, the NPU is a spare room in a house you never visit — nice to have, not worth paying for.
+One number has a real line attached to it. Microsoft's Copilot+ PC badge requires an NPU rated at 40 TOPS or more, plus 16 GB of RAM and 256 GB of storage. Below that line, a laptop can still run everyday on-device features, but it doesn't unlock Microsoft's on-device AI features.
+
+| NPU rating | What it means in practice |
+|---|---|
+| Under 40 TOPS | Runs everyday on-device features like background blur and noise removal, but doesn't unlock Microsoft's Copilot+ PC features. |
+| 40 TOPS and above | Meets the Copilot+ PC bar, with 16 GB of RAM and 256 GB of storage also required — the on-device AI features switch on. |
+| 45–50 TOPS | Where today's flagship laptop NPUs sit: Snapdragon X at 45, Intel Core Ultra 200V at 48, AMD Ryzen AI 300 at up to 50. |
+
+Here is the practical test. Before paying extra, check the software you actually use: does your video app offload blur to the NPU? Does your photo editor? If the answer is no, the NPU is a spare room in a house you never visit — nice to have, not worth paying for.
 
 ![A close-up of a computer processor chip](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80)
 
@@ -39,18 +48,40 @@ Here is the practical test. Before paying extra for a high-TOPS laptop, check th
 
 ## The battery story nobody tells
 
-The most honest reason to care about an NPU is not intelligence at all. It is battery life. Every AI feature that runs on the CPU costs battery, and AI features are becoming part of everything: search, photos, email summaries, meeting notes. If all of that ran on the main processor, your laptop would die by lunch. The NPU is the industry's answer to that problem — a way to add clever features without subtracting hours from the battery.
-
-That is why the chip is appearing first in thin, light laptops, the machines where battery and silence matter most. A gaming laptop with a huge battery and loud fans does not need an NPU as urgently. An ultrabook that promises eighteen hours of life does. The NPU is what makes that promise survivable in a world where every app wants to be a little bit intelligent.
+The most honest reason to care about an NPU is not intelligence at all. It is battery life. Every AI feature that runs on the CPU costs battery, and AI features are becoming part of everything: search, photos, email summaries, meeting notes. If all of that ran on the main processor, your laptop would die by lunch. It's the same thinking behind keeping your [phone battery](/blog/phone-battery-health-guide/) healthy.
 
 ## Should you pay extra for one?
 
-For most buyers in 2026, the answer is simple: do not pay a premium for the NPU alone. Buy the laptop with the screen, keyboard, battery, and build quality you want. If it happens to include a capable NPU, consider it a bonus that will matter more next year than this one, as more apps learn to use it.
+For most buyers in 2026, do not pay a premium for the NPU alone. Buy the laptop with the screen, keyboard, battery, and build quality you want. A capable NPU is a bonus that will matter more next year than this one.
 
-There are exceptions. If you spend your whole day on video calls, the quiet, cool, long-lasting NPU laptop is genuinely the better tool, and it is worth choosing a model that has one. If you transcribe interviews, caption videos, or edit photos on the go, the same applies. And if you keep laptops for four or five years, buying one with a capable NPU today is a reasonable bit of future-proofing, because the software that uses it will only grow during the years you own the machine.
+There are exceptions. If you spend your whole day on video calls, the quiet, cool, long-lasting NPU laptop is genuinely the better tool. And if you keep laptops for four or five years, buying one with a capable NPU today is reasonable future-proofing, because the software that uses it will only grow.
 
 ![A person working on a laptop in a bright office](https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1200&q=80)
 
 *Photo: a person working on a laptop in a bright office.*
 
-The NPU is not a revolution you need to rush toward. It is infrastructure — the quiet plumbing that will make on-device AI feel normal. The laptops worth buying are the ones that are good laptops first. The NPU just helps them stay quiet while they do clever things in the background. In a year or two, you will stop noticing it entirely, and that will be the sign it worked. The best infrastructure is the kind you forget is there.
+The NPU is not a revolution you need to rush toward. It is infrastructure — the quiet plumbing that will make on-device AI feel normal. The laptops worth buying are the ones that are good laptops first.
+
+## Frequently asked questions
+
+### What does an NPU do in a laptop?
+
+An NPU runs AI jobs — background blur, eye-contact correction, noise removal, live captions, and photo enhancement — using far less power than the CPU or GPU. It handles small, constant AI tasks locally, so those features can run all day without draining the battery or spinning up the fans.
+
+### Do I need an NPU in my laptop?
+
+Not yet, for most people. If you spend your day on video calls, transcribe interviews, or caption videos, an NPU laptop is genuinely the better tool. Otherwise, buy the laptop with the screen, keyboard, battery, and build you want — a capable NPU is a bonus that matters more next year than this one.
+
+### What is a good TOPS rating for a laptop NPU?
+
+Forty TOPS is the line that matters. Microsoft requires an NPU rated at 40 TOPS or more, plus 16 GB of RAM and 256 GB of storage, for a laptop to earn the Copilot+ PC badge. Above that, more TOPS buys headroom for future software — but it says nothing about which of your apps actually use the NPU.
+
+### Will an NPU make my laptop faster?
+
+No. An NPU doesn't speed up games, video exports, or spreadsheets, and it won't turn a slow laptop into a fast one. It only accelerates small AI jobs, and most big AI features still run in the cloud. What it does protect is battery life — AI features run on the NPU instead of the power-hungry main processor.
+
+## Sources & further reading
+
+- [PCWorld — What the heck is an NPU, anyway?](https://www.pcworld.com/article/2457268/what-the-heck-is-an-npu-anyway-everything-you-need-to-know.html)
+- [Engadget — What does an NPU do and why do so many laptops have them?](https://www.engadget.com/2311854/what-is-npu-why-many-laptops-have-them/)
+- [TechDaily — What Is an NPU? Do You Need One in 2026?](https://techdaily.ai/blog/what-is-an-npu/)

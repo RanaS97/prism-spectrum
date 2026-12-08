@@ -527,10 +527,10 @@
             HONEST TECH FINDS
           </div>
           <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
-            Subscribe to the Editorial Dispatch
+            The Editorial Dispatch — Coming Soon
           </h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-md">
-            Get new honest picks, buying guides and stories about tech and the internet, once a week.
+            Our newsletter isn&rsquo;t live yet. If you leave your email here, it is saved only in this browser &mdash; it is not sent to us and does not subscribe you to anything.
           </p>
 
           <form id="footer-newsletter-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-md pt-1">
@@ -546,7 +546,7 @@
               type="submit"
               class="px-5 py-2.5 rounded-full bg-amber-300 hover:bg-amber-200 text-black font-semibold text-xs sm:text-sm transition shrink-0"
             >
-              Subscribe &rarr;
+              Save on This Device &rarr;
             </button>
           </form>
           <p id="footer-newsletter-status" class="font-mono-tech text-[11px] text-emerald-400 min-h-[16px]"></p>
@@ -977,7 +977,7 @@
             if (!saved.includes(emailVal)) saved.push(emailVal);
             localStorage.setItem('prism-newsletter', JSON.stringify(saved));
           } catch (err) { /* private mode: skip the local save */ }
-          footerNewsletterStatus.textContent = 'Saved on this device. Newsletter emails aren’t set up yet — no confirmation email was sent.';
+          footerNewsletterStatus.textContent = 'Saved on this device only. The newsletter isn’t live yet — nothing was sent to us and no confirmation email was sent.';
           footerNewsletterForm.reset();
           setTimeout(() => {
             footerNewsletterStatus.textContent = '';
@@ -990,7 +990,7 @@
         privacy: {
           tag: 'PRIVACY POLICY',
           title: 'Privacy & Data Protection',
-          body: 'Honest Tech Finds collects as little as possible. Your email is used only if you subscribe to the newsletter, and it is never sold or shared. We do not track you across the web.'
+          body: 'Honest Tech Finds collects as little as possible. The newsletter is not live yet: if you leave your email in the form, it is saved only in this browser and is never sent to us. We do not track you across the web.'
         },
         terms: {
           tag: 'TERMS OF SERVICE',

@@ -18,6 +18,7 @@
   <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blog/mechanical-keyboard-rabbit-hole/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
   <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-08" />
   <meta property="article:section" content="Design &amp; Craft" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Mechanical Keyboard Rabbit Hole (And How to Escape It) | Honest Tech Finds Blog" />
@@ -41,7 +42,7 @@
     "url": "https://prism-spectrum-1wd.pages.dev"
   },
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-08",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://prism-spectrum-1wd.pages.dev/blog/mechanical-keyboard-rabbit-hole/"
@@ -49,6 +50,100 @@
   "articleSection": "Design & Craft",
   "inLanguage": "en",
   "url": "https://prism-spectrum-1wd.pages.dev/blog/mechanical-keyboard-rabbit-hole/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should I look for in my first mechanical keyboard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three decisions matter: layout, switches, and connection. Most people are happiest with a 75 percent layout, linear switches as a safe default, and a hot-swappable board so you can change switches later without soldering. Add Bluetooth plus USB-C and you've covered a laptop, a tablet, and a desktop with one board."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between linear, tactile, and clicky switches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Linear switches press smoothly with no bump; tactile switches add a small bump halfway down; clicky switches add an audible click as well. None is objectively best — it's a preference, like a fountain pen versus a gel pen. Try them first if you can, and avoid clicky switches if you share a room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does hot-swappable mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A hot-swappable keyboard lets you pull switches out and push new ones in without soldering. It's worth the small premium on a first board, because you don't yet know which switch you like, and it lets you replace a failed switch in minutes. Just check that replacement switches actually fit your board before buying them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are mechanical keyboards worth it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you type for hours every day, yes. A mechanical switch registers before it bottoms out, which is easier on your fingers, and the feel stays consistent for years, unlike rubber domes that wear out. You don't need an expensive one — a well-chosen board, the right switches, and keycaps you like is 95 percent of the experience."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which keyboard layout is best for beginners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 75 percent layout is the sweet spot for most people: it keeps the keys you actually use, drops the number pad and some spacing, and gives your mouse room to move. Go full-size only if you type numbers all day, and skip tiny 60 percent boards until you know which keys you can live without."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prism-spectrum-1wd.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blogs",
+      "item": "https://prism-spectrum-1wd.pages.dev/blogs.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The Mechanical Keyboard Rabbit Hole (And How to Escape It)",
+      "item": "https://prism-spectrum-1wd.pages.dev/blog/mechanical-keyboard-rabbit-hole/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "The Mechanical Keyboard Rabbit Hole (And How to Escape It)",
+  "description": "Why mechanical keyboards feel different, the three decisions that matter for a first board, and how to enjoy the hobby without falling down the rabbit hole.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "The three decisions that matter",
+      "text": "If you are buying your first mechanical keyboard, only three decisions really matter — everything else is decoration."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "The way out",
+      "text": "The escape is not to quit — it is to stop chasing the perfect keyboard and enjoy the good one you have. A well-chosen board, the right switches, and keycaps you like — that is 95 percent of the experience. The last 5 percent costs ten times as much and matters mostly to people who type for a living and post about it."
+    }
+  ]
 }
   </script>
   <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
@@ -124,6 +219,22 @@
     }
     .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
     .editorial-prose pre code { background: transparent; padding: 0; }
+    /* GFM comparison tables — flat like the rest of the reader: no outer
+       border, no shadow, no background; hairline row separators only.
+       (css/site.css has no prose table rules — Tailwind's reset only sets
+       border-collapse — so these live here with the other prose rules.) */
+    .editorial-prose .md-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .editorial-prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .editorial-prose th {
+      text-align: left; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; padding: 0.5rem 0.75rem 0.5rem 0;
+      border-bottom: 2px solid #153328; white-space: nowrap;
+    }
+    .editorial-prose td {
+      padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid #e6dfd3;
+      vertical-align: top; color: #262420;
+    }
+    .editorial-prose th:last-child, .editorial-prose td:last-child { padding-right: 0; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #f3eee6; }
     ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
@@ -154,6 +265,7 @@
         <span id="bookmarkIcon">☆</span>
         <span id="bookmarkLabel">Save</span>
       </button>
+      <a href="/saved.html" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">Saved</a>
       <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
         Share
       </button>
@@ -193,22 +305,27 @@
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">THE MECHANICAL KEYBOARD RABBIT HOLE</h1>
           <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">KEYBOARDS &amp; CRAFT</p>
+
+          <div id="shortAnswer" class="short-answer mt-5 rounded-2xl bg-[#f0ebe1] px-4 py-3.5 sm:px-5">
+            <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-1.5">The short answer</div>
+            <p class="text-[15px] leading-relaxed text-[#262420] m-0">A mechanical keyboard is worth it if you type for hours a day — switches under each key feel better and last longer than rubber domes. For a first board, pick a hot-swappable 75 percent layout with linear switches and Bluetooth plus USB-C. Then stop: one board, switches you like, and keycaps you enjoy is 95 percent of the experience.</p>
+          </div>
         </div>
 
         <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
-<p>It starts innocently. Your laptop keyboard feels mushy, so you buy a mechanical keyboard. It feels wonderful. Then someone online mentions switches, and keycaps, and suddenly you are watching a video of a person lubing stabilizers at midnight. Welcome to the rabbit hole. It is deep, expensive, and — if you are careful — genuinely enjoyable.</p>
-<p>There is no shame in falling in. A keyboard is the thing you touch more than any other object you own, for hours every day. Caring about how it feels is not a strange obsession; it is the same instinct that makes a chef care about a knife or a writer care about a pen. The trick is to enjoy the hobby without letting it eat your wallet, your desk, and your evenings. This guide is the map out — or at least the map to the good part, before the spending starts.</p>
+<p>It starts innocently. Your laptop keyboard feels mushy, so you buy a <a href="/category/keyboards-mice/">mechanical keyboard</a>. It feels wonderful. Then someone online mentions switches, and keycaps, and suddenly you are watching a video of a person lubing stabilizers at midnight. Welcome to the rabbit hole.</p>
+<p>There is no shame in falling in: a keyboard is the thing you touch most, for hours every day. Caring about how it feels is the same instinct that makes a chef care about a knife or a writer care about a pen. The trick is to enjoy the hobby without letting it eat your wallet and your evenings.</p>
 <h2>Why mechanical keyboards feel different</h2>
-<p>A laptop keyboard uses a rubber dome under each key. Press it, and the dome collapses. A mechanical keyboard uses an individual switch under each key: a spring, a stem, and metal contacts. The result is a keypress with a clear, consistent feel and sound, and a key that registers before it bottoms out, which is easier on your fingers over a long day.</p>
-<p>The feel depends on the switch. Linear switches press smoothly, with no bump. Tactile switches have a small bump halfway down. Clicky switches add an audible click. None of them is objectively best — it is a preference, like the difference between a fountain pen and a gel pen. The only way to know yours is to try them.</p>
+<p>A laptop keyboard uses a rubber dome under each key: press it, and the dome collapses. A mechanical keyboard uses an individual switch under each key: a spring, a stem, and metal contacts. The result is a keypress with a clear, consistent feel and sound, and a key that registers before it bottoms out — easier on your fingers over a long day.</p>
+<p>The feel depends on the switch: linear switches press smoothly, with no bump; tactile switches have a small bump halfway down; clicky switches add an audible click. None is objectively best — it is a preference, like a fountain pen versus a gel pen. The only way to know yours is to try them.</p>
 <p><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A mechanical keyboard with colourful keycaps on a desk" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: a mechanical keyboard with colourful keycaps on a desk.</em></p>
 <h2>The three decisions that matter</h2>
-<p>If you are buying your first mechanical keyboard, only three decisions really matter. Everything else is decoration.</p>
-<p>First, layout. A full-size board has a number pad; a 75-percent board drops it and the function row spacing to save desk space; a 65-percent board is smaller still. Most people are happiest with 75 percent — it keeps the keys they use and gives the mouse room to move.</p>
-<p>Second, switches. If you work in a shared room, avoid clicky switches unless you enjoy being disliked. Linear switches are the safe default for typing and gaming. Hot-swappable boards let you change switches later without soldering, and they are worth the small premium for a first board.</p>
-<p>Third, connection. A board that does both Bluetooth and USB-C covers a laptop, a tablet, and a desktop without a drawer full of cables. Wired-only boards are fine for a single desk, but flexibility is worth having.</p>
-<p>Connection matters more than it used to, because most of us now work across more than one device. A board that pairs with three devices and switches between them with a keypress turns a cluttered desk into a calm one: one keyboard, one mouse, three machines. Wired mode still matters — it is the lowest-latency option for gaming, and it charges the board while you use it — so a board that offers both is the best of both worlds. Just check the battery life in wireless mode, and whether the board sleeps sensibly when you walk away.</p>
+<p>If you are buying your first mechanical keyboard, only three decisions really matter — everything else is decoration.</p>
+<p>First, layout. A full-size board has a number pad; a 75-percent board drops it to save desk space; a 65-percent board is smaller still. Most people are happiest with 75 percent: it keeps the keys they use and gives the mouse room to move.</p>
+<p>Second, switches. If you work in a shared room, avoid clicky switches unless you enjoy being disliked. Linear switches are the safe default. Hot-swappable boards let you change switches later without soldering, and they are worth the small premium for a first board.</p>
+<p>Third, connection. A board with both Bluetooth and USB-C covers a laptop, a tablet, and a desktop without a drawer of cables. Wired-only boards are fine for a single desk, but flexibility is worth having.</p>
+<p>Connection matters more than it used to: a board that pairs with three devices and switches between them with a keypress turns a cluttered desk into a calm one. Wired mode is still the lowest-latency option for gaming, and it charges the board while you use it — so a board that offers both is the best of both worlds.</p>
 <h2>The point of no return</h2>
 
           <div id="midArticleAd" class="mid-article-ad my-8 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 sm:p-5" role="complementary" aria-label="Advertisement">
@@ -223,19 +340,41 @@
             </div>
             <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
           </div>
-<p>The rabbit hole proper begins with keycaps. They are the most visible part of the keyboard, they come in endless colors and materials, and swapping them takes five minutes. Then come the switches, then the foam mods, then the custom cases. Each step is cheap on its own. Together they add up to a hobby with a budget.</p>
-<p>Keycaps are the gateway because they are so satisfying. Five minutes with a keycap puller and your keyboard looks completely different — a new colour, a new legend, a new personality. The material matters, too: ABS keycaps are smooth and light but shine with use, while PBT keycaps are textured, heavier, and stay looking new for years. A good set of PBT keycaps is one of the best-value upgrades in the hobby, because you touch them every time you type.</p>
+<p>The rabbit hole proper begins with keycaps. They are the most visible part of the keyboard, they come in endless colors and materials, and swapping them takes five minutes. Then come the switches, the foam mods, the custom cases. Each step is cheap on its own; together they add up.</p>
+<p>Keycaps are the gateway because they are so satisfying. Five minutes with a keycap puller and your keyboard looks completely different. The material matters, too: ABS keycaps are smooth and light but shine with use, while PBT keycaps are textured, heavier, and stay looking new for years. Keycaps are where a keyboard stops being a tool and starts being a design object — the same territory as <a href="/blog/design-of-nothing/">the Design of Nothing</a>.</p>
 <p><img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A close-up of hands typing on a mechanical keyboard" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
-<p><em>Photo: a close-up of hands typing on a mechanical keyboard.</em></p>
-<p>Here is the honest rule that keeps it fun: upgrade the thing you touch. A good set of keycaps changes how the board feels every single day. A fancy aluminum case changes how it looks in a photo. Spend on the first kind, and be suspicious of the second.</p>
+<p><em>Photo: hands typing on a mechanical keyboard.</em></p>
+<p>Here is the honest rule that keeps it fun: upgrade the thing you touch. Good keycaps change how the board feels every day. A fancy aluminum case changes how it looks in a photo. Spend on the first kind, and be suspicious of the second.</p>
 <h2>The way out</h2>
-<p>The escape from the rabbit hole is not to quit. It is to stop chasing the perfect keyboard and enjoy the good one you have. A well-chosen board, the right switches for your hands, and keycaps you like looking at — that is 95 percent of the experience. The last 5 percent costs ten times as much and matters mostly to people who type for a living and post about it.</p>
-<p>The reason the last 5 percent is so expensive is that it is not about typing any more. It is about collecting: rare switches, limited-run cases, keycap sets that sell out in minutes and resell for three times the price. Collecting is a fine hobby, but it is a different hobby from typing, and it is worth knowing which one you are doing. If you catch yourself buying a second board because the first one is not quite perfect, ask yourself what is actually wrong with the first one. Usually the answer is &quot;nothing&quot; — the itch is not a problem with the keyboard, it is the hobby itself, whispering that the next purchase will be the one.</p>
+<p>The escape is not to quit — it is to stop chasing the perfect keyboard and enjoy the good one you have. A well-chosen board, the right switches, and keycaps you like — that is 95 percent of the experience. The last 5 percent costs ten times as much and matters mostly to people who type for a living and post about it.</p>
+<p>The last 5 percent is expensive because it is not about typing any more. It is about collecting: rare switches, limited-run cases, keycap sets that sell out in minutes and resell for three times the price. If you catch yourself buying a second board because the first one is not quite perfect, ask what is actually wrong with it. Usually the answer is &quot;nothing.&quot;</p>
 <p><img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A tidy desk setup with a keyboard, monitor, and plant" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: a tidy desk setup with a keyboard, monitor, and plant.</em></p>
-<p>Set yourself a simple rule before you buy anything else: one board in use, one set of switches you like, and a budget for keycaps that you decide in advance. When you want something new, sell or trade something old first. The constraint is not a punishment — it is what keeps the hobby enjoyable instead of stressful. A shelf full of keyboards you never type on is not a collection. It is clutter with a hobby attached.</p>
-<p>Buy one good keyboard. Use it for a year. Then, if you still want more, you will know exactly what you want — and you will have earned it by actually typing on the thing. A year of daily use teaches you things no review can: which keys you actually press, whether you miss the number pad, whether your switches are too light or too heavy, whether the sound still pleases you or has started to grate. That knowledge is the real escape from the rabbit hole — not because you stop caring, but because you finally know what you care about, and you can stop buying everything else.</p>
+<p>Set a simple rule: one board in use, one set of switches you like, and a keycap budget decided in advance. When you want something new, sell or trade something old first. A shelf full of keyboards you never type on is not a collection. It is clutter with a hobby attached.</p>
+<p>Buy one good keyboard. Use it for a year. Then, if you still want more, you will know what you want. A year of daily use teaches you things no review can: which keys you actually press, whether you miss the number pad, whether your switches are too light. That knowledge is the real escape — because you finally know what you care about.</p>
         </div>
+
+        <section id="faq" class="faq-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Frequently asked questions</h2>
+            <h3>What should I look for in my first mechanical keyboard?</h3>
+            <p>Three decisions matter: layout, switches, and connection. Most people are happiest with a 75 percent layout, linear switches as a safe default, and a hot-swappable board so you can change switches later without soldering. Add Bluetooth plus USB-C and you&#39;ve covered a laptop, a tablet, and a desktop with one board.</p>
+            <h3>What is the difference between linear, tactile, and clicky switches?</h3>
+            <p>Linear switches press smoothly with no bump; tactile switches add a small bump halfway down; clicky switches add an audible click as well. None is objectively best — it&#39;s a preference, like a fountain pen versus a gel pen. Try them first if you can, and avoid clicky switches if you share a room.</p>
+            <h3>What does hot-swappable mean?</h3>
+            <p>A hot-swappable keyboard lets you pull switches out and push new ones in without soldering. It&#39;s worth the small premium on a first board, because you don&#39;t yet know which switch you like, and it lets you replace a failed switch in minutes. Just check that replacement switches actually fit your board before buying them.</p>
+            <h3>Are mechanical keyboards worth it?</h3>
+            <p>If you type for hours every day, yes. A mechanical switch registers before it bottoms out, which is easier on your fingers, and the feel stays consistent for years, unlike rubber domes that wear out. You don&#39;t need an expensive one — a well-chosen board, the right switches, and keycaps you like is 95 percent of the experience.</p>
+            <h3>Which keyboard layout is best for beginners?</h3>
+            <p>A 75 percent layout is the sweet spot for most people: it keeps the keys you actually use, drops the number pad and some spacing, and gives your mouse room to move. Go full-size only if you type numbers all day, and skip tiny 60 percent boards until you know which keys you can live without.</p>
+        </section>
+
+        <section id="sources" class="sources-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Sources &amp; further reading</h2>
+          <ul>
+            <li><a href="https://www.cherry.de/en-gb/products/switches" target="_blank" rel="noopener">CHERRY — CHERRY Switches: Mechanical, Magnetic &amp; Inductive keyboard switches</a></li>
+            <li><a href="https://mechkbguide.com/posts/choosing-your-first-mechanical-keyboard/" target="_blank" rel="noopener">MechKBGuide — How to Choose Your First Mechanical Keyboard the Smart Way</a></li>
+          </ul>
+        </section>
       </article>
 
       <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH).
@@ -274,11 +413,11 @@
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">02</span>
-                <span>There is no shame in falling in.</span>
+                <span>There is no shame in falling in: a keyboard is the thing you touch most, for hours every day.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">03</span>
-                <span>A laptop keyboard uses a rubber dome under each key.</span>
+                <span>A laptop keyboard uses a rubber dome under each key: press it, and the dome collapses.</span>
               </li>
           </ul>
         </div>

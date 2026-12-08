@@ -17,7 +17,7 @@
  *
  * Supports: #/##/### headings, **bold**, *italic*, `code`, ``` fences,
  * [text](url), ![alt](url), -/* unordered lists, 1. ordered lists,
- * > blockquotes, --- rules, paragraphs.
+ * > blockquotes, --- rules, paragraphs, GFM tables (| header | rows).
  * =============================================================================
  */
 
@@ -68,6 +68,36 @@ function renderInline(text) {
   out = out.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
   out = out.replace(/\u0000(\d+)\u0000/g, (m, i) => codeSpans[Number(i)]);
   return out;
+}
+
+/* GFM tables: split a "| a | b |" row on unescaped pipes (leading/trailing
+ * pipes are optional; "\|" is a literal pipe inside a cell). */
+function splitTableRow(line) {
+  let t = line.trim();
+  if (t.startsWith('|')) t = t.slice(1);
+  if (t.endsWith('|')) t = t.slice(0, -1);
+  const cells = [];
+  let cur = '';
+  let esc = false;
+  for (const ch of t) {
+    if (esc) { cur += ch; esc = false; continue; }
+    if (ch === '\\') { esc = true; continue; }
+    if (ch === '|') { cells.push(cur); cur = ''; continue; }
+    cur += ch;
+  }
+  cells.push(cur);
+  return cells.map(c => c.trim());
+}
+
+function isTableSeparator(line) {
+  const cells = splitTableRow(line);
+  return cells.length > 0 && cells.every(c => /^:?-{3,}:?$/.test(c));
+}
+
+function tableAlignment(cell) {
+  if (cell.startsWith(':') && cell.endsWith(':')) return 'center';
+  if (cell.endsWith(':')) return 'right';
+  return 'left';
 }
 
 /**
@@ -141,6 +171,33 @@ export function renderMarkdown(src) {
       continue;
     }
 
+    // GFM table: header row + separator row + body rows. The wrapper div
+    // gives narrow screens horizontal scroll; the table itself is flat
+    // (hairline row separators only, no outer border/shadow) per the
+    // reader's prose styling — see .editorial-prose table rules.
+    if (trimmed.startsWith('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const header = splitTableRow(trimmed);
+      const aligns = splitTableRow(lines[i + 1].trim()).map(tableAlignment);
+      const rows = [];
+      let j = i + 2;
+      while (j < lines.length && lines[j].trim().startsWith('|')) {
+        rows.push(splitTableRow(lines[j].trim()));
+        j += 1;
+      }
+      const cellHtml = (cell, idx, tag) => {
+        const align = aligns[idx] || 'left';
+        const style = align !== 'left' ? ` style="text-align:${align}"` : '';
+        return `<${tag}${style}>${renderInline(escapeHtml(cell))}</${tag}>`;
+      };
+      const thead = `<thead><tr>${header.map((c, idx) => cellHtml(c, idx, 'th')).join('')}</tr></thead>`;
+      const tbody = rows.length
+        ? `<tbody>${rows.map(r => `<tr>${r.map((c, idx) => cellHtml(c, idx, 'td')).join('')}</tr>`).join('')}</tbody>`
+        : '';
+      html.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
+      i = j;
+      continue;
+    }
+
     // Unordered list
     if (/^[-*]\s+/.test(trimmed)) {
       const items = [];
@@ -170,6 +227,7 @@ export function renderMarkdown(src) {
       if (!t) break;
       if (/^(#{1,3}\s|[-*]\s|\d+[.)]\s|>|```|---|___|\*\*\*)/.test(t)) break;
       if (/^\u0001\d+\u0001$/.test(t)) break;
+      if (/^\|/.test(t)) break; // table row — handled by the table branch above
       buf.push(t);
       i += 1;
     }

@@ -276,6 +276,12 @@
             z-index: 9;
         }
 
+        /* Covered-category bubbles are <a> links to their hub pages:
+           no underline, same look as the filter buttons. */
+        a.category-bubble {
+            text-decoration: none;
+        }
+
         /* Notification bell on the cream hero: the bell is dark-themed, so
            give it a dark chip here or it is near-invisible on cream. */
         .hero-section #notification-bell {
@@ -1032,13 +1038,36 @@
         }
 
         // Render & Position Orbiting Transparent Category Bubbles Around the 3D Sphere (Text Only)
+        // Category hub pages (Phase 1, S1): the 6 categories with supporting
+        // blog guides link to their /category/<slug>/ hub page. The other 8
+        // categories stay JS filters only — no dead links to hubs that do
+        // not exist yet. Keyed by category name (cat.id is the DB name).
+        const CATEGORY_HUBS = {
+            'Laptops': 'laptops',
+            'Smartphones': 'smartphones',
+            'Tablets & E-Readers': 'tablets-e-readers',
+            'Computer Accessories': 'computer-accessories',
+            'Networking & Wi-Fi': 'networking-wifi',
+            'Keyboards & Mice': 'keyboards-mice'
+        };
+
         function renderOrbitBubbles() {
             const orbitContainer = document.getElementById('orbitContainer');
             orbitContainer.innerHTML = '';
 
             CATEGORIES.forEach((cat, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
+                const hubSlug = CATEGORY_HUBS[cat.id];
+                // Covered category: a real link to its hub page.
+                // Uncovered category: a filter button, as before.
+                const btn = hubSlug
+                    ? document.createElement('a')
+                    : document.createElement('button');
+                if (hubSlug) {
+                    btn.href = `category/${hubSlug}/`;
+                    btn.title = `${cat.label} buying guide + honest picks`;
+                } else {
+                    btn.type = 'button';
+                }
                 btn.dataset.category = cat.id;
                 btn.className = `category-bubble ${state.selectedCategory === cat.id ? 'active' : ''}`;
                 btn.style.setProperty('--float-dur', `${4.4 + (idx % 3) * 0.7}s`);
@@ -1048,9 +1077,11 @@
                     <span class="text-[11px] sm:text-xs font-semibold tracking-tight text-[#1c1915] px-2.5 leading-tight">${cat.label}</span>
                 `;
 
-                btn.addEventListener('click', () => {
-                    selectCategory(cat.id, true);
-                });
+                if (!hubSlug) {
+                    btn.addEventListener('click', () => {
+                        selectCategory(cat.id, true);
+                    });
+                }
 
                 orbitContainer.appendChild(btn);
             });

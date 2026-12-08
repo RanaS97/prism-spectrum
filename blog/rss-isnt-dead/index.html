@@ -18,6 +18,7 @@
   <meta property="og:url" content="https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
   <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-08" />
   <meta property="article:section" content="Hidden Stories of Internet" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RSS Isn&#39;t Dead. It Just Went Underground | Honest Tech Finds Blog" />
@@ -41,7 +42,7 @@
     "url": "https://prism-spectrum-1wd.pages.dev"
   },
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-08",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/"
@@ -49,6 +50,72 @@
   "articleSection": "Hidden Stories of Internet",
   "inLanguage": "en",
   "url": "https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is RSS dead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. RSS lost its spotlight when Google Reader closed in 2013 and social timelines took over, but the feeds never stopped. Almost every blog, news site, and newsletter platform still publishes one, and every podcast runs on RSS. It went from a mainstream habit to quiet infrastructure, and it still works the same way it did in 1999."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is RSS and how does it work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RSS, or Really Simple Syndication, is a standard format a website uses to publish a list of its latest posts, each with a title, link, and summary. You subscribe to those feeds in a reader app, which checks them and shows new posts in order. Nothing is reordered or hidden, and no algorithm sits between you and the source."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a feed reader to use RSS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you need a reader app or website to collect and display feeds. NetNewsWire is free and simple on Apple devices, Feedly works everywhere, and open-source readers like FreshRSS and Miniflux run on your own server. Paste a site's homepage address into the reader and it usually finds the feed for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are podcasts really delivered by RSS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Behind every podcast is an RSS feed carrying audio files instead of article text. When a podcaster publishes a new episode, they add it to the feed, and every podcast app picks it up within minutes. That is why podcasting stayed open: the feeds live on the creators' own servers, not on one company's platform."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prism-spectrum-1wd.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blogs",
+      "item": "https://prism-spectrum-1wd.pages.dev/blogs.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "RSS Isn't Dead. It Just Went Underground",
+      "item": "https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/"
+    }
+  ]
 }
   </script>
   <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
@@ -124,6 +191,22 @@
     }
     .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
     .editorial-prose pre code { background: transparent; padding: 0; }
+    /* GFM comparison tables — flat like the rest of the reader: no outer
+       border, no shadow, no background; hairline row separators only.
+       (css/site.css has no prose table rules — Tailwind's reset only sets
+       border-collapse — so these live here with the other prose rules.) */
+    .editorial-prose .md-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .editorial-prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .editorial-prose th {
+      text-align: left; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; padding: 0.5rem 0.75rem 0.5rem 0;
+      border-bottom: 2px solid #153328; white-space: nowrap;
+    }
+    .editorial-prose td {
+      padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid #e6dfd3;
+      vertical-align: top; color: #262420;
+    }
+    .editorial-prose th:last-child, .editorial-prose td:last-child { padding-right: 0; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #f3eee6; }
     ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
@@ -154,6 +237,7 @@
         <span id="bookmarkIcon">☆</span>
         <span id="bookmarkLabel">Save</span>
       </button>
+      <a href="/saved.html" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">Saved</a>
       <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
         Share
       </button>
@@ -189,28 +273,33 @@
             <span class="text-[#7a7368] font-normal">·</span>
             <span class="text-[#7a7368] font-normal">DECEMBER 07, 2026</span>
             <span class="text-[#7a7368] font-normal">·</span>
-            <span class="text-[#7a7368] font-normal">6 min read</span>
+            <span class="text-[#7a7368] font-normal">7 min read</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">RSS ISN&#39;T DEAD. IT JUST WENT UNDERGROUND</h1>
           <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">OPEN WEB</p>
+
+          <div id="shortAnswer" class="short-answer mt-5 rounded-2xl bg-[#f0ebe1] px-4 py-3.5 sm:px-5">
+            <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-1.5">The short answer</div>
+            <p class="text-[15px] leading-relaxed text-[#262420] m-0">RSS is alive and working behind the scenes. It is the open format that lets you follow websites in a reader app, with no algorithm and no ads in between, and it still powers every podcast. Google Reader closed in 2013, but the feeds never went away.</p>
+          </div>
         </div>
 
         <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
-<p>Every few years, someone declares RSS dead. The obituaries are always premature. RSS — Really Simple Syndication, the humble format that lets you follow websites without an algorithm — never died. It went underground, quietly powering the parts of the internet that still work the way the early web promised.</p>
+<p>Every few years, someone announces that RSS is dead. The obituaries are always wrong. RSS — Really Simple Syndication, the plain format that lets you follow websites without an algorithm — never died. It slipped out of sight and kept powering the parts of the internet that still work the way the early web promised.</p>
 <h2>What RSS actually is</h2>
-<p>RSS is a simple idea. A website publishes a feed: a machine-readable list of its latest articles, each with a title, a link, and a summary. You subscribe to that feed in a reader app. The reader checks all your feeds and shows you the new posts, in order, with nothing missing and nothing inserted.</p>
-<p>No algorithm decides what you see. No advertiser pays to jump the queue. No engagement metric reorders your morning reading. You chose the sources; the reader shows you what they published. That is the whole trick, and it is still the most honest way to read the internet.</p>
+<p>RSS is a simple idea. A website publishes a feed — a machine-readable list of its latest articles, each with a title, a link, and a summary. You subscribe in a reader app, which checks your feeds and shows the new posts, in order, with nothing missing and nothing slipped in.</p>
+<p>No algorithm picks what you see, no advertiser jumps the queue, and no engagement score shuffles your reading. You chose the sources; the reader shows what they published. That&#39;s the whole trick.</p>
 <h2>A short history: from Netscape to Google Reader</h2>
-<p>RSS was born in 1999, when Netscape wanted a way to fill its My Netscape portal with headlines from other sites. The format passed through several hands — Dave Winer&#39;s scripting news community shaped it into RSS 2.0, while a rival camp built Atom in 2003 after a long and very public argument about who owned the standard. The feud was messy, but it produced something durable: two open formats that any site could publish and any program could read, with no company in charge.</p>
-<p>The 2000s were RSS&#39;s golden age. Blogging exploded, and every blog shipped a feed by default. Readers like Bloglines and Google Reader, launched in 2005, turned following a hundred sites into something ordinary. For a few years, the orange feed icon was as familiar as the search box, and &quot;subscribe&quot; meant adding a feed, not handing over your email address.</p>
+<p>RSS was born in 1999, when Netscape wanted a way to fill its My Netscape portal with headlines from other sites. The format then passed through several hands — Dave Winer&#39;s scripting news community shaped it into RSS 2.0, while a rival camp built Atom in 2003 after a long, public argument about who owned the standard. Messy as the feud was, it left two open formats that any site could publish and any program could read, with no company in charge.</p>
+<p>The 2000s were RSS&#39;s golden age. Blogging took off, and every blog shipped a feed by default. Readers like Bloglines and Google Reader, launched in 2005, made following a hundred sites feel ordinary.</p>
 <p><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A stack of printed newspapers" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: a stack of printed newspapers — the daily reading habit that RSS was designed to recreate online.</em></p>
 <h2>Why everyone thought it died</h2>
-<p>RSS was declared dead for a simple reason: the big platforms killed it, deliberately. Google shut down its popular Reader in 2013. Social networks stopped offering feeds and built timelines instead, because a timeline can show ads between posts and a feed cannot. Browsers removed the little orange RSS icon. The format did not fail. It was removed from the shop window.</p>
-<p>The timing was not a coincidence. Around 2012 and 2013, the big platforms all made the same pivot: from the open web to the walled garden. Facebook wanted you to read inside Facebook, Twitter inside Twitter, and a feed that let you leave was a leak in the business model.</p>
-<p>But removing the icon did not remove the feeds. Almost every blog, news site, newsletter platform, and podcast still publishes one, because RSS is also how podcasts work — every podcast app you have ever used is an RSS reader with audio attached. The format powers an entire medium that nobody thinks of as RSS at all.</p>
+<p>RSS was declared dead because the big platforms killed it, on purpose. Google shut down Reader in 2013, social networks replaced feeds with timelines — a timeline can show ads between posts, a feed can&#39;t — and browsers dropped the little orange icon. The format didn&#39;t fail. It was taken off the shelf.</p>
+<p>Around 2012 and 2013, the big platforms all made the same move, from the open web to the walled garden: Facebook wanted you to read inside Facebook, Twitter inside Twitter, and a feed that let you leave was a leak in the business model.</p>
+<p>But removing the icon didn&#39;t remove the feeds. Almost every blog, news site, newsletter platform, and podcast still publishes one, because RSS is also how podcasts work — every podcast app you&#39;ve ever used is an RSS reader with audio attached.</p>
 <h2>The quiet comeback</h2>
-<p>In the last few years, RSS has been creeping back. Readers like Feedly, NetNewsWire, and Inoreader have steady, loyal users. Newsletters and independent blogs publish feeds by default. Developers building alternatives to the big platforms reach for RSS first, because it is open, free, and nobody owns it.</p>
+<p>In the last few years, RSS has been creeping back. Readers like Feedly, NetNewsWire, and Inoreader have steady, loyal users, newsletters and independent blogs publish feeds by default, and developers building alternatives to the big platforms reach for RSS first — it&#39;s open, free, and nobody owns it.</p>
 
           <div id="midArticleAd" class="mid-article-ad my-8 rounded-3xl bg-[#f3ede2] border border-dashed border-[#c9bfa9] p-4 sm:p-5" role="complementary" aria-label="Advertisement">
             <div class="flex items-center justify-center gap-2 mb-3">
@@ -224,20 +313,41 @@
             </div>
             <div class="mt-3 text-center font-mono-editorial text-[8px] uppercase tracking-[0.1em] text-[#8c8477]">Partner Program</div>
           </div>
-<p>Part of the comeback is practical. The social timelines that replaced RSS have become exhausting — a mix of ads, outrage, and posts from strangers, with the people you actually follow buried somewhere in the middle. Readers who are tired of that have somewhere to go, and the tools waiting for them are better than they were in 2013: readers sync across devices, strip articles down to clean text, save things for later, and even read posts aloud. Some people now run their own readers, like FreshRSS or Miniflux, on a tiny home server — a setup that costs almost nothing and answers to nobody.</p>
-<p>The appeal is obvious once you try it. Your reading list becomes yours again. You miss nothing from the sites you care about, and you see nothing from the sites you do not. A morning with an RSS reader is calmer than a morning with a feed: the same twenty articles, in the order they were published, with no outrage bait slipped in between them.</p>
+<p>Part of the comeback is practical. The timelines that replaced RSS have turned exhausting — ads, outrage, and strangers&#39; posts, with the people you actually follow buried in the middle. The tools waiting for tired readers are better than in 2013: readers sync across devices, strip articles to clean text, save things for later, and read posts aloud. Some people run their own readers, like FreshRSS or Miniflux, on a tiny home server — a setup that costs almost nothing and answers to nobody.</p>
+<p>Your reading list becomes yours again: nothing missed from the sites you care about, nothing seen from the ones you don&#39;t. A morning with an RSS reader is calmer than a morning with a feed — the same articles, in order, with no outrage bait slipped in between.</p>
 <p><img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A laptop and a cup of coffee on a desk" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: a laptop and a cup of coffee — the calm morning reading routine an RSS reader makes possible.</em></p>
 <h2>Podcasts are RSS in disguise</h2>
-<p>If you doubt that RSS survived, open your podcast app. Behind every show is a feed: the same format, carrying audio files instead of article text. When a podcaster publishes a new episode, they add it to the feed, and every podcast app in the world picks it up within minutes. No app store approval, no platform deal, no single company deciding which shows exist.</p>
-<p>That is why podcasting stayed open while video did not. A video creator depends on one platform&#39;s recommendation system; a podcaster depends on a feed they control. If Spotify or Apple disappeared tomorrow, every podcast would still exist, because the feeds live on the creators&#39; own servers. It is the largest proof that the RSS model works at scale — millions of shows, billions of downloads, all running on a format from 1999 that nobody owns and nobody can switch off.</p>
+<p>If you doubt that RSS survived, open your podcast app. Behind every show is a feed: the same format, carrying audio files instead of article text. When a podcaster publishes a new episode, they add it to the feed, and every podcast app in the world picks it up within minutes. No platform deal, no single company deciding which shows exist.</p>
+<p>That&#39;s why podcasting stayed open while video didn&#39;t: a podcaster depends on a feed they control, not one platform&#39;s recommendation system. If Spotify or Apple disappeared tomorrow, every podcast would still exist, because the feeds live on the creators&#39; own servers — millions of shows, billions of downloads, on a format from 1999 that nobody owns and nobody can switch off.</p>
 <h2>How to start in ten minutes</h2>
-<p>Pick a reader — NetNewsWire is free and simple on Apple devices, Feedly works everywhere, and there are good open-source options on every platform. Then add the sites you already read: most will be found automatically if you paste their homepage address. Add a few independent blogs and newsletters too. Give it a week.</p>
-<p>A few habits make the difference between a reader you love and one you abandon. Organize feeds into folders — news, tech, blogs, fun — so you can check one folder with your coffee instead of facing everything at once. Use the &quot;mark all as read&quot; button without guilt; a reader is not homework, and an unread count in the thousands helps nobody. Export your subscriptions as an OPML file every few months, so your list survives even if your reader does not. And prune ruthlessly: any feed you skip for a month is a feed you do not need.</p>
+<p>Pick a reader — NetNewsWire is free and simple on Apple devices, Feedly works everywhere, and there are good open-source options on every platform. Then add the sites you already read: most will be found automatically if you paste their homepage address.</p>
+<p>A few habits make the difference between a reader you love and one you abandon. Organise feeds into folders — news, tech, blogs, fun — so you can check one folder with your coffee. Use &quot;mark all as read&quot; without guilt; a reader isn&#39;t homework. Export your subscriptions as an OPML file every few months, so your list survives even if your reader doesn&#39;t, and prune ruthlessly: any feed you skip for a month is one you don&#39;t need.</p>
 <p><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Shelves of books in a library" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';" /></p>
 <p><em>Photo: shelves of books in a library — building a reading list you choose yourself, one source at a time.</em></p>
-<p>You will notice two things. First, you will read more of what you actually care about. Second, you will spend less time scrolling, because a reader has an end: when you have read the new posts, you are done. RSS is not nostalgia. It is a tool the internet never managed to kill, because it was built right the first time.</p>
+<p>You&#39;ll read more of what you actually care about, and spend less time scrolling — a reader has an end: when you&#39;ve read the new posts, you&#39;re done. RSS isn&#39;t nostalgia. It&#39;s a tool the internet never managed to kill, because it was built right the first time. If you want more stories about how the web&#39;s quiet corners survived, read <a href="/blog/lost-neighborhoods-small-web/">The Lost Neighbourhoods of the Small Web</a> — and if you like buttons with hidden histories, <a href="/blog/who-invented-the-like-button/">Who Actually Invented the Like Button?</a> picks up where this one leaves off.</p>
         </div>
+
+        <section id="faq" class="faq-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Frequently asked questions</h2>
+            <h3>Is RSS dead?</h3>
+            <p>No. RSS lost its spotlight when Google Reader closed in 2013 and social timelines took over, but the feeds never stopped. Almost every blog, news site, and newsletter platform still publishes one, and every podcast runs on RSS. It went from a mainstream habit to quiet infrastructure, and it still works the same way it did in 1999.</p>
+            <h3>What is RSS and how does it work?</h3>
+            <p>RSS, or Really Simple Syndication, is a standard format a website uses to publish a list of its latest posts, each with a title, link, and summary. You subscribe to those feeds in a reader app, which checks them and shows new posts in order. Nothing is reordered or hidden, and no algorithm sits between you and the source.</p>
+            <h3>Do I need a feed reader to use RSS?</h3>
+            <p>Yes, you need a reader app or website to collect and display feeds. NetNewsWire is free and simple on Apple devices, Feedly works everywhere, and open-source readers like FreshRSS and Miniflux run on your own server. Paste a site&#39;s homepage address into the reader and it usually finds the feed for you.</p>
+            <h3>Are podcasts really delivered by RSS?</h3>
+            <p>Yes. Behind every podcast is an RSS feed carrying audio files instead of article text. When a podcaster publishes a new episode, they add it to the feed, and every podcast app picks it up within minutes. That is why podcasting stayed open: the feeds live on the creators&#39; own servers, not on one company&#39;s platform.</p>
+        </section>
+
+        <section id="sources" class="sources-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Sources &amp; further reading</h2>
+          <ul>
+            <li><a href="https://www.rssboard.org/rss-specification" target="_blank" rel="noopener">RSS 2.0 specification — RSS Advisory Board</a></li>
+            <li><a href="https://www.rfc-editor.org/rfc/rfc4287" target="_blank" rel="noopener">RFC 4287: The Atom Syndication Format — IETF</a></li>
+            <li><a href="https://googleblog.blogspot.com/2013/03/a-second-spring-of-cleaning.html" target="_blank" rel="noopener">A second spring of cleaning — Google Official Blog</a></li>
+          </ul>
+        </section>
       </article>
 
       <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH).
@@ -272,7 +382,7 @@
 
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">01</span>
-                <span>Every few years, someone declares RSS dead.</span>
+                <span>Every few years, someone announces that RSS is dead.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">02</span>
@@ -280,7 +390,7 @@
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono-editorial text-[11px] font-semibold text-[#153328] mt-0.5">03</span>
-                <span>No algorithm decides what you see.</span>
+                <span>No algorithm picks what you see, no advertiser jumps the queue, and no engagement score shuffles your reading.</span>
               </li>
           </ul>
         </div>

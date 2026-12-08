@@ -20,6 +20,17 @@
  * (markdown.js is imported by the browser as an ES module; Node treats .js
  * as CJS here because the project has no package.json with "type": "module",
  * so the renderer is inlined in this generator instead of imported.)
+ * Both renderers support GFM tables (see splitTableRow/isTableSeparator).
+ *
+ * Rule-book content rendered per post (2026-12-08):
+ *   - short_answer frontmatter → "The short answer" block under the subtitle
+ *   - "## Frequently asked questions" → visible FAQ section + FAQPage JSON-LD
+ *   - "## Sources & further reading" → visible sources section (new-tab links)
+ *   - BreadcrumbList JSON-LD on every page; HowTo JSON-LD only on the 3
+ *     step-guides, with steps derived from the article's own H2 sections.
+ *   - Article dateModified is 2026-12-08 (the edit date); datePublished
+ *     stays the 2026-12-07 go-live date. Takeaways derive from the main
+ *     body only, so FAQ answers / source lines never leak into them.
  *
  * Re-runnable: `node scripts/generate-blog-pages.mjs` regenerates all 12
  * pages from source. Commit the generated blog/ output — the normal snapshot
@@ -49,6 +60,15 @@ const POSTS_DIR = join(ROOT, 'posts');
 const SQL_FILE = join(ROOT, 'sql', 'migration-2026-12-07-real-data.sql');
 const OUT_DIR = join(ROOT, 'blog');
 const SITE_URL = 'https://prism-spectrum-1wd.pages.dev';
+// dateModified: the 12 posts were edited on 2026-12-08 (short answer, FAQ,
+// sources, tables added). datePublished stays the 2026-12-07 go-live date.
+const DATE_MODIFIED = '2026-12-08';
+// HowTo JSON-LD only for these genuine step-guides (rule book §3.3/§6.2).
+const HOWTO_SLUGS = new Set([
+  'phone-battery-health-guide',
+  'usb-c-cable-mess',
+  'mechanical-keyboard-rabbit-hole',
+]);
 const CHECK_ONLY = process.argv.includes('--check');
 
 /* ------------------------------------------------------------------ */
@@ -72,8 +92,7 @@ function safeUrl(url) {
   return '';
 }
 
-function renderInline(text) {
-  let out = text;
+function renderInline(text) {  let out = text;
   out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (m, alt, url) => {
     const safe = safeUrl(url);
     if (!safe) return escapeHtml(alt);
@@ -94,6 +113,36 @@ function renderInline(text) {
   out = out.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
   out = out.replace(/\u0000(\d+)\u0000/g, (m, i) => codeSpans[Number(i)]);
   return out;
+}
+
+/* GFM tables: split a "| a | b |" row on unescaped pipes (leading/trailing
+ * pipes are optional; "\|" is a literal pipe inside a cell). */
+function splitTableRow(line) {
+  let t = line.trim();
+  if (t.startsWith('|')) t = t.slice(1);
+  if (t.endsWith('|')) t = t.slice(0, -1);
+  const cells = [];
+  let cur = '';
+  let esc = false;
+  for (const ch of t) {
+    if (esc) { cur += ch; esc = false; continue; }
+    if (ch === '\\') { esc = true; continue; }
+    if (ch === '|') { cells.push(cur); cur = ''; continue; }
+    cur += ch;
+  }
+  cells.push(cur);
+  return cells.map(c => c.trim());
+}
+
+function isTableSeparator(line) {
+  const cells = splitTableRow(line);
+  return cells.length > 0 && cells.every(c => /^:?-{3,}:?$/.test(c));
+}
+
+function tableAlignment(cell) {
+  if (cell.startsWith(':') && cell.endsWith(':')) return 'center';
+  if (cell.endsWith(':')) return 'right';
+  return 'left';
 }
 
 function renderMarkdown(src) {
@@ -147,6 +196,32 @@ function renderMarkdown(src) {
       html.push(`<blockquote><p>${renderInline(escapeHtml(buf.join(' ')))}</p></blockquote>`);
       continue;
     }
+    // GFM table: header row + separator row + body rows. The wrapper div
+    // gives narrow screens horizontal scroll; the table itself is flat
+    // (hairline row separators only, no outer border/shadow) per the
+    // reader's prose styling — see .editorial-prose table rules.
+    if (trimmed.startsWith('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const header = splitTableRow(trimmed);
+      const aligns = splitTableRow(lines[i + 1].trim()).map(tableAlignment);
+      const rows = [];
+      let j = i + 2;
+      while (j < lines.length && lines[j].trim().startsWith('|')) {
+        rows.push(splitTableRow(lines[j].trim()));
+        j += 1;
+      }
+      const cellHtml = (cell, idx, tag) => {
+        const align = aligns[idx] || 'left';
+        const style = align !== 'left' ? ` style="text-align:${align}"` : '';
+        return `<${tag}${style}>${renderInline(escapeHtml(cell))}</${tag}>`;
+      };
+      const thead = `<thead><tr>${header.map((c, idx) => cellHtml(c, idx, 'th')).join('')}</tr></thead>`;
+      const tbody = rows.length
+        ? `<tbody>${rows.map(r => `<tr>${r.map((c, idx) => cellHtml(c, idx, 'td')).join('')}</tr>`).join('')}</tbody>`
+        : '';
+      html.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
+      i = j;
+      continue;
+    }
     if (/^[-*]\s+/.test(trimmed)) {
       const items = [];
       while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
@@ -171,6 +246,7 @@ function renderMarkdown(src) {
       if (!t) break;
       if (/^(#{1,3}\s|[-*]\s|\d+[.)]\s|>|```|---|___|\*\*\*)/.test(t)) break;
       if (/^\u0001\d+\u0001$/.test(t)) break;
+      if (/^\|/.test(t)) break; // table row — handled by the table branch above
       buf.push(t);
       i += 1;
     }
@@ -312,6 +388,141 @@ function parseFrontmatter(mdx) {
 const MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
   'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
 
+/** Plain-text version of one inline Markdown string (for JSON-LD). */
+function plainInline(text) {
+  return String(text || '')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`#>|]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function wordCountOf(text) {
+  return String(text || '').split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * Split a post body (frontmatter already stripped) into its three parts:
+ * the main body, the "## Frequently asked questions" section, and the
+ * "## Sources & further reading" section. Missing sections return ''.
+ */
+function splitPostSections(bodyMd) {
+  const text = String(bodyMd || '').replace(/\r\n?/g, '\n');
+  const faqIdx = text.search(/^## Frequently asked questions\s*$/m);
+  const srcIdx = text.search(/^## Sources & further reading\s*$/m);
+  let mainMd = text;
+  let faqMd = '';
+  let sourcesMd = '';
+  if (faqIdx >= 0) {
+    mainMd = text.slice(0, faqIdx);
+    const faqEnd = srcIdx > faqIdx ? srcIdx : text.length;
+    faqMd = text.slice(faqIdx, faqEnd);
+  }
+  if (srcIdx >= 0) {
+    sourcesMd = text.slice(srcIdx);
+    if (faqIdx < 0) mainMd = text.slice(0, srcIdx);
+  }
+  return { mainMd: mainMd.trim(), faqMd: faqMd.trim(), sourcesMd: sourcesMd.trim() };
+}
+
+/**
+ * Parse FAQ pairs from the FAQ section: "### <question>?" followed by one
+ * answer paragraph (40–60 words). Returns [{question, answer}] with plain
+ * text (inline Markdown stripped) — the same values feed both the visible
+ * section and the FAQPage JSON-LD, so they can never drift apart.
+ */
+function parseFaq(faqMd) {
+  const pairs = [];
+  const lines = String(faqMd || '').split('\n');
+  let current = null;
+  const flush = () => {
+    if (current && current.answerLines.length) {
+      pairs.push({
+        question: plainInline(current.question),
+        answer: plainInline(current.answerLines.join(' ')),
+      });
+    }
+    current = null;
+  };
+  for (const line of lines) {
+    const q = line.trim().match(/^###\s+(.*)$/);
+    if (q) {
+      flush();
+      current = { question: q[1].trim(), answerLines: [] };
+      continue;
+    }
+    if (current && line.trim() && !/^##\s/.test(line.trim())) {
+      current.answerLines.push(line.trim());
+    }
+  }
+  flush();
+  return pairs;
+}
+
+/**
+ * Parse the Sources section: bullet list of markdown links.
+ * Returns [{label, url}] — url via safeUrl, unsafe destinations dropped.
+ */
+function parseSources(sourcesMd) {
+  const out = [];
+  for (const line of String(sourcesMd || '').split('\n')) {
+    const m = line.trim().match(/^[-*]\s+\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/);
+    if (!m) continue;
+    const url = safeUrl(m[2]);
+    if (url) out.push({ label: plainInline(m[1]), url });
+  }
+  return out;
+}
+
+/**
+ * HowTo steps, derived — never invented — from the article's own body H2s:
+ * each listed procedural H2 becomes one step, named by the heading, with
+ * the section's first paragraph as its text. Only used for the HOWTO_SLUGS
+ * step-guides. The allowlist below is deliberate: HowTo must contain only
+ * steps the reader actually takes (choose, test, buy, replace, follow) —
+ * explanatory/background H2s (history, "why X feels different", "what the
+ * law did") are NOT steps and must never appear in HowTo schema.
+ * Fewer than 2 procedural steps → no HowTo at all (return []).
+ */
+const HOWTO_STEP_HEADINGS = {
+  'phone-battery-health-guide': [
+    'The habits that actually help',
+    'When to replace the battery',
+  ],
+  'usb-c-cable-mess': [
+    'The labels that actually help',
+    'How to test a cable you already own',
+    'The honest buying guide',
+  ],
+  'mechanical-keyboard-rabbit-hole': [
+    'The three decisions that matter',
+    'The way out',
+  ],
+};
+
+function parseHowToSteps(mainMd, slug) {
+  const allowed = HOWTO_STEP_HEADINGS[slug] || [];
+  if (!allowed.length) return [];
+  const steps = [];
+  const sections = String(mainMd || '').split(/(?=^##\s)/m).filter(s => s.trim());
+  for (const section of sections) {
+    const lines = section.split('\n');
+    const h = lines[0].trim().match(/^##\s+(.*)$/);
+    if (!h) continue;
+    if (!allowed.includes(plainInline(h[1]))) continue;
+    const para = [];
+    for (const line of lines.slice(1)) {
+      const t = line.trim();
+      if (!t) { if (para.length) break; continue; }
+      if (/^(#{1,3}\s|[-*]\s|\d+[.)]\s|>|```|\||!\[)/.test(t)) break;
+      para.push(t);
+    }
+    if (para.length) steps.push({ name: plainInline(h[1]), text: plainInline(para.join(' ')) });
+  }
+  return steps.length >= 2 ? steps : [];
+}
+
 function formatDateLong(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return String(iso).toUpperCase();
@@ -431,6 +642,33 @@ function renderPage(post, prev, next, recommended) {
     ? `<a href="/blog/${escapeHtml(next.slug)}/" class="px-5 py-2.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] transition flex items-center gap-2"><span>Next Essay</span><span>→</span></a>`
     : `<span></span>`;
 
+  // Short answer (frontmatter, 40–60 words) — rendered under the subtitle.
+  const shortAnswerHtml = post.shortAnswer ? `
+          <div id="shortAnswer" class="short-answer mt-5 rounded-2xl bg-[#f0ebe1] px-4 py-3.5 sm:px-5">
+            <div class="font-mono-editorial text-[10px] tracking-[0.16em] uppercase text-[#153328] font-semibold mb-1.5">The short answer</div>
+            <p class="text-[15px] leading-relaxed text-[#262420] m-0">${escapeHtml(post.shortAnswer)}</p>
+          </div>` : '';
+
+  // FAQ section (visible) — H3 questions stay real headings; answers are
+  // the same plain text that feeds the FAQPage JSON-LD below.
+  const faqItemsHtml = (post.faq || []).map((qa) => `
+            <h3>${renderInline(escapeHtml(qa.question))}</h3>
+            <p>${renderInline(escapeHtml(qa.answer))}</p>`).join('');
+  const faqSectionHtml = (post.faq || []).length ? `
+        <section id="faq" class="faq-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Frequently asked questions</h2>${faqItemsHtml}
+        </section>` : '';
+
+  // Sources section (visible) — external links open in a new tab.
+  const sourceItemsHtml = (post.sources || []).map((s) => `
+            <li><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.label)}</a></li>`).join('');
+  const sourcesSectionHtml = (post.sources || []).length ? `
+        <section id="sources" class="sources-section editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal mt-2">
+          <h2>Sources &amp; further reading</h2>
+          <ul>${sourceItemsHtml}
+          </ul>
+        </section>` : '';
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -444,12 +682,49 @@ function renderPage(post, prev, next, recommended) {
       url: SITE_URL,
     },
     datePublished: dateShort,
-    dateModified: dateShort,
+    dateModified: DATE_MODIFIED,
     mainEntityOfPage: { '@type': 'WebPage', '@id': cleanUrl },
     articleSection: post.category,
     inLanguage: 'en',
     url: cleanUrl,
   };
+
+  const faqJsonLd = (post.faq || []).length ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: (post.faq || []).map((qa) => ({
+      '@type': 'Question',
+      name: qa.question,
+      acceptedAnswer: { '@type': 'Answer', text: qa.answer },
+    })),
+  } : null;
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blogs', item: `${SITE_URL}/blogs.html` },
+      { '@type': 'ListItem', position: 3, name: post.mdxTitle, item: cleanUrl },
+    ],
+  };
+
+  const howToJsonLd = (post.howToSteps || []).length ? {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: post.mdxTitle,
+    description: post.seo_description,
+    step: (post.howToSteps || []).map((s) => ({
+      '@type': 'HowToStep',
+      name: s.name,
+      text: s.text,
+    })),
+  } : null;
+
+  const jsonLdScripts = [jsonLd, faqJsonLd, breadcrumbJsonLd, howToJsonLd]
+    .filter(Boolean)
+    .map((obj) => `  <script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n  </script>`)
+    .join('\n');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -471,14 +746,13 @@ function renderPage(post, prev, next, recommended) {
   <meta property="og:url" content="${cleanUrl}" />
   <meta property="og:image" content="${escapeHtml(ogImg)}" />
   <meta property="article:published_time" content="${dateShort}" />
+  <meta property="article:modified_time" content="${DATE_MODIFIED}" />
   <meta property="article:section" content="${escapeHtml(post.category)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(post.seo_title)}" />
   <meta name="twitter:description" content="${escapeHtml(post.seo_description)}" />
   <meta name="twitter:image" content="${escapeHtml(ogImg)}" />
-  <script type="application/ld+json">
-${JSON.stringify(jsonLd, null, 2)}
-  </script>
+${jsonLdScripts}
   <!-- Tailwind CSS (self-hosted static build — no more cdn.tailwindcss.com) -->
   <link rel="stylesheet" href="../../css/site.css" />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
@@ -552,6 +826,22 @@ ${JSON.stringify(jsonLd, null, 2)}
     }
     .editorial-prose pre { background: #f0ebe1; padding: 1rem; overflow-x: auto; border-radius: 0.5rem; }
     .editorial-prose pre code { background: transparent; padding: 0; }
+    /* GFM comparison tables — flat like the rest of the reader: no outer
+       border, no shadow, no background; hairline row separators only.
+       (css/site.css has no prose table rules — Tailwind's reset only sets
+       border-collapse — so these live here with the other prose rules.) */
+    .editorial-prose .md-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .editorial-prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .editorial-prose th {
+      text-align: left; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-weight: 700; color: #161512; padding: 0.5rem 0.75rem 0.5rem 0;
+      border-bottom: 2px solid #153328; white-space: nowrap;
+    }
+    .editorial-prose td {
+      padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid #e6dfd3;
+      vertical-align: top; color: #262420;
+    }
+    .editorial-prose th:last-child, .editorial-prose td:last-child { padding-right: 0; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #f3eee6; }
     ::-webkit-scrollbar-thumb { background: #d3c9b8; border-radius: 4px; }
@@ -582,6 +872,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span id="bookmarkIcon">☆</span>
         <span id="bookmarkLabel">Save</span>
       </button>
+      <a href="/saved.html" class="px-3.5 py-1.5 rounded-full border border-[#dcd4c6] hover:bg-[#f0ebe1] text-[#1c1b18] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">Saved</a>
       <button id="copyShareLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#153328] hover:bg-[#1f4738] text-[#faf7f2] font-mono-editorial text-[11px] tracking-[0.08em] uppercase transition">
         Share
       </button>
@@ -621,11 +912,14 @@ ${JSON.stringify(jsonLd, null, 2)}
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.01em] text-[#161512] mb-3">${escapeHtml(post.title)}</h1>
           <p class="text-base sm:text-lg text-[#57524a] leading-relaxed">${escapeHtml(post.subtitle)}</p>
+${shortAnswerHtml}
         </div>
 
         <div class="editorial-prose text-[16px] leading-[1.6] text-[#262420] font-normal">
 ${insertMidArticleAd(post.bodyHtml)}
         </div>
+${faqSectionHtml}
+${sourcesSectionHtml}
       </article>
 
       <!-- RIGHT: DEDICATED VERTICAL AD PLACEMENT RAIL (1x WIDTH).
@@ -862,7 +1156,17 @@ function main() {
     if (!existsSync(mdxPath)) throw new Error(`Missing MDX body for slug ${row.slug}: ${mdxPath}`);
     const mdx = readFileSync(mdxPath, 'utf8');
     const fm = parseFrontmatter(mdx);
-    let bodyHtml = renderMarkdown(mdx);
+    // Split the body: main article | FAQ section | Sources section. The
+    // FAQ/Sources render as their own visible sections (never inside the
+    // main body HTML), so takeaways — derived from body paragraphs — can
+    // never pick up FAQ answers or source lines.
+    const bodyMd = mdx.startsWith('---')
+      ? mdx.slice(mdx.indexOf('\n---', 3) + 4).replace(/^\n+/, '')
+      : mdx;
+    const { mainMd, faqMd, sourcesMd } = splitPostSections(bodyMd);
+    const faq = parseFaq(faqMd);
+    const sources = parseSources(sourcesMd);
+    let bodyHtml = renderMarkdown(mainMd);
     // Every MDX file opens with "# <title>" — the same title the page
     // header already shows. Drop the duplicate H1 (same as the old reader).
     bodyHtml = bodyHtml.replace(/<h1>.*?<\/h1>\n?/, '');
@@ -870,37 +1174,117 @@ function main() {
     return {
       ...row,
       mdxTitle: fm.title || row.title,
+      shortAnswer: fm.short_answer || '',
+      faq,
+      sources,
+      howToSteps: HOWTO_SLUGS.has(row.slug) ? parseHowToSteps(mainMd, row.slug) : [],
       bodyHtml,
       wordCount: plain.split(/\s+/).filter(Boolean).length,
       takeaways: [],
     };
   });
 
-  // Takeaways derive from each post's own rendered body.
+  // Takeaways derive from each post's own rendered MAIN body only
+  // (before the FAQ section), so FAQ answers / source lines never leak in.
   for (const post of posts) post.takeaways = deriveTakeaways(post.bodyHtml);
 
   if (CHECK_ONLY) {
     let ok = true;
+    const TABLE_SLUGS = new Set([
+      'wifi-7-router-buying-guide',
+      'laptop-npu-explained',
+      'usb-c-cable-mess',
+      'e-ink-tablets-2026',
+    ]);
+    const fail = (slug, name) => { console.error(`FAIL ${slug}: ${name}`); ok = false; };
     for (const post of posts) {
       const file = join(OUT_DIR, post.slug, 'index.html');
       if (!existsSync(file)) { console.error(`MISSING: ${file}`); ok = false; continue; }
       const html = readFileSync(file, 'utf8');
       const cleanUrl = `${SITE_URL}/blog/${post.slug}/`;
+      const count = (re) => (html.match(re) || []).length;
+
+      // Parse every JSON-LD block on the page.
+      const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+      let ld = [];
+      let ldParses = ldBlocks.length > 0;
+      try { ld = ldBlocks.map(m => JSON.parse(m[1])); } catch (e) { ldParses = false; }
+      const byType = (t) => ld.find(o => o['@type'] === t);
+      if (!ldParses) fail(post.slug, 'all JSON-LD blocks parse');
+
       const checks = [
         ['title', html.includes(escapeHtml(post.title))],
-        ['body', html.includes(post.bodyHtml.slice(0, 120).split('>')[0]) || html.includes('editorial-prose')],
+        ['body', html.includes('editorial-prose')],
         ['canonical', html.includes(`<link rel="canonical" href="${cleanUrl}"`)],
         ['share', html.includes(encodeURIComponent(cleanUrl))],
-        ['mid-article ad (exactly 1)', (html.match(/id="midArticleAd"/g) || []).length === 1],
+        ['mid-article ad (exactly 1)', count(/id="midArticleAd"/g) === 1],
         ['mid-article ad slot fetch', html.includes(`fetchAdSlots('blog-article-inline')`)],
         ['sidebar ad slot fetch', html.includes(`fetchAdSlots('blog-sidebar')`)],
         ['sidebar ad content id', html.includes('id="blogSidebarAdContent"')],
         ['affiliate disclosure', html.includes('Affiliate disclosure: links on this site may be affiliate links')],
+        // Short answer: present once, labelled, 40–60 words.
+        ['short answer present (exactly 1 block)', count(/id="shortAnswer"/g) === 1],
+        ['short answer label', html.includes('The short answer')],
+        ['short answer 40–60 words', wordCountOf(post.shortAnswer) >= 40 && wordCountOf(post.shortAnswer) <= 60],
+        ['short answer text on page', html.includes(escapeHtml(post.shortAnswer))],
+        // FAQ: visible section, 3–5 Q&As, matching FAQPage JSON-LD.
+        ['FAQ section present (exactly 1)', count(/id="faq"/g) === 1],
+        ['FAQ 3–5 Q&As', post.faq.length >= 3 && post.faq.length <= 5],
+        ['FAQ questions on page', post.faq.every(qa => html.includes(escapeHtml(qa.question)))],
+        ['FAQPage JSON-LD present', !!byType('FAQPage')],
+        ['FAQPage matches visible FAQ', (() => {
+          const faqLd = byType('FAQPage');
+          if (!faqLd || !Array.isArray(faqLd.mainEntity)) return false;
+          if (faqLd.mainEntity.length !== post.faq.length) return false;
+          return post.faq.every((qa, i) =>
+            faqLd.mainEntity[i].name === qa.question &&
+            faqLd.mainEntity[i].acceptedAnswer &&
+            faqLd.mainEntity[i].acceptedAnswer.text === qa.answer);
+        })()],
+        // Sources: visible section, 2–4 links, new-tab + rel="noopener".
+        ['sources section present (exactly 1)', count(/id="sources"/g) === 1],
+        ['sources 2–4 links', post.sources.length >= 2 && post.sources.length <= 4],
+        ['sources links new-tab noopener', post.sources.every(s =>
+          html.includes(`href="${escapeHtml(s.url)}" target="_blank" rel="noopener"`))],
+        // BreadcrumbList: Home › Blogs › Article.
+        ['BreadcrumbList present', !!byType('BreadcrumbList')],
+        ['BreadcrumbList 3 items ending at article', (() => {
+          const bc = byType('BreadcrumbList');
+          if (!bc || !Array.isArray(bc.itemListElement) || bc.itemListElement.length !== 3) return false;
+          return bc.itemListElement[0].item === `${SITE_URL}/` &&
+            bc.itemListElement[1].item === `${SITE_URL}/blogs.html` &&
+            bc.itemListElement[2].item === cleanUrl;
+        })()],
+        // HowTo: only on the 3 step-guides, steps from the article's H2s.
+        ['HowTo only on step-guides', HOWTO_SLUGS.has(post.slug) ? !!byType('HowTo') : !byType('HowTo')],
+        ['HowTo steps match article H2s', (() => {
+          const howto = byType('HowTo');
+          if (!HOWTO_SLUGS.has(post.slug)) return !howto;
+          if (!howto || !Array.isArray(howto.step) || !howto.step.length) return false;
+          return howto.step.every((s, i) => s.name === post.howToSteps[i].name && s.text === post.howToSteps[i].text);
+        })()],
+        // Dates: published stays 2026-12-07, modified is the 2026-12-08 edit.
+        ['Article datePublished 2026-12-07', byType('Article')?.datePublished === '2026-12-07'],
+        ['Article dateModified 2026-12-08', byType('Article')?.dateModified === DATE_MODIFIED],
+        ['article:modified_time meta', html.includes(`<meta property="article:modified_time" content="${DATE_MODIFIED}"`)],
+        // Tables: <table> only on the 4 table posts.
+        ['table only on table posts', TABLE_SLUGS.has(post.slug) ? count(/<table>/g) === 1 : count(/<table>/g) === 0],
+        // Takeaways: no FAQ answer / source text leaked in.
+        ['takeaways free of FAQ/source text', (() => {
+          const m = html.match(/Essay Summary[\s\S]*?<\/ul>/);
+          if (!m) return false;
+          const block = m[0];
+          return post.faq.every(qa => !block.includes(escapeHtml(qa.answer.slice(0, 40)))) &&
+            post.sources.every(s => !block.includes(escapeHtml(s.label)));
+        })()],
+        // Word count sanity (rule book: 1,100–1,250 body words; allow margin
+        // for frontmatter/FAQ/sources counted in the total).
+        ['word count 1000–1600', post.wordCount >= 1000 && post.wordCount <= 1600],
       ];
       for (const [name, passed] of checks) {
-        if (!passed) { console.error(`FAIL ${post.slug}: ${name}`); ok = false; }
+        if (!passed) fail(post.slug, name);
       }
-      console.log(`ok: blog/${post.slug}/`);
+      console.log(`ok: blog/${post.slug}/ (${post.wordCount} words, FAQ ${post.faq.length}, sources ${post.sources.length}${byType('HowTo') ? ', HowTo' : ''})`);
     }
     if (!ok) process.exit(1);
     console.log(`CHECK OK: ${posts.length} pages`);

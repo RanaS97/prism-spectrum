@@ -1,0 +1,1123 @@
+Honest Tech Finds — llms-full.txt
+======================================================================
+
+Live site: https://prism-spectrum-1wd.pages.dev
+Source repo: https://github.com/RanaS97/prism-spectrum
+This file is the full text of every article on Honest Tech Finds, plus key site facts. Regenerate it whenever posts change.
+
+WHAT HONEST TECH FINDS IS
+Honest Tech Finds is a 3D storefront and editorial site. It publishes honest tech product picks, reviews and stories about AI and the internet. Tagline: "Better tech choices. Minus the noise."
+
+PRODUCTS AND THE HONEST AFFILIATE MODEL
+The product catalog is currently empty: 0 products listed. The site says so honestly ("Products coming soon — our first honest picks are on the way") instead of showing placeholder products. When products are listed, they will be products the site has actually tested, with real prices, specs, reels and full reviews. Links on the site may be affiliate links: if a reader buys through one, the site may earn a small commission at no extra cost to the reader, and that never decides what is recommended. There are no buy links on untested or placeholder products.
+
+CATEGORIES (14)
+Six categories have a buying-guide hub page (linked); the other eight
+have no supporting article yet, so they have no hub page and no copy:
+- Laptops (https://prism-spectrum-1wd.pages.dev/category/laptops/)
+- Smartphones (https://prism-spectrum-1wd.pages.dev/category/smartphones/)
+- Audio & Headphones (no hub page yet — no supporting article)
+- Smart Home (no hub page yet — no supporting article)
+- Wearables (no hub page yet — no supporting article)
+- Gaming (no hub page yet — no supporting article)
+- Cameras (no hub page yet — no supporting article)
+- Tablets & E-Readers (https://prism-spectrum-1wd.pages.dev/category/tablets-e-readers/)
+- Computer Accessories (https://prism-spectrum-1wd.pages.dev/category/computer-accessories/)
+- Networking & Wi-Fi (https://prism-spectrum-1wd.pages.dev/category/networking-wifi/)
+- Monitors & Displays (no hub page yet — no supporting article)
+- Storage & Memory (no hub page yet — no supporting article)
+- Keyboards & Mice (https://prism-spectrum-1wd.pages.dev/category/keyboards-mice/)
+- Chargers & Cables (no hub page yet — no supporting article)
+
+BLOG POSTS (12)
+Long-form articles, published 2026-12-07 and refreshed 2026-12-08. Full text of each article follows below.
+
+======================================================================
+ARTICLE 1 OF 12: The AI Gadget Hangover: What Humane and Rabbit Taught Us
+URL: https://prism-spectrum-1wd.pages.dev/blog/ai-gadget-hangover/
+Category: Trending
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1251
+
+The short answer: The first wave of AI gadgets failed because they tried to replace the phone instead of helping it. Humane's AI Pin shut down in February 2025, and Rabbit's R1 never matched its launch demo. The ideas that survived — translation, transcription, voice notes — now live inside phones, earbuds, and watches, where they work better.
+
+The AI Gadget Hangover: What Humane and Rabbit Taught Us
+
+For a brief, dizzying moment, it felt like the smartphone was finished. Two small startups promised to replace it: one with a pin you wear on your chest, the other with a pocket companion that books taxis and orders food. The demos were magical. The reality was a hangover the whole industry is still nursing — missed calls, misunderstood commands, and devices gathering dust in drawers.
+
+The story matters because it was never really about two products. It was about a pattern the tech industry repeats every decade: a genuinely interesting idea, wrapped in a device that asks you to give up everything that already works. The pin and the pocket companion weren't bad because their teams lacked talent. They were bad because they misunderstood what a phone actually is: a camera, a map, a bank, a notebook, and a lifeline to the people you love, all sharing one screen.
+
+The demo is not the product
+
+Both devices arrived on stage with the same trick: a charismatic founder, a dark room, and a task performed flawlessly on the first try. What the demos hid was everything a product has to do the other 99 percent of the time — work in bad signal, understand mumbled speech on a noisy street, and answer a question it has never heard before. A demo is a rehearsed performance with a script, a charged battery, and a perfect connection. Real life is a crowded train, a dying battery, and a question you phrase badly because you're in a hurry.
+
+An AI gadget lives or dies on its worst day, not its best demo. A phone can fall back to a screen, a keyboard, an app. A screenless gadget has no fallback at all. When the voice assistant misunderstands you for the third time, there's nothing to tap and nowhere to hide. That's not a design choice. It's a cliff. The launches were stagecraft as much as engineering — the same design-first theatre we wrote about in The Design of Nothing (/blog/design-of-nothing/).
+
+[Image: A small AI gadget and smartphone on a desk — https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a small AI device sitting beside a smartphone on a desk.
+
+The subscription trap
+
+The second lesson was about the bill. Humane's AI Pin cost $699, then asked for $24 a month on top, plus a phone number of its own. People did the maths fast: they already owned a phone that did all of this, with a better microphone, a better camera, and no monthly fee for the privilege. The pitch was freedom from the phone. The price was a second phone bill for a device that did less.
+
+A gadget that needs the cloud for every single answer is renting you its brain. If the company struggles, your device gets dumber overnight. If the company disappears, you own an expensive paperweight. That isn't hypothetical. In February 2025, HP bought Humane's AI platform, its patents, and most of its staff for $116 million — and the Pin itself wasn't part of the deal. Its servers went dark on 28 February 2025, and every Pin lost its calling, messaging, AI answers, and cloud access the same day.
+
+The reviews that broke the spell
+
+The turning point came not from a competitor but from reviewers. Patient, detailed reviews showed the devices failing at ordinary tasks: taking minutes to answer simple questions, hallucinating facts, misreading handwriting, and overheating in normal use. Marques Brownlee called the AI Pin the worst product he had ever reviewed, and the clip travelled further than any launch event ever had. That sounds cruel, but it was useful.
+
+Rabbit's R1, the $199 pocket companion from CES 2024, got a gentler verdict but the same lesson. Reviewers found it couldn't reliably do what its launch demo had promised — booking, ordering, and using apps on your behalf — and the company spent the next two years shipping software updates to close the gap. The R1 kept working, which is more than the Pin managed, but it never became the phone replacement its launch had promised.
+
+[Image: A person using a voice assistant device at home — https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a person talking to a voice assistant device at home.
+
+What actually survived
+
+It would be wrong to call the whole experiment a failure. The ideas that worked were the small ones. Real-time translation in your ear. A camera that reads a menu aloud. A voice memo that turns itself into a to-do list. These are features, not replacements for the phone — and features are exactly where they ended up. The best ideas from both devices now live inside phones, earbuds, and watches, where they belong. Most of them now run as on-device AI (/blog/on-device-ai-explained/) — the same tricks, without the second device, the second bill, or the second charger.
+
+The honest test for the next one
+
+The next AI gadget is already being teased somewhere, and the pitch will sound familiar. Before you believe it, run it through three questions.
+
+First, what does it do that my phone cannot do better? Second, what happens when it misunderstands me — is there a screen, a button, any way back? Third, what does it cost over two years, including the subscription, and what do I own if the company folds?
+
+If a gadget can't answer all three clearly, wait for version two. Or version three. The smartphone wasn't killed by a pin or a pocket companion — and whatever replaces it will have to earn that trust the same slow way.
+
+[Image: A robot hand reaching toward a human hand — https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a robot hand reaching toward a human hand, a symbol of AI meeting everyday life.
+
+Frequently asked questions
+
+Why did the Humane AI Pin fail?
+
+The Pin was slow, often wrong, and overheated in normal use, with a projector nearly unreadable in daylight. It cost $699 plus $24 a month yet couldn't do basics like setting a timer. When HP bought Humane's AI platform for $116 million in February 2025, the Pin's servers went dark on 28 February, and every device stopped working.
+
+What happened to the Rabbit R1?
+
+The R1 was a $199 pocket companion launched at CES 2024 that promised to use apps on your behalf. Reviewers found it couldn't reliably do what its demo showed, so Rabbit spent years shipping software updates to close the gap. It kept working — unlike the AI Pin — but it never became the phone replacement its launch promised.
+
+Can you still buy a Humane AI Pin?
+
+No, and you shouldn't try. Sales stopped in February 2025, and the Pin's servers went dark on 28 February 2025, so existing devices lost calling, messaging, AI answers, and cloud access. Even a second-hand Pin can't do any of the things it was sold for — it's a reminder, not a working gadget.
+
+Will AI gadgets replace smartphones?
+
+Not by replacing them. The first wave proved that a phone is really a camera, a map, a bank, and a lifeline sharing one screen, and no single-trick gadget can match that. The winning ideas — translation, transcription, voice notes — survived by moving inside phones, earbuds, and watches, where they help without asking you to carry anything extra.
+
+Sources & further reading
+
+- The Verge — Humane AI Pin review: Not Even Close (https://www.theverge.com/24126502/humane-ai-pin-review)
+- HP — HP Accelerates AI Software Investments to Transform the Future of Work (https://www.hp.com/us-en/newsroom/press-releases/2025/hp-accelerates-ai-software-investments-to-transform-the-future-of-work.html)
+- Rabbit — rabbit.tech (https://www.rabbit.tech/)
+
+======================================================================
+ARTICLE 2 OF 12: Your Next Laptop Has an NPU. Here's What It Actually Does
+URL: https://prism-spectrum-1wd.pages.dev/blog/laptop-npu-explained/
+Category: AI & Future
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1287
+
+The short answer: An NPU is a small, power-efficient chip that runs AI jobs like background blur, live captions, and noise removal on your laptop without waking the processor or draining the battery. Don't pay extra for one in 2026 — buy the laptop you like, and treat a capable NPU as a bonus that will matter more as software catches up.
+
+Your Next Laptop Has an NPU. Here's What It Actually Does
+
+Open a laptop (/category/laptops/) listing today and you will see a new acronym next to the processor: NPU, the neural processing unit — marketed like a revolution. In practice it is something much more ordinary and much more useful — a small, efficient chip that runs AI jobs without waking up the rest of the machine. It will quietly make a handful of everyday things better.
+
+Laptop makers have spent years selling you on speed: faster processors, more cores, bigger numbers. Now they are selling you on a different kind of speed — a small task done locally, instantly, without draining the battery.
+
+What an NPU is, in plain words
+
+Your laptop already has a CPU and a GPU. An NPU is a third specialist. It is designed for one job: running machine-learning calculations — voice transcription, background blur, photo enhancement, live captions. It does that job using far less power than the CPU or GPU would, so these features can run all day without draining the battery.
+
+Think of it as the difference between a general handyman and a locksmith. The handyman can pick a lock eventually. The locksmith does it in seconds, quietly, with the right tools. The CPU can run the same calculations, but it does them slowly and wastefully — the way a handyman picks a lock with a paperclip. The GPU is faster, but it is built for rendering game worlds, and waking it up for a background blur is like hiring a crane to hang a picture.
+
+[Image: A modern laptop on a desk showing its screen — https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a modern laptop on a desk, the kind of machine that now ships with an NPU inside.
+
+What it does for you right now
+
+Today, the honest list of things an NPU actually improves is short but real. Video calls look and sound better: background blur, eye-contact correction, and noise removal run on the NPU instead of heating up the processor. Live captions and transcription work offline, which matters on a plane or in a place with bad internet. Photo apps remove objects and upscale images faster.
+
+Offline transcription is the second genuinely useful benefit. Dictate a note, caption a video, or transcribe a lecture without an internet connection, and the NPU handles it on the device.
+
+What it does not do — yet — is make your laptop magically intelligent. It will not write your reports or turn a slow laptop into a fast one. Most big AI features still run in the cloud, because they need far more power than any laptop chip can provide. The NPU handles the small, constant jobs. The cloud still handles the big, occasional ones — the split our on-device AI explainer (/blog/on-device-ai-explained/) goes into in more detail.
+
+The number that matters, and the one that doesn't
+
+Manufacturers advertise TOPS — trillions of operations per second — the way they used to advertise gigahertz. A bigger number sounds better, and it is not meaningless: it tells you how much AI math the chip can chew through. But it says nothing about which apps actually use the NPU.
+
+One number has a real line attached to it. Microsoft's Copilot+ PC badge requires an NPU rated at 40 TOPS or more, plus 16 GB of RAM and 256 GB of storage. Below that line, a laptop can still run everyday on-device features, but it doesn't unlock Microsoft's on-device AI features.
+
+| NPU rating | What it means in practice |
+|---|---|
+| Under 40 TOPS | Runs everyday on-device features like background blur and noise removal, but doesn't unlock Microsoft's Copilot+ PC features. |
+| 40 TOPS and above | Meets the Copilot+ PC bar, with 16 GB of RAM and 256 GB of storage also required — the on-device AI features switch on. |
+| 45–50 TOPS | Where today's flagship laptop NPUs sit: Snapdragon X at 45, Intel Core Ultra 200V at 48, AMD Ryzen AI 300 at up to 50. |
+
+Here is the practical test. Before paying extra, check the software you actually use: does your video app offload blur to the NPU? Does your photo editor? If the answer is no, the NPU is a spare room in a house you never visit — nice to have, not worth paying for.
+
+[Image: A close-up of a computer processor chip — https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a close-up of a computer processor chip on a circuit board.
+
+The battery story nobody tells
+
+The most honest reason to care about an NPU is not intelligence at all. It is battery life. Every AI feature that runs on the CPU costs battery, and AI features are becoming part of everything: search, photos, email summaries, meeting notes. If all of that ran on the main processor, your laptop would die by lunch. It's the same thinking behind keeping your phone battery (/blog/phone-battery-health-guide/) healthy.
+
+Should you pay extra for one?
+
+For most buyers in 2026, do not pay a premium for the NPU alone. Buy the laptop with the screen, keyboard, battery, and build quality you want. A capable NPU is a bonus that will matter more next year than this one.
+
+There are exceptions. If you spend your whole day on video calls, the quiet, cool, long-lasting NPU laptop is genuinely the better tool. And if you keep laptops for four or five years, buying one with a capable NPU today is reasonable future-proofing, because the software that uses it will only grow.
+
+[Image: A person working on a laptop in a bright office — https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a person working on a laptop in a bright office.
+
+The NPU is not a revolution you need to rush toward. It is infrastructure — the quiet plumbing that will make on-device AI feel normal. The laptops worth buying are the ones that are good laptops first.
+
+Frequently asked questions
+
+What does an NPU do in a laptop?
+
+An NPU runs AI jobs — background blur, eye-contact correction, noise removal, live captions, and photo enhancement — using far less power than the CPU or GPU. It handles small, constant AI tasks locally, so those features can run all day without draining the battery or spinning up the fans.
+
+Do I need an NPU in my laptop?
+
+Not yet, for most people. If you spend your day on video calls, transcribe interviews, or caption videos, an NPU laptop is genuinely the better tool. Otherwise, buy the laptop with the screen, keyboard, battery, and build you want — a capable NPU is a bonus that matters more next year than this one.
+
+What is a good TOPS rating for a laptop NPU?
+
+Forty TOPS is the line that matters. Microsoft requires an NPU rated at 40 TOPS or more, plus 16 GB of RAM and 256 GB of storage, for a laptop to earn the Copilot+ PC badge. Above that, more TOPS buys headroom for future software — but it says nothing about which of your apps actually use the NPU.
+
+Will an NPU make my laptop faster?
+
+No. An NPU doesn't speed up games, video exports, or spreadsheets, and it won't turn a slow laptop into a fast one. It only accelerates small AI jobs, and most big AI features still run in the cloud. What it does protect is battery life — AI features run on the NPU instead of the power-hungry main processor.
+
+Sources & further reading
+
+- PCWorld — What the heck is an NPU, anyway? (https://www.pcworld.com/article/2457268/what-the-heck-is-an-npu-anyway-everything-you-need-to-know.html)
+- Engadget — What does an NPU do and why do so many laptops have them? (https://www.engadget.com/2311854/what-is-npu-why-many-laptops-have-them/)
+- TechDaily — What Is an NPU? Do You Need One in 2026? (https://techdaily.ai/blog/what-is-an-npu/)
+
+======================================================================
+ARTICLE 3 OF 12: The Internet's Lost Neighborhoods: Life Before the Algorithm
+URL: https://prism-spectrum-1wd.pages.dev/blog/lost-neighborhoods-small-web/
+Category: Hidden Stories of Internet
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1258
+
+The short answer: The small web — personal homepages, tiny forums, newsletters, and webrings — never died; it shrank and went quiet while a few platforms took over. It's worth revisiting because it got three things right: slowness, smallness, and generous linking. Start with one topic you love, follow independent blogs with an RSS reader, and link to things you like.
+
+The Internet's Lost Neighborhoods: Life Before the Algorithm
+
+Before the feed, there were neighborhoods: small forums, personal homepages, webrings, and message boards where the same few hundred people showed up every day, knew each other's usernames, and argued about the same topics for years. Nobody called it a community strategy. It was just where you went after school or work, like walking to the same corner shop every evening — not because it is the best shop in the world, but because it is yours.
+
+Today, most of what we call the internet is five or six enormous platforms, each deciding what we see next. But the old web was not a smaller version of today's web. It was a different kind of place entirely, with different rules, different manners, and a different idea of what it meant to belong somewhere online.
+
+A web made of front doors
+
+In the late nineties and early two-thousands, the web was built from front doors. Every site had a homepage with links to its friends. A webring was a ring of sites that linked to each other in a circle, so you could wander from one person's corner of the internet to the next. You did not scroll. You wandered, and wandering was the point.
+
+Discovery was slow and human. Someone you trusted linked to something interesting. You bookmarked it. You came back tomorrow. There was no algorithm — only the page in front of you and the links its author chose to share. A personal homepage might list a dozen favourite sites, each one chosen by a person. Following a link felt like a recommendation from a friend, because it was.
+
+[Image: An old desktop computer glowing in a dark room — https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a person writing at an old desktop computer, the way the early web was built.
+
+Why the neighborhoods emptied
+
+The neighborhoods did not die because people stopped liking them. They emptied because the big platforms offered something the small web could not: everyone was already there. A forum with two hundred members cannot compete with a network where your whole school, office, and family already have accounts. Convenience won, the way it usually does. Why keep a separate account, a separate password, and a separate site, when everything and everyone was in one feed?
+
+Something was lost in the move. On a forum, you were a regular: your post history was your reputation, and moderators were people you knew. On a feed, you are an audience, and the like button (/blog/who-invented-the-like-button/) is the only vote you get.
+
+The small web never actually died
+
+The small web never disappeared. It shrank, went quiet, and kept going. Personal blogs, tiny forums, newsletters, and independent sites still exist in large numbers. They are just harder to find, because search engines and feeds now point at platforms instead.
+
+Some of those places never left at all. Hobby forums for everything from vintage cameras to beekeeping are still active, with members who have known each other for a decade. Independent blogs still publish long, careful writing that would never survive a feed's demand for constant novelty. Newsletters have brought back the direct relationship between writer and reader: no algorithm in between, just an inbox and a person who chose to subscribe.
+
+[Image: A group of people working together on laptops — https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80]
+
+Photo: people working together on laptops, sharing ideas in a small community.
+
+And lately, something is stirring. People are tired of feeds that make them angry and tired. Newsletters are booming. Independent blogs are being linked again. Small communities are growing, slowly, the way neighborhoods do — one person inviting another, one link at a time. The revival is a quiet drift: a reader who starts an RSS feed, a writer who moves their essays onto their own site, a group of friends who start a forum.
+
+Neocities, a free host for personal sites, passed one million hosted sites in February 2025, and search engines like Marginalia surface small, non-commercial sites. The small web isn't a memory — it's a neighbourhood with a population.
+
+What the old web got right
+
+The old web had real problems: it was harder to use, slower, cliquey, and often unwelcoming to newcomers. But it got three things right that the feed era forgot. First, slowness was a feature: when publishing took effort and reading took time, people said less and meant more. Second, smallness was a feature: a community of two hundred people can have norms, inside jokes, and genuine trust in a way a network of two billion cannot. Third, linking was an act of generosity: recommending another person's page cost you nothing and gave them a reader.
+
+Those three ideas are not nostalgia — they are design choices, and they can be chosen again. A weekly newsletter instead of a daily feed is choosing slowness. A forum that stays small on purpose is choosing smallness. A blogroll is choosing generosity.
+
+How to visit
+
+You do not need to delete your accounts or make a grand gesture. Start small. Follow a few independent blogs with an RSS reader (/blog/rss-isnt-dead/). Bookmark a forum about something you care about. Link to things you like from your own corner of the web.
+
+Start with one topic you genuinely love. Find the people writing about it on their own sites — the ones who have been writing for years, not chasing trends. Give yourself a week of reading them instead of scrolling.
+
+[Image: Friends sharing a laptop and laughing together — https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80]
+
+Photo: friends sharing a laptop and laughing together, the spirit of the small web.
+
+If you write anything yourself, give it a home of its own — even a simple page with your name on it, and links to the things you like. You do not need an audience of thousands.
+
+The internet's lost neighborhoods are still there, a few streets over from the feed — quieter, slower, and worth visiting. The feed will still be there when you get back.
+
+Frequently asked questions
+
+What is the small web?
+
+The small web is the part of the internet made of personal homepages, tiny forums, newsletters, and independent blogs — sites run by people, not platforms. It has no feed and no algorithm: you find things through links people chose, bookmarks, and RSS, the way the early web worked.
+
+Did the old internet really die?
+
+No. It shrank, went quiet, and kept going. Hobby forums, independent blogs, and newsletters still exist in large numbers — they're just harder to find, because search engines and feeds now point at platforms instead. Neocities alone passed one million hosted personal sites in February 2025.
+
+What is a webring?
+
+A webring is a ring of websites that link to each other in a circle, so you can walk from one person's corner of the internet to the next. Each site links to the next one on the same theme, and following the ring was how people discovered new sites before search engines and feeds took over.
+
+How can I find small personal websites?
+
+Start with one topic you genuinely love and look for people writing about it on their own sites. Use an RSS reader to follow their blogs, try a search engine like Marginalia that surfaces small non-commercial sites, or browse Neocities. Then link to the ones you like — a blogroll is how the small web grows.
+
+Sources & further reading
+
+- Neocities — neocities.org (https://www.neocities.org/)
+- IndieWeb — indieweb.org (https://indieweb.org/)
+- Marginalia Search — search.marginalia.nu (https://search.marginalia.nu/)
+
+======================================================================
+ARTICLE 4 OF 12: Wi-Fi 7 Routers: Should You Upgrade or Wait?
+URL: https://prism-spectrum-1wd.pages.dev/blog/wifi-7-router-buying-guide/
+Category: Technology
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1271
+
+The short answer: Wi-Fi 7 is progress — wider 320 MHz channels, multi-link operation, and lower latency — but most homes should wait. It only helps devices that also support Wi-Fi 7, and your broadband line is the bottleneck anyway. Upgrade now if your router is dying or you're buying new devices anyway; otherwise, buy for coverage first and let prices fall.
+
+Wi-Fi 7 Routers: Should You Upgrade or Wait?
+
+Every few years, a new Wi-Fi number arrives with big promises, and Wi-Fi 7 is the loudest yet: faster speeds, lower lag, better handling of crowded homes. The honest answer is less exciting — and it depends almost entirely on your home, not the router. The right choice for a family of five in a three-storey house is completely different from one person in a flat with a single laptop.
+
+Wi-Fi is a system, not a box: the router, your devices, your broadband line, your walls, and even your neighbours' networks all shape what you experience. A new router improves one part of that system — whether it improves your evenings depends on which part was holding you back.
+
+What Wi-Fi 7 actually improves
+
+Wi-Fi 7 brings three real improvements. The first is wider channels: a 320 MHz-wide slice of the 6 GHz band, roughly double the widest Wi-Fi 6E channel. The second is multi-link operation, which lets a device use two bands at once — if one gets congested, traffic shifts to the other without dropping. The third is lower latency, which matters for video calls and cloud gaming more than raw download speed.
+
+Multi-link operation is the cleverer idea. Older Wi-Fi makes a device pick one band — 2.4 GHz for range or 5 GHz for speed — and stick with it, even when that band gets crowded. Wi-Fi 7 lets a device use two bands at once, sending some traffic on one and some on the other, and switching instantly if one gets busy. Your video call does not drop when the microwave interferes with one band, because the other is already carrying the conversation.
+
+[Image: A Wi-Fi router with glowing lights on a shelf — https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a Wi-Fi router on a shelf at home.
+
+In a lab, these add up to eye-catching numbers. In a real home, the gains are smaller: your internet connection is usually the bottleneck. A router that can move 40 gigabits inside your house does not make a 500-megabit broadband line any faster. The big numbers on the box describe the router talking to your devices, not the internet.
+
+Wi-Fi 6 (802.11ax) brought 160 MHz channels and OFDMA, a smarter way of sharing a channel. Wi-Fi 6E added the 6 GHz band. Wi-Fi 7 builds on both: the same three bands, but channels twice as wide and the ability to use two at once.
+
+| Standard | Bands | Max channel width | Key feature |
+|---|---|---|---|
+| Wi-Fi 6 (802.11ax) | 2.4 and 5 GHz | 160 MHz | OFDMA — shares a channel between many devices |
+| Wi-Fi 6E | 2.4, 5 and 6 GHz | 160 MHz | Adds the 6 GHz band |
+| Wi-Fi 7 (802.11be) | 2.4, 5 and 6 GHz | 320 MHz | Multi-link operation — uses two bands at once |
+
+The device problem
+
+Here is the catch most listings skip: Wi-Fi 7 only helps devices that support it too. Your two-year-old phone, laptop, TV, and smart speaker almost certainly do not. They will connect happily, but at Wi-Fi 6 speeds, because that is all they know how to speak.
+
+So the upgrade pays off only when a meaningful share of your devices speak the new language — for most households, still a year or two away. Buying the router first and the devices later means paying early-adopter prices for benefits you cannot use yet.
+
+When upgrading does make sense
+
+There are homes where Wi-Fi 7 is worth it now. If your house is full of video calls, cloud gaming, and 4K streams at once, the multi-link and latency improvements can smooth things out — provided your devices are new enough. If you are building a new home office and buying new laptops (/blog/laptop-npu-explained/) anyway, a Wi-Fi 7 router is a reasonable part of that refresh. And if your current router is old or failing, buying Wi-Fi 7 now beats buying Wi-Fi 6 and replacing it again in two years.
+
+[Image: A home office desk with a laptop and router — https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a home office desk with a laptop and router.
+
+The smart way to buy
+
+If you upgrade, buy for coverage first and speed second. A mesh system with two or three nodes will improve your experience far more than one expensive router with a bigger number on the box. Our networking and Wi-Fi guides (/category/networking-wifi/) cover the rest of the home network.
+
+Coverage is the part most buyers underestimate: a single powerful router in one corner of a house will always struggle against walls, floors, and distance. Two or three modest nodes give every room a strong, nearby signal.
+
+Put nodes at about waist height, out in the open, away from thick walls, metal objects, and fish tanks. Keep the main router near the centre of the home, not in a cupboard by the front door. And if you can run an ethernet cable between the nodes — a wired backhaul — do it. The same "any cable will do" thinking behind the USB-C cable mess (/blog/usb-c-cable-mess/) causes weak backhauls too.
+
+When waiting is the smarter move
+
+And if your current router works fine? Wait. Prices fall fast, device support grows every year, and the 2027 router will be cheaper and better matched. Wi-Fi 7 is real progress — just not urgent for most of us yet.
+
+[Image: A person relaxing at home streaming video on a laptop — https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a person relaxing at home streaming video on a laptop.
+
+Wi-Fi 7 is a genuine step forward, and in a busy, device-rich home it is already worth having. For everyone else, buy when your devices catch up, your old router gives up, or the price drops. Buy coverage before speed, and count your Wi-Fi 7 devices first.
+
+Frequently asked questions
+
+Is it worth upgrading to Wi-Fi 7?
+
+For most homes, not yet. Wi-Fi 7 only helps devices that also support it, and your broadband line is usually the bottleneck, so a new router won't make a 500-megabit line faster. It is worth it if your router is dying, your house is full of video calls and 4K streams, or you're buying new devices anyway.
+
+Do my devices need Wi-Fi 7 to benefit from a Wi-Fi 7 router?
+
+Yes, for the full benefit. Your older phone, laptop, and TV will connect to a Wi-Fi 7 router happily, but they'll use it at Wi-Fi 6 speeds, because that's all they know how to speak. The upgrade pays off only when a meaningful share of your devices speaks the new language — for most households, a year or two away.
+
+Is Wi-Fi 7 better than Wi-Fi 6E?
+
+Yes, but the gap is smaller than the marketing suggests. Wi-Fi 6E added the 6 GHz band; Wi-Fi 7 keeps it and doubles the widest channel to 320 MHz, adds multi-link operation, and handles latency better. If your Wi-Fi 6E setup works fine, those gains rarely justify replacing a working router today.
+
+What is multi-link operation (MLO)?
+
+Multi-link operation lets a Wi-Fi 7 device use two bands at the same time, sending some traffic on one and some on the other, and switching instantly if one gets busy. Older Wi-Fi makes a device pick one band and stick with it. MLO is the cleverest Wi-Fi 7 feature, and the one that matters most in real homes.
+
+Sources & further reading
+
+- Wi-Fi Alliance — Wi-Fi CERTIFIED 7 (https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7)
+- Wi-Fi Alliance — Wi-Fi Alliance introduces Wi-Fi CERTIFIED 7 (https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7)
+- Wi-Fi Alliance — Wi-Fi 6 (https://www.wi-fi.org/discover-wi-fi/wi-fi-6)
+
+======================================================================
+ARTICLE 5 OF 12: Your Phone Battery Is Lying to You. Here's How to Read It
+URL: https://prism-spectrum-1wd.pages.dev/blog/phone-battery-health-guide/
+Category: Trending
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1274
+
+The short answer: Your battery percentage is an estimate, not a measurement — your phone guesses from voltage, temperature, and current flow, and the guess gets worse as the battery ages. Watch the battery health figure instead: below 80 percent, or when the phone dies before your day ends, a replacement battery is cheaper than a new phone and restores new endurance.
+
+Your Phone Battery Is Lying to You. Here's How to Read It
+
+Your phone says 100 percent. An hour later it says 72 percent, and you have barely used it. Or it sits at 1 percent for twenty minutes. The battery percentage is the most-watched number on your phone, and it is also one of the least honest. It is not lying on purpose. It is guessing — and it is guessing about chemistry it cannot see directly.
+
+That guesswork shapes how you feel about your phone: a battery that drops fast feels like a dying phone, even when the phone itself is fine. Neither feeling is quite right. Once you understand what the numbers actually mean, you can stop worrying about the percentage and make decisions — about habits, settings, and replacement — based on facts instead of anxiety.
+
+Why the percentage is a guess
+
+A battery has no fuel gauge. Your phone estimates charge from voltage, temperature, and current flow, fed into a model of how the battery should behave. That model gets less accurate as the battery ages: its capacity shrinks, its internal resistance grows, and it behaves differently when cold.
+
+That is why a two-year-old phone can drop from 20 percent to dead in minutes: the model still thinks the battery holds its original energy. Cold weather makes it worse — a phone left in a cold car can lose a fifth of its apparent charge before you even unlock it. The cold does not remove the energy; it makes the chemistry sluggish, so the voltage sags and the phone concludes the battery is emptier than it is. Warm the phone up, and some of that apparent charge comes back.
+
+[Image: A smartphone showing a low battery warning — https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a smartphone showing a low battery warning.
+
+Battery health, explained properly
+
+Both iPhone and Android now show a battery health percentage, and this number matters more than the one in the corner of your screen. It estimates how much capacity your battery has left compared to when it was new. At 85 percent health, a phone that once lasted a full day now dies an hour or two earlier.
+
+Most manufacturers consider a battery worn out around 80 percent health, which arrives after two to three years of daily charging for most people. That is normal, not a defect. A replacement is far cheaper than a new device.
+
+The habits that actually help
+
+The internet is full of battery rituals, and most of them are folklore. Closing background apps does not save battery — reopening them costs more. The habits that genuinely slow wear are boring ones.
+
+Keep the phone out of heat. Heat is the biggest killer of battery lifespan: a phone baking on a car dashboard ages faster in one afternoon than in a month of normal use. Avoid sitting at 100 percent overnight every night; if your phone offers an optimized charging mode, turn it on. Do not panic about the occasional fast charge; modern phones manage it well. It is heat, not speed, that does the damage.
+
+[Image: A phone charging on a desk beside a laptop — https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a phone charging on a desk beside a laptop.
+
+Do not leave the phone in the sun, on a radiator, or in a hot car, especially while charging or gaming. Heat plus charging is the worst combination. A phone that is warm to the touch is a battery that is ageing faster than it should. The cable matters too: a damaged cable can charge unreliably, so use one you trust — see our guide to the USB-C cable mess (/blog/usb-c-cable-mess/).
+
+The myths that waste your time
+
+Force-closing apps does not save battery. Modern phones freeze background apps efficiently, and reopening a closed app costs more energy than leaving it frozen. The exception is an app that is genuinely misbehaving — stuck using location or playing audio — and your battery settings will show you which app that is.
+
+Calibration — draining the battery to zero and charging it to full — is a leftover from older battery chemistry and does not help modern lithium-ion batteries. Draining to zero is mildly harmful. If your percentage seems wrong, a software update or a few normal charge cycles will fix it.
+
+When to replace the battery
+
+Replace the battery when the phone dies before your day ends, or when health drops below 80 percent. A good replacement buys you another two years of a phone you already like, for a fraction of a new one. That is the most honest battery advice there is: the percentage is a guess, the health figure is the truth, and the fix is usually a new battery.
+
+[Image: A close-up of a phone battery being held in a hand — https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a phone battery held in a hand.
+
+A few warning signs mean "replace it now." The phone shuts off suddenly at 20 or 30 percent. The back is swelling, or the screen is lifting from the frame — a swollen battery is a safety issue, and the phone should not be charged or used until it is replaced. The phone gets unusually hot during normal use. Any of these mean the battery has moved from worn to failing.
+
+Choose the replacement carefully: an official or high-quality third-party battery, fitted by a reputable repairer, will restore the phone properly. A suspiciously cheap battery may have lower capacity or worse safety. Ask what warranty the repair carries, and keep the receipt.
+
+The percentage will still be a guess after the replacement — it always is. But with a fresh battery, the guess will be a good one again, and you will stop checking it every hour. That is the real test of a healthy battery: you forget it is there.
+
+Frequently asked questions
+
+At what battery health should I replace my phone battery?
+
+Below 80 percent health is the line most manufacturers use — at that point the battery holds only 80 percent of its original capacity, and your phone dies an hour or two earlier. Replace it when health drops below 80 percent, or when the phone dies before your day ends. A replacement is far cheaper than a new phone.
+
+Why does my phone battery percentage drop so fast?
+
+Because the percentage is a guess, not a measurement. Your phone estimates charge from voltage, temperature, and current flow, and the model gets less accurate as the battery ages and its capacity shrinks. Cold weather makes it worse: the chemistry gets sluggish, voltage sags, and the phone concludes the battery is emptier than it really is.
+
+Does closing background apps save battery?
+
+No. Modern phones freeze background apps efficiently, and reopening a closed app costs more energy than leaving it frozen. The exception is an app that is genuinely misbehaving — stuck using location or playing audio in the background — and your battery settings will show you exactly which app that is.
+
+Is it bad to charge your phone to 100% every night?
+
+Sitting at 100 percent overnight every night adds wear, which is why phones offer an optimized charging mode — turn it on and let it hold the charge at 80 percent until morning. The bigger enemy is heat: a phone baking on a dashboard or in the sun while charging ages faster than one charged to full in the cool.
+
+Sources & further reading
+
+- Apple Support — About Charge Limit and Optimized Battery Charging on iPhone (https://support.apple.com/en-us/108055)
+- Apple — Maximizing battery life and lifespan (https://www.apple.com/batteries/maximizing-performance/)
+- Battery University — How to Prolong Lithium-based Batteries (https://batteryuniversity.com/article/bu-808-how-to-prolong-lithium-based-batteries)
+
+======================================================================
+ARTICLE 6 OF 12: The Mechanical Keyboard Rabbit Hole (And How to Escape It)
+URL: https://prism-spectrum-1wd.pages.dev/blog/mechanical-keyboard-rabbit-hole/
+Category: Design & Craft
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1266
+
+The short answer: A mechanical keyboard is worth it if you type for hours a day — switches under each key feel better and last longer than rubber domes. For a first board, pick a hot-swappable 75 percent layout with linear switches and Bluetooth plus USB-C. Then stop: one board, switches you like, and keycaps you enjoy is 95 percent of the experience.
+
+The Mechanical Keyboard Rabbit Hole (And How to Escape It)
+
+It starts innocently. Your laptop keyboard feels mushy, so you buy a mechanical keyboard (/category/keyboards-mice/). It feels wonderful. Then someone online mentions switches, and keycaps, and suddenly you are watching a video of a person lubing stabilizers at midnight. Welcome to the rabbit hole.
+
+There is no shame in falling in: a keyboard is the thing you touch most, for hours every day. Caring about how it feels is the same instinct that makes a chef care about a knife or a writer care about a pen. The trick is to enjoy the hobby without letting it eat your wallet and your evenings.
+
+Why mechanical keyboards feel different
+
+A laptop keyboard uses a rubber dome under each key: press it, and the dome collapses. A mechanical keyboard uses an individual switch under each key: a spring, a stem, and metal contacts. The result is a keypress with a clear, consistent feel and sound, and a key that registers before it bottoms out — easier on your fingers over a long day.
+
+The feel depends on the switch: linear switches press smoothly, with no bump; tactile switches have a small bump halfway down; clicky switches add an audible click. None is objectively best — it is a preference, like a fountain pen versus a gel pen. The only way to know yours is to try them.
+
+[Image: A mechanical keyboard with colourful keycaps on a desk — https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a mechanical keyboard with colourful keycaps on a desk.
+
+The three decisions that matter
+
+If you are buying your first mechanical keyboard, only three decisions really matter — everything else is decoration.
+
+First, layout. A full-size board has a number pad; a 75-percent board drops it to save desk space; a 65-percent board is smaller still. Most people are happiest with 75 percent: it keeps the keys they use and gives the mouse room to move.
+
+Second, switches. If you work in a shared room, avoid clicky switches unless you enjoy being disliked. Linear switches are the safe default. Hot-swappable boards let you change switches later without soldering, and they are worth the small premium for a first board.
+
+Third, connection. A board with both Bluetooth and USB-C covers a laptop, a tablet, and a desktop without a drawer of cables. Wired-only boards are fine for a single desk, but flexibility is worth having.
+
+Connection matters more than it used to: a board that pairs with three devices and switches between them with a keypress turns a cluttered desk into a calm one. Wired mode is still the lowest-latency option for gaming, and it charges the board while you use it — so a board that offers both is the best of both worlds.
+
+The point of no return
+
+The rabbit hole proper begins with keycaps. They are the most visible part of the keyboard, they come in endless colors and materials, and swapping them takes five minutes. Then come the switches, the foam mods, the custom cases. Each step is cheap on its own; together they add up.
+
+Keycaps are the gateway because they are so satisfying. Five minutes with a keycap puller and your keyboard looks completely different. The material matters, too: ABS keycaps are smooth and light but shine with use, while PBT keycaps are textured, heavier, and stay looking new for years. Keycaps are where a keyboard stops being a tool and starts being a design object — the same territory as the Design of Nothing (/blog/design-of-nothing/).
+
+[Image: A close-up of hands typing on a mechanical keyboard — https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=1200&q=80]
+
+Photo: hands typing on a mechanical keyboard.
+
+Here is the honest rule that keeps it fun: upgrade the thing you touch. Good keycaps change how the board feels every day. A fancy aluminum case changes how it looks in a photo. Spend on the first kind, and be suspicious of the second.
+
+The way out
+
+The escape is not to quit — it is to stop chasing the perfect keyboard and enjoy the good one you have. A well-chosen board, the right switches, and keycaps you like — that is 95 percent of the experience. The last 5 percent costs ten times as much and matters mostly to people who type for a living and post about it.
+
+The last 5 percent is expensive because it is not about typing any more. It is about collecting: rare switches, limited-run cases, keycap sets that sell out in minutes and resell for three times the price. If you catch yourself buying a second board because the first one is not quite perfect, ask what is actually wrong with it. Usually the answer is "nothing."
+
+[Image: A tidy desk setup with a keyboard, monitor, and plant — https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a tidy desk setup with a keyboard, monitor, and plant.
+
+Set a simple rule: one board in use, one set of switches you like, and a keycap budget decided in advance. When you want something new, sell or trade something old first. A shelf full of keyboards you never type on is not a collection. It is clutter with a hobby attached.
+
+Buy one good keyboard. Use it for a year. Then, if you still want more, you will know what you want. A year of daily use teaches you things no review can: which keys you actually press, whether you miss the number pad, whether your switches are too light. That knowledge is the real escape — because you finally know what you care about.
+
+Frequently asked questions
+
+What should I look for in my first mechanical keyboard?
+
+Three decisions matter: layout, switches, and connection. Most people are happiest with a 75 percent layout, linear switches as a safe default, and a hot-swappable board so you can change switches later without soldering. Add Bluetooth plus USB-C and you've covered a laptop, a tablet, and a desktop with one board.
+
+What is the difference between linear, tactile, and clicky switches?
+
+Linear switches press smoothly with no bump; tactile switches add a small bump halfway down; clicky switches add an audible click as well. None is objectively best — it's a preference, like a fountain pen versus a gel pen. Try them first if you can, and avoid clicky switches if you share a room.
+
+What does hot-swappable mean?
+
+A hot-swappable keyboard lets you pull switches out and push new ones in without soldering. It's worth the small premium on a first board, because you don't yet know which switch you like, and it lets you replace a failed switch in minutes. Just check that replacement switches actually fit your board before buying them.
+
+Are mechanical keyboards worth it?
+
+If you type for hours every day, yes. A mechanical switch registers before it bottoms out, which is easier on your fingers, and the feel stays consistent for years, unlike rubber domes that wear out. You don't need an expensive one — a well-chosen board, the right switches, and keycaps you like is 95 percent of the experience.
+
+Which keyboard layout is best for beginners?
+
+A 75 percent layout is the sweet spot for most people: it keeps the keys you actually use, drops the number pad and some spacing, and gives your mouse room to move. Go full-size only if you type numbers all day, and skip tiny 60 percent boards until you know which keys you can live without.
+
+Sources & further reading
+
+- CHERRY — CHERRY Switches: Mechanical, Magnetic & Inductive keyboard switches (https://www.cherry.de/en-gb/products/switches)
+- MechKBGuide — How to Choose Your First Mechanical Keyboard the Smart Way (https://mechkbguide.com/posts/choosing-your-first-mechanical-keyboard/)
+
+======================================================================
+ARTICLE 7 OF 12: RSS Isn't Dead. It Just Went Underground
+URL: https://prism-spectrum-1wd.pages.dev/blog/rss-isnt-dead/
+Category: Hidden Stories of Internet
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1319
+
+The short answer: RSS is alive and working behind the scenes. It is the open format that lets you follow websites in a reader app, with no algorithm and no ads in between, and it still powers every podcast. Google Reader closed in 2013, but the feeds never went away.
+
+RSS Isn't Dead. It Just Went Underground
+
+Every few years, someone announces that RSS is dead. The obituaries are always wrong. RSS — Really Simple Syndication, the plain format that lets you follow websites without an algorithm — never died. It slipped out of sight and kept powering the parts of the internet that still work the way the early web promised.
+
+What RSS actually is
+
+RSS is a simple idea. A website publishes a feed — a machine-readable list of its latest articles, each with a title, a link, and a summary. You subscribe in a reader app, which checks your feeds and shows the new posts, in order, with nothing missing and nothing slipped in.
+
+No algorithm picks what you see, no advertiser jumps the queue, and no engagement score shuffles your reading. You chose the sources; the reader shows what they published. That's the whole trick.
+
+A short history: from Netscape to Google Reader
+
+RSS was born in 1999, when Netscape wanted a way to fill its My Netscape portal with headlines from other sites. The format then passed through several hands — Dave Winer's scripting news community shaped it into RSS 2.0, while a rival camp built Atom in 2003 after a long, public argument about who owned the standard. Messy as the feud was, it left two open formats that any site could publish and any program could read, with no company in charge.
+
+The 2000s were RSS's golden age. Blogging took off, and every blog shipped a feed by default. Readers like Bloglines and Google Reader, launched in 2005, made following a hundred sites feel ordinary.
+
+[Image: A stack of printed newspapers — https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a stack of printed newspapers — the daily reading habit that RSS was designed to recreate online.
+
+Why everyone thought it died
+
+RSS was declared dead because the big platforms killed it, on purpose. Google shut down Reader in 2013, social networks replaced feeds with timelines — a timeline can show ads between posts, a feed can't — and browsers dropped the little orange icon. The format didn't fail. It was taken off the shelf.
+
+Around 2012 and 2013, the big platforms all made the same move, from the open web to the walled garden: Facebook wanted you to read inside Facebook, Twitter inside Twitter, and a feed that let you leave was a leak in the business model.
+
+But removing the icon didn't remove the feeds. Almost every blog, news site, newsletter platform, and podcast still publishes one, because RSS is also how podcasts work — every podcast app you've ever used is an RSS reader with audio attached.
+
+The quiet comeback
+
+In the last few years, RSS has been creeping back. Readers like Feedly, NetNewsWire, and Inoreader have steady, loyal users, newsletters and independent blogs publish feeds by default, and developers building alternatives to the big platforms reach for RSS first — it's open, free, and nobody owns it.
+
+Part of the comeback is practical. The timelines that replaced RSS have turned exhausting — ads, outrage, and strangers' posts, with the people you actually follow buried in the middle. The tools waiting for tired readers are better than in 2013: readers sync across devices, strip articles to clean text, save things for later, and read posts aloud. Some people run their own readers, like FreshRSS or Miniflux, on a tiny home server — a setup that costs almost nothing and answers to nobody.
+
+Your reading list becomes yours again: nothing missed from the sites you care about, nothing seen from the ones you don't. A morning with an RSS reader is calmer than a morning with a feed — the same articles, in order, with no outrage bait slipped in between.
+
+[Image: A laptop and a cup of coffee on a desk — https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a laptop and a cup of coffee — the calm morning reading routine an RSS reader makes possible.
+
+Podcasts are RSS in disguise
+
+If you doubt that RSS survived, open your podcast app. Behind every show is a feed: the same format, carrying audio files instead of article text. When a podcaster publishes a new episode, they add it to the feed, and every podcast app in the world picks it up within minutes. No platform deal, no single company deciding which shows exist.
+
+That's why podcasting stayed open while video didn't: a podcaster depends on a feed they control, not one platform's recommendation system. If Spotify or Apple disappeared tomorrow, every podcast would still exist, because the feeds live on the creators' own servers — millions of shows, billions of downloads, on a format from 1999 that nobody owns and nobody can switch off.
+
+How to start in ten minutes
+
+Pick a reader — NetNewsWire is free and simple on Apple devices, Feedly works everywhere, and there are good open-source options on every platform. Then add the sites you already read: most will be found automatically if you paste their homepage address.
+
+A few habits make the difference between a reader you love and one you abandon. Organise feeds into folders — news, tech, blogs, fun — so you can check one folder with your coffee. Use "mark all as read" without guilt; a reader isn't homework. Export your subscriptions as an OPML file every few months, so your list survives even if your reader doesn't, and prune ruthlessly: any feed you skip for a month is one you don't need.
+
+[Image: Shelves of books in a library — https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80]
+
+Photo: shelves of books in a library — building a reading list you choose yourself, one source at a time.
+
+You'll read more of what you actually care about, and spend less time scrolling — a reader has an end: when you've read the new posts, you're done. RSS isn't nostalgia. It's a tool the internet never managed to kill, because it was built right the first time. If you want more stories about how the web's quiet corners survived, read The Lost Neighbourhoods of the Small Web (/blog/lost-neighborhoods-small-web/) — and if you like buttons with hidden histories, Who Actually Invented the Like Button? (/blog/who-invented-the-like-button/) picks up where this one leaves off.
+
+Frequently asked questions
+
+Is RSS dead?
+
+No. RSS lost its spotlight when Google Reader closed in 2013 and social timelines took over, but the feeds never stopped. Almost every blog, news site, and newsletter platform still publishes one, and every podcast runs on RSS. It went from a mainstream habit to quiet infrastructure, and it still works the same way it did in 1999.
+
+What is RSS and how does it work?
+
+RSS, or Really Simple Syndication, is a standard format a website uses to publish a list of its latest posts, each with a title, link, and summary. You subscribe to those feeds in a reader app, which checks them and shows new posts in order. Nothing is reordered or hidden, and no algorithm sits between you and the source.
+
+Do I need a feed reader to use RSS?
+
+Yes, you need a reader app or website to collect and display feeds. NetNewsWire is free and simple on Apple devices, Feedly works everywhere, and open-source readers like FreshRSS and Miniflux run on your own server. Paste a site's homepage address into the reader and it usually finds the feed for you.
+
+Are podcasts really delivered by RSS?
+
+Yes. Behind every podcast is an RSS feed carrying audio files instead of article text. When a podcaster publishes a new episode, they add it to the feed, and every podcast app picks it up within minutes. That is why podcasting stayed open: the feeds live on the creators' own servers, not on one company's platform.
+
+Sources & further reading
+
+- RSS 2.0 specification — RSS Advisory Board (https://www.rssboard.org/rss-specification)
+- RFC 4287: The Atom Syndication Format — IETF (https://www.rfc-editor.org/rfc/rfc4287)
+- A second spring of cleaning — Google Official Blog (https://googleblog.blogspot.com/2013/03/a-second-spring-of-cleaning.html)
+
+======================================================================
+ARTICLE 8 OF 12: USB-C Finally Won. So Why Is Your Cable Drawer Still a Mess?
+URL: https://prism-spectrum-1wd.pages.dev/blog/usb-c-cable-mess/
+Category: Technology
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1371
+
+The short answer: USB-C is only a plug shape, not a promise. Identical-looking cables can charge at different wattages, move data at speeds from 480 Mbps to 80 Gbps, and may or may not carry video. Check the wattage, speed, and certification on the listing before you buy.
+
+USB-C Finally Won. So Why Is Your Cable Drawer Still a Mess?
+
+After a decade of promises, USB-C has won: your phone, laptop, headphones, and tablet all use the same oval port, and the European Union made it the law. The drawer full of different chargers is supposed to be history. So why does plugging in a cable still feel like a gamble?
+
+One plug, many different cables
+
+USB-C is a shape, not a standard. Two cables can look identical and do completely different things: one charges your laptop at 100 watts and carries a 4K display signal, another charges your phone slowly and transfers data at speeds from 2008, and a third does nothing but charge — slowly. The plug fits everywhere; the capabilities don't follow.
+
+USB-C was designed to be everything at once — charging, data, video, and audio — with optional features manufacturers can include or skip. The USB-IF, the group behind the standard, tried to fix the confusion with logos showing speed and power, but most cables have no logo at all, and nobody reads the ones that do.
+
+A brief history: from cable chaos to one port
+
+Before USB-C, every phone had its own charger: Nokia's thin pin, Samsung's wide plug, Sony Ericsson's odd connector, and a dozen others. Micro-USB helped, but it was fragile, one-way, and slow. The first USB-C cables arrived in 2015 with a simple pitch: one reversible connector for everything.
+
+Adoption took nearly a decade, and a law to finish the job. Android switched quickly, laptops followed, and Apple held out with Lightning until the EU's common-charger rule forced the iPhone 15, in 2023, to adopt USB-C. By the end of 2024 every new phone sold in the EU had to use it, with laptops following in 2026.
+
+[Image: A desk with a laptop, monitor, phone, tablet and earbuds — https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=1200&q=80]
+
+Photo: devices that all charge over USB-C — the one-port dream, finally real.
+
+The alphabet soup: USB 3.2, USB4, and Thunderbolt
+
+The names are worse than the cables. USB 2.0 moves data at 480 megabits per second, the speed of most cheap and charging cables. USB 3.2 Gen 1 runs at 5 gigabits per second, Gen 2 at 10, and Gen 2x2 at 20 — but a cable needs the right wires inside to reach any of them, and most don't have them.
+
+USB4 is the current full-fat standard: 40 gigabits per second, video output, and laptop charging in one cable. Thunderbolt 3 and 4, Intel's premium version, also run at 40 gigabits per second with stricter guarantees — every Thunderbolt cable must do video and fast data. Thunderbolt 5 doubles that to 80. A cable labelled USB4 or Thunderbolt is the top of the range; one labelled nothing at all is the bottom.
+
+USB-C cable types at a glance
+
+| Cable type | Data speed | Video to a monitor | What it's good for |
+| --- | --- | --- | --- |
+| Charging-only cable | 480 Mbps (USB 2.0) | No | Slow phone charging |
+| USB 3.2 Gen 1 | 5 Gbps | Yes, with DisplayPort alt mode | Everyday transfers |
+| USB 3.2 Gen 2 | 10 Gbps | Yes, with DisplayPort alt mode | External drives |
+| USB 3.2 Gen 2x2 | 20 Gbps | Yes, with DisplayPort alt mode | Fast external storage |
+| USB4 | 40 Gbps | Yes | Desk cable: charge, data, display |
+| Thunderbolt 3 / 4 | 40 Gbps | Yes, guaranteed | Docks and fast drives |
+| Thunderbolt 5 | 80 Gbps | Yes, guaranteed | Fastest docks |
+
+The labels that actually help
+
+For charging, look for the wattage: 60W is enough for most laptops, 100W covers nearly everything, and 240W is the new ceiling. For video, a cable needs DisplayPort alternate mode; a charging-only cable will never carry a monitor signal.
+
+[Image: A close-up of a circuit board — https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a circuit board — the chips inside the cable decide what it can do.
+
+How to test a cable you already own
+
+Plug the cable into your laptop and check the charging wattage in the battery settings: if it expects 65W and reports 15W, that cable is a slow one. Copy a large file to an external drive — a USB 2.0 cable crawls at around 30 megabytes per second, while a 10 gigabit cable is several times faster.
+
+What the EU law did and did not fix
+
+The EU's common-charger rule forced every new phone and laptop sold in Europe to use USB-C, which is why Apple finally switched the iPhone. That fixed the port, not the cable: manufacturers still ship slow cables with fast devices.
+
+The law's scope is narrower than the headlines suggested: phones, tablets, cameras, headphones, and eventually laptops — but not every gadget, and not the rest of the world. The result is a strange victory: one port for everything, and a drawer where you still have to remember which cable is the good one. Label them — a strip of tape and a marker ("100W + video", "phone only") saves more frustration than any new purchase.
+
+[Image: A laptop connected to an external monitor with a phone beside it — https://images.unsplash.com/photo-1601524909162-ae8725290836?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a laptop driving a monitor, phone beside it — one good cable runs this whole desk.
+
+The honest buying guide
+
+You need three cables, not thirty: one short, certified USB4 cable for your desk, one long 100W braided cable for the couch or bed, and one small cable that lives in your bag. Buy them from a brand you recognize, check the wattage and speed on the listing, and throw away the unmarked cables that came free with something in 2019.
+
+When you're shopping, read the listing like a spec sheet, not an advertisement: look for "certified", the wattage number, and the data speed, and be suspicious of any listing that mentions neither. A cable that costs a little more and tells you exactly what it does beats a bargain cable that silently charges your laptop at a tenth of its normal speed for a year. A slow cable can also quietly wear down your phone — see our phone battery health guide (/blog/phone-battery-health-guide/) — and if your laptop does the heavy lifting, see how the NPU in modern laptops works (/blog/laptop-npu-explained/) or browse the computer accessories hub (/category/computer-accessories/).
+
+USB-C won the war. The mess in the drawer is the peace treaty, still being negotiated one label at a time.
+
+Frequently asked questions
+
+Are all USB-C cables the same?
+
+No. USB-C is a plug shape, not a standard, so identical-looking cables can do very different things. One may charge a laptop at 100 watts and carry a 4K display signal, while another charges a phone slowly and moves data at USB 2.0 speeds. The capabilities depend on the wires and chips inside, not the plug's shape.
+
+How can I tell if a USB-C cable is fast?
+
+Check the wattage and data speed on the listing, and look for a certification logo. Plug it into a laptop and check the charging wattage in the battery settings: if the laptop expects 65W and reports 15W, the cable is slow. Copy a file to an external drive — a USB 2.0 cable crawls at around 30 megabytes per second.
+
+What wattage USB-C cable do I need for a laptop?
+
+For most laptops, 60W is enough, 100W covers nearly everything, and 240W is the new ceiling. Buy a certified cable rated for at least the wattage your laptop and charger support — a cable rated below them becomes the bottleneck and your laptop charges slowly without warning you.
+
+Does USB-C carry video to a monitor?
+
+Some cables do, and some never will. A cable needs DisplayPort alternate mode to carry a monitor signal, and a charging-only cable will never do it. USB4 and Thunderbolt cables carry video, while cheaper cables often carry power only, so check the listing before assuming a cable will run your display.
+
+Sources & further reading
+
+- Common charger — European Commission (https://digital-strategy.ec.europa.eu/en/policies/common-charger)
+- USB Implementers Forum (USB-IF) (https://www.usb.org/)
+- USB-C — Wikipedia (https://en.wikipedia.org/wiki/USB-C)
+- USB4 — Wikipedia (https://en.wikipedia.org/wiki/USB4)
+
+======================================================================
+ARTICLE 9 OF 12: On-Device AI: Why Your Phone Wants to Think for Itself
+URL: https://prism-spectrum-1wd.pages.dev/blog/on-device-ai-explained/
+Category: AI & Future
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1293
+
+The short answer: On-device AI runs models on your phone's own chip instead of a distant server, so features work offline, answer faster, and your voice and photos never leave the device. Small models handle narrow jobs well but can't match cloud giants at open-ended reasoning, so honest products use a hybrid of both.
+
+On-Device AI: Why Your Phone Wants to Think for Itself
+
+For the last few years, every smart feature on your phone has quietly phoned home: you ask for a transcription, a translation, or a photo edit, and the request travels to a distant server, gets processed, and comes back. It works — until the connection drops, the server is busy, or you start wondering who else is reading your voice notes. On-device AI is the industry's answer: do the thinking on the phone itself.
+
+What changes when the AI lives in your pocket
+
+Running AI locally changes three things at once: speed, privacy, and cost. There's no round trip to a server, so transcription, translation, and photo edits start instantly and keep working in airplane mode. Your voice, photos, and messages never leave the device — a real difference when the task involves health records or your children's photos. And the company doesn't have to pay for server time on every request, so the feature can stay free.
+
+None of this is new in principle — your phone has done on-device face recognition and keyboard predictions for years. What changed is scale: the models got small enough, and the chips got fast enough, that bigger jobs like live translation and removing a stranger from a photo now fit in your pocket.
+
+[Image: A smartphone held in one hand — https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a smartphone in one hand — the computer that now does its own thinking.
+
+The hardware that made it possible: NPUs
+
+The quiet hero of on-device AI is a piece of silicon most people have never heard of: the NPU, or neural processing unit. Modern phone chips — Apple's Neural Engine, Qualcomm's Hexagon, Google's Tensor — include a dedicated NPU alongside the CPU and GPU, built to run the matrix math neural networks are made of. A flagship phone's NPU now delivers tens of trillions of operations per second, a figure that would have needed a server rack a decade ago.
+
+Laptops have joined in too: Intel's Core Ultra, AMD's Ryzen AI, and Apple's M-series chips all ship with NPUs, and Microsoft's Copilot+ PCs require one. The point is efficiency — an NPU can run a small model all day on battery power. For the laptop side, see what the NPU in your next laptop actually does (/blog/laptop-npu-explained/) and the laptops hub (/category/laptops/).
+
+What actually runs on-device today
+
+The list is longer than most people realise. Dictation and live captions run locally, turning speech into text without sending a word anywhere. Live translation now works on-device on flagship phones. Photo tools like object removal, unblur, and night-mode processing run on the phone's NPU before the image leaves the gallery. Face unlock, spam filtering, keyboard predictions, and voice assistants all run locally too.
+
+The newest arrivals are the small language models: Apple's on-device model behind Apple Intelligence, Google's Gemini Nano, and similar compact models. They have a few billion parameters, shrunk through quantisation — storing their numbers in fewer bits so the model fits in a few gigabytes of memory. They can summarise a thread or proofread a note offline: less capable than the cloud giants, but yours, and they work in a tunnel.
+
+The trade-off nobody mentions
+
+Small models are not as clever as big ones. A model that fits on a phone has a fraction of the knowledge of the giant models in data centers, and it shows. On-device AI is excellent at narrow jobs — transcribe this, translate that, sharpen this photo — and weaker at open-ended reasoning, long documents, and anything needing knowledge of the wider world.
+
+That's why the honest products use a hybrid: small jobs on the device, hard jobs in the cloud. If a feature works in airplane mode, it's on-device; if it stops the moment you lose signal, it was never really yours.
+
+[Image: A smartwatch on a wrist — https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a smartwatch — small devices can only run AI locally.
+
+The privacy line: hybrid done right vs done badly
+
+On-device processing is the strongest privacy promise a company can make, because it's enforced by physics rather than by a policy document — data that never leaves the device can't leak, be sold, or be subpoenaed from a server. But the promise only holds if the company is honest about where the line is: a feature marketed as "private" that quietly sends your request to the cloud teaches users to trust a boundary that doesn't exist.
+
+The cautionary tale is Microsoft's Recall, announced in 2024: a feature that screenshotted everything on a Windows PC and analysed it locally. The idea of a searchable archive of everything you'd ever seen on your screen alarmed security researchers so much that Microsoft delayed the launch and rebuilt it with encryption and opt-in controls. The lesson: "on-device" isn't automatically safe — what matters is what is stored, who can read it, and whether you chose it.
+
+What to look for as a buyer
+
+The signs of good on-device AI are easy to test: does live transcription work without internet? Does the photo editor remove objects while you're offline? Does the voice assistant answer basic questions in a tunnel? If yes, the phone is doing real local work that will still be there in five years, long after the company's servers have changed.
+
+Ask two questions before you buy: which features work in airplane mode, and can I see — in plain language — what leaves the device? A manufacturer that answers both clearly is selling a real feature; one that hides behind "AI" is selling a logo. The same scepticism pays off elsewhere — see our AI gadget hangover (/blog/ai-gadget-hangover/) and the smartphones hub (/category/smartphones/).
+
+What comes next
+
+The next step isn't bigger models on your phone, but smaller ones in more places: earbuds that translate in real time, glasses that describe the world, watches that summarise your day. It will arrive gradually, then all at once — until your phone translates a conversation without a connection, and you stop noticing, because it simply feels like the phone works.
+
+Frequently asked questions
+
+What is on-device AI?
+
+On-device AI means the model runs on your phone, laptop, or wearable instead of on a company's server. Your voice, photos, and messages are processed by the device's own chip, using an NPU, and never sent anywhere. Models like Apple's on-device model and Google's Gemini Nano are shrunk through quantisation to fit in a few gigabytes of memory.
+
+Is on-device AI more private than cloud AI?
+
+Yes. Data that never leaves the device cannot leak or be subpoenaed from a server, so privacy is enforced by physics, not by a policy document. But the promise holds if the company is clear about the line: a feature marketed as private that sends requests to the cloud misleads users about a boundary that isn't real.
+
+Does on-device AI work without the internet?
+
+Yes. With no round trip to a server, transcription, translation, and photo edits start instantly and keep working in airplane mode. If a feature works with no signal at all, it is genuinely on-device; if it stops the moment you lose connection, it was running in the cloud all along.
+
+What is an NPU in a phone?
+
+An NPU, or neural processing unit, is a part of a phone chip built to run the matrix math neural networks are made of. Apple's Neural Engine, Qualcomm's Hexagon, and Google's Tensor include one alongside the CPU and GPU. A flagship phone's NPU delivers tens of trillions of operations per second, enough to run AI models all day on battery.
+
+Sources & further reading
+
+- Apple Intelligence — Apple (https://www.apple.com/apple-intelligence/)
+- Gemini Nano — Android Developers (https://developer.android.com/ai/gemini-nano)
+- Why Microsoft delayed Recall — PCNMobile (https://pcnmobile.com/microsoft-delayed-windows-recall-after-security-concerns-what-changed-and-when-it-arrived/)
+
+======================================================================
+ARTICLE 10 OF 12: The Design of Nothing: Why the Best Gadgets Disappear
+URL: https://prism-spectrum-1wd.pages.dev/blog/design-of-nothing/
+Category: Design & Craft
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1313
+
+The short answer: The best gadget is the one you never think about: no shouting logo, no blinking light, no app begging for a review. Quiet design is harder and more expensive to build, because a single button has to work perfectly and the materials have to age well — but it is the design that still feels right years later.
+
+The Design of Nothing: Why the Best Gadgets Disappear
+
+The best-designed gadget in your home is the one you never think about: no logo shouting at you, no blinking light demanding attention, no app begging for a review. It sits quietly, does its job, and disappears into your life. This isn't an accident — it's a design philosophy, and it's harder to pull off than any amount of decoration.
+
+The loudness trap
+
+Most gadgets are designed to be noticed: a new phone with a camera bump the size of a coin stack and a colour named after a gemstone, a smart speaker that glows when it hears you, a router with antennas like a science-fiction prop. In a shop, the loud product gets picked up. But the shop isn't where you live with it. Your home is.
+
+Once a gadget is in your house, every unnecessary light, logo, and notification is a small tax on your attention. Good designers fight for fewer LEDs, quieter finishes, and interfaces that stay out of the way until they're needed — the goal is to be invisible in your life, not to impress you in the store.
+
+A short history of disappearing design
+
+The idea is older than the smartphone. In the 1960s, the German designer Dieter Rams built radios, calculators, and shavers for Braun that were radical in their restraint: white or grey rectangles, one or two buttons, nothing decorative, every detail serving a function. Rams wrote down ten principles of good design, the most quoted being the simplest — good design is as little design as possible. His work shaped a generation, from Muji's deliberately unbranded goods to Apple's early iPods and iPhones, essentially Rams' ideas rebuilt with modern technology.
+
+The philosophy survived because it works: a Braun calculator from 1977 still looks modern, while a phone from 2017 with a gold finish and patterned back looks like a relic.
+
+[Image: A minimalist watch on a plain background — https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a simple watch on a plain background — a product that says nothing extra.
+
+The masters of disappearing
+
+The companies that do this best share a habit: they remove things. A streaming stick hides behind the television, controlled by a remote with five buttons. A pair of earbuds has no visible branding when worn; a smart lock looks ordinary until you touch it. Each made the same bet — that you'd rather have a thing that works than a thing that performs.
+
+[Image: Headphones on a plain yellow background — https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80]
+
+Photo: headphones on a plain background — the product is the design, with nothing added to shout about it.
+
+Why invisibility is expensive
+
+Disappearing looks simple, but it's the most expensive kind of design there is. A loud product can hide a mediocre mechanism behind decoration; a quiet one has nowhere to hide. When a device has a single button, that button has to work perfectly, every time, for years — which means better switches, tighter tolerances, and far more testing.
+
+Materials matter more, too. Glossy plastic can be moulded cheaply and looks fine on a shelf; a matte metal or soft-touch finish that still looks good after three years of handling costs more and takes longer to get right. The same is true of software: an interface with one screen is harder to build than one with twenty, because the designer must decide what not to show. Minimalism isn't the absence of effort — it's effort spent where nobody can see it, which is why it usually costs more, and why it's worth it.
+
+The attention economy fights back
+
+There's a reason so few companies commit to disappearing: the modern gadget business runs on attention. A smart speaker that glows is advertising itself in your living room; a fitness tracker that buzzes with badges is training you to open its app; a television showing recommendations on startup is selling your attention. Every light, notification, and pop-up has a business reason behind it.
+
+That's what makes quiet products feel almost rebellious: a device that doesn't demand your attention is one whose maker decided your time was worth more than their metrics.
+
+What to look for when you buy
+
+When you're choosing between two gadgets, imagine it in your home a year from now: will the light still be charming, or will you have covered it with tape? Will the app still be delightful, or deleted? Will the colour still feel fresh, or date the whole room?
+
+The products that pass have a few things in common: they work without their app, have physical controls for the things you do most, are made of materials that age gracefully, and are quiet — literally and visually.
+
+[Image: A calm desk by a window with a laptop, coffee and a plant — https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a calm desk by a window — a space that only works when the gadgets in it stay quiet.
+
+One more check before you buy: turn the thing off and ask whether the room looks better or worse. If a gadget only looks good while it's glowing and buzzing, it was designed for the shop shelf, not your home. The same instinct applies to quieter screens — e-ink tablets (/blog/e-ink-tablets-2026/) are built around exactly this idea — and if you want to see what happens when a product is designed to grab attention instead, our story on the like button (/blog/who-invented-the-like-button/) is the other side of the coin.
+
+The paradox of good design
+
+Here's the paradox: the better a gadget is designed, the less you notice the design. You notice the music, the light, the comfortable room — not the thing that made them. That's why the design of nothing is the hardest design of all: it asks the designer to be humble, the engineer to be disciplined, and the company to resist shouting.
+
+Next time you buy a gadget, look for the one that promises the least and delivers it flawlessly. It won't be the most exciting box you open — but it will be the one you still love in three years, precisely because you forgot it was there.
+
+Frequently asked questions
+
+What is minimalist design?
+
+Minimalist design means stripping a product down to what it needs: no decoration, no extra buttons, no lights or logos that serve no purpose. Every detail should serve a function, so the product stays out of your way. Dieter Rams summed it up as good design being as little design as possible.
+
+Who was Dieter Rams?
+
+Dieter Rams was the German designer behind Braun's radios, calculators, and shavers in the 1960s, famous for radical restraint: white or grey rectangles, one or two buttons, and nothing decorative. He wrote ten principles of good design, the best known being that good design is as little design as possible. His work shaped Muji and Apple's early iPods and iPhones.
+
+Why is minimalist design more expensive?
+
+Because a quiet product has nowhere to hide. A single button must work perfectly every time for years, which means better switches, tighter tolerances, and far more testing. Materials cost more too: a finish that still looks good after three years of handling takes longer to get right than cheap glossy plastic.
+
+How do I choose a gadget that won't annoy me in a year?
+
+Imagine it in your home a year from now. Will the light be charming, or will you have covered it with tape? Will the app still be delightful, or deleted? Pick products that work without their app, have physical controls for the things you do most, are made of materials that age gracefully, and stay quiet — literally and visually.
+
+Sources & further reading
+
+- Good design — Vitsœ (Dieter Rams' ten principles) (https://www.vitsoe.com/gb/about/good-design)
+- Dieter Rams: A Style Room — Museum Angewandte Kunst, Frankfurt (https://www.museumangewandtekunst.de/en/visit/exhibitions/permanent-presentation/dieter-rams-a-style-room/)
+- Dieter Rams: Less but Better — BYU Design Review (https://www.designreview.byu.edu/collections/dieter-rams-less-but-better)
+
+======================================================================
+ARTICLE 11 OF 12: Who Actually Invented the Like Button?
+URL: https://prism-spectrum-1wd.pages.dev/blog/who-invented-the-like-button/
+Category: Hidden Stories of Internet
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1313
+
+The short answer: No one person invented the like button. Vimeo shipped a like in 2005, FriendFeed made it a social gesture, and Facebook made it universal with its 2009 launch, built by a team including Leah Pearlman and Justin Rosenstein. It began as a small kindness and became the internet's scoreboard.
+
+Who Actually Invented the Like Button?
+
+It's the most-clicked button in human history: a small thumb, a small heart, a single tap that says I saw this, I liked it, keep going. It feels like it has always existed. But the like button was invented, argued over, and nearly killed several times before it took over the world — and the story of who invented it is messier than any single name.
+
+The problem it was solving
+
+In the early 2000s, social sites had a problem: most people never posted anything. They read, they lurked, they enjoyed — and they left no trace. For a site trying to figure out what people liked, silent readers were invisible, and commenting takes effort. The sites needed a way for the quiet majority to say something without saying anything.
+
+The first attempts were clumsy. Some sites used five-star ratings, borrowed from movie reviews; others used "favorites," a star you could save for yourself. Both failed for the same reason: they felt like work, and they felt private. A star rating is a judgment, a favorite is a bookmark — neither says "I liked this" to the person who made it.
+
+Before the like: stars, karma, and diggs
+
+The like was the winner of a decade-long experiment in how strangers should react to each other online: Slashdot gave its users karma points, Digg let users "digg" a story up the front page, and Reddit, founded in 2005, built its structure on upvotes and downvotes.
+
+YouTube tried five-star ratings first, then replaced them with a simple like and dislike in 2010, after discovering almost every rating was either one star or five. Flickr's "favorite" star, launched in 2004, was closer: one click, no score, a small note to the photographer. Each was a partial answer — the missing piece was making the gesture public, lightweight, and warm.
+
+[Image: A phone showing a Social Media folder with app icons — https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a phone showing a folder of social media apps — every one now runs on the like.
+
+The first thumbs
+
+The earliest like-like feature most people remember came from Vimeo, which added a "like" button to videos in 2005. Around the same time, a startup called FriendFeed let users click "like" on posts in a shared feed. FriendFeed's team — including engineers who had worked on Gmail — understood something important: a like isn't a rating, it's a social gesture. It's a nod across a room.
+
+Facebook watched, waited, then shipped its own version in 2009. It wasn't the first like button — it was the one with a billion people behind it. Within a year, the thumb was everywhere, and "like" had changed meaning: no longer just a verb, but a button, a count, and a currency.
+
+Inside Facebook's 2009 launch
+
+The story inside Facebook is stranger than the legend. The button was originally called the "Awesome Button," and the team debated for months whether it should be a thumb, a star, or just the word "like." Engineer Justin Rosenstein built the first version; Leah Pearlman is often credited with the idea itself, after noticing people wanted a way to respond to sad or serious posts without writing "I like this" underneath a friend's bad news.
+
+There was a real argument about the negative case: if you can like something, should you be able to dislike it? The team decided against it, reasoning that it would poison the feed with negativity — a choice every platform that followed copied, and the "dislike" became a feature users begged for and never got.
+
+[Image: Colourful 3D icons of social media apps — https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80]
+
+Photo: colourful 3D icons of social media apps — the like became their shared language.
+
+The like goes everywhere: hearts, reactions, and the count
+
+Once Facebook proved the model, every platform adopted it in its own dialect. Twitter resisted for years with its star-shaped "favorite," then switched to a heart in 2015, admitting new users understood a heart instantly and had no idea what a star meant. Instagram had a heart from the start, and the double-tap to like became one of the most natural gestures in computing.
+
+Facebook expanded the vocabulary in 2016 with Reactions — love, laughter, sadness, anger — after years of users demanding a way to respond to bad news without "liking" it. But the count stayed, and the number next to the thumb became the scoreboard of the internet: creators checked it, brands paid for it, and teenagers measured themselves against it.
+
+The consequences nobody predicted
+
+The inventors were solving a small problem: how to let quiet readers respond. They accidentally built the engine of the modern internet. Likes became the signal algorithms use to decide what goes viral — which means they decide what millions of people see every day. Creators began optimising for likes instead of quality, teenagers began measuring their worth in them, and platforms later hid the counts, trying to undo what the button had done. The like is a close cousin of the algorithm-driven feeds in RSS Isn't Dead. It Just Went Underground (/blog/rss-isnt-dead/) — both decide what you see, in very different ways.
+
+What the inventors say now
+
+Justin Rosenstein calls the button "bright dings of pseudo-pleasure" and now works on reducing addictive design; Leah Pearlman has spoken about how the idea came from kindness, and how strange it feels to see that kindness turned into a ranking system. These aren't outsiders complaining — they're the people who built it, saying the quiet part out loud.
+
+[Image: A person using a laptop and a phone in a cafe — https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a person scrolling on a laptop and a phone in a cafe — the like follows us everywhere.
+
+The honest history
+
+So who invented the like button? No one person, and everyone at once: Vimeo shipped it first, FriendFeed made it social, Facebook made it universal. The like button isn't an invention. It's an idea whose time came — and then stayed, and then took over.
+
+The next time you tap it, remember what it was meant to be: the smallest possible act of encouragement, from one person to another, with no count attached. For another story about an open idea that refused to die, read The Lost Neighbourhoods of the Small Web (/blog/lost-neighborhoods-small-web/).
+
+Frequently asked questions
+
+Who invented the like button?
+
+No one person did. Vimeo shipped a like button in 2005, FriendFeed made liking a social gesture, and Facebook made it universal with its 2009 launch. Inside Facebook, Leah Pearlman is often credited with the idea and Justin Rosenstein built the first version, originally called the Awesome Button.
+
+When did Facebook launch the like button?
+
+Facebook launched the like button in 2009, after months of debate over a thumb, a star, or just the word like. Within a year the thumb was everywhere, and the word like changed meaning: no longer just a verb, but a button, a count, and a currency. Facebook later added Reactions in 2016.
+
+Why is there no dislike button on Facebook?
+
+The Facebook team debated it and decided against a dislike button, reasoning it would poison the feed with negativity. Almost every platform that followed copied that choice, and the dislike became a feature users kept asking for and never got. The like was designed as encouragement, not a way to vote things down.
+
+Did the inventors of the like button regret it?
+
+Justin Rosenstein calls the button "bright dings of pseudo-pleasure" and now works on reducing addictive design, while Leah Pearlman has spoken about seeing an idea born from kindness turned into a ranking system. They built it — and they are the ones now saying the quiet part out loud.
+
+Sources & further reading
+
+- Smartphone addiction: Silicon Valley dystopia — The Guardian (https://www.theguardian.com/technology/2017/oct/05/smartphone-addiction-silicon-valley-dystopia)
+- Justin Rosenstein and the Like Button — Wikibooks (https://en.wikibooks.org/wiki/Professionalism%2FJustin_Rosenstein_and_the_Like_Button)
+
+======================================================================
+ARTICLE 12 OF 12: E-Ink Tablets Grew Up. They're Not Just for Reading Anymore
+URL: https://prism-spectrum-1wd.pages.dev/blog/e-ink-tablets-2026/
+Category: Technology
+Published: 2026-12-07. Updated: 2026-12-08.
+Word count (article body, approx.): 1344
+
+The short answer: Modern e-ink tablets are notebooks, planners, and focus tools, not just e-readers. The paper-like screen reflects light instead of glowing, the battery lasts weeks, and colour e-ink now handles highlighting and diagrams. Buy one as a second device for reading and writing — never as your only tablet.
+
+E-Ink Tablets Grew Up. They're Not Just for Reading Anymore
+
+For years, e-ink meant one thing: a Kindle, a beach, a novel. The screen was slow, black and white, and gloriously easy on the eyes — and that was the whole point. But the latest generation has quietly outgrown the beach: these tablets are now notebooks, planners, sketchpads, and focus tools, bought by writers, students, and anyone tired of staring at a glowing rectangle.
+
+Why e-ink feels different
+
+An e-ink screen doesn't glow. It reflects ambient light the way paper does, which is why you can read it in bright sunlight and why your eyes feel less tired after an hour. It only uses power when the page changes, so the battery lasts weeks, not hours. And it has no notifications, no autoplay, no infinite feed — nothing on it except what you put there.
+
+That last property is the real selling point: a tablet that can't distract you is a strange product in 2026, and that's exactly why people love it.
+
+How e-ink actually works
+
+The magic is in the microcapsules: millions of tiny capsules, each about the width of a human hair, filled with clear fluid and two kinds of charged particles, black and white. Apply a charge and the black particles rise to the surface; reverse it and the white ones rise instead. Once in place, they stay there with no power at all — which is why an e-reader can show the same page for weeks on a single charge, and why the screen never flickers.
+
+The technology, called electrophoretic display, was developed at MIT in the 1990s. The modern standard, E Ink Carta, produces crisp text at up to 300 pixels per inch — as sharp as a printed page. The trade-off is speed: moving physical particles takes milliseconds, so refreshes are slow and the screen flashes black between pages.
+
+[Image: An open book on a table — https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80]
+
+Photo: an open book — the experience e-ink has spent twenty years chasing.
+
+What the new tablets can actually do
+
+The modern e-ink tablet is a different animal from the early e-readers. The screens are bigger — ten to thirteen inches — and many now show colour, muted and paper-like, good for highlighting and diagrams. A stylus turns it into a notebook with infinite pages: handwriting converts to text, notebooks sync, and scribbles are searchable.
+
+Some models run Android and install apps, so you can read PDFs, take notes in meetings, and check your calendar — all on a screen that never glares. Others are deliberately locked down, doing only reading and writing, and their owners consider that a feature.
+
+Colour e-ink: the 2024–2026 leap
+
+For years, colour e-ink disappointed: washed-out, slow, and expensive. The last two years changed that. E Ink's Kaleido 3 panels, used in the Kobo Libra Colour and several Boox devices, layer a colour filter over a black-and-white display to produce 4,096 muted colours — enough for highlighting, charts, and comics, though still far from a phone screen. The newer Gallery 3 goes further, using four coloured particle types per capsule for richer colour, at the cost of slower refreshes.
+
+Colour matters because it removes the last excuse for carrying paper: a medical student can highlight anatomy diagrams, a designer can review a palette, a parent can read a picture book in a dark room — in colours soft and paper-like rather than vivid, meant to be looked at for hours.
+
+The devices that define the category
+
+| Type | Examples | Best for | System |
+| --- | --- | --- | --- |
+| Focused notebook | reMarkable, Supernote | Reading and writing with no distractions | Closed |
+| Reader that writes | Kindle Scribe, Kobo Elipsa, Kobo Libra Colour | Reading first, notes and annotations second | Closed |
+| Open tablet | Onyx Boox | Flexibility: apps, email, browser, calendar | Full Android |
+
+None of them is the "best" in general: the focused notebooks are best at focus, the readers at reading, the Android tablets at flexibility. Screens run ten to thirteen inches, and colour e-ink (Kaleido 3, 4,096 colours) appears in the Kobo Libra Colour and several Boox devices.
+
+[Image: Handwriting notes in a notebook — https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80]
+
+Photo: handwriting notes on paper — the habit e-ink tablets are built to preserve.
+
+The honest limitations
+
+E-ink still has limits, and any review that hides them is selling you something. The refresh rate is slow: scrolling a web page feels like wading through syrup, and video is essentially impossible. Colour e-ink is washed out compared to any phone or tablet, and the best devices cost as much as a good mid-range tablet.
+
+So don't buy one as your only tablet. Buy one as a second device, for a specific job: reading, note-taking, studying, or writing without distraction. If you don't have that job, you don't need one.
+
+How to choose
+
+Four questions decide it. First, how big: a 10-inch tablet fits in a bag and suits notes and novels, while a 13-inch one suits full-page PDFs and sheet music but is heavy and expensive. Second, open or closed: Android gives apps and flexibility, a locked-down device gives focus and simplicity. Third, colour or black and white: colour costs more and is slightly slower, but transforms highlighting and diagrams. Fourth, the stylus: try it if you can — the feel of the pen decides whether you use it daily or it gathers dust.
+
+Who should buy one
+
+Students who annotate PDFs for hours, writers who need a distraction-free draft space, professionals who take notes in meeting after meeting, and readers who finish a book a week: for these people, an e-ink tablet isn't a gadget, it's a habit, in hardware form.
+
+[Image: A person reading a book — https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=1200&q=80]
+
+Photo: a person reading a book — the simplest use of an e-ink tablet, and still the best.
+
+E-ink grew up. It's not trying to replace your phone or laptop anymore — it's trying to be the quiet corner of your desk where the work gets done, and in a world of glowing rectangles, a quiet corner is worth paying for. If that appeals to you, The Design of Nothing (/blog/design-of-nothing/) explains why the best gadgets disappear, and the tablets and e-readers hub (/category/tablets-e-readers/) has more.
+
+Frequently asked questions
+
+Is an e-ink tablet better than an iPad?
+
+It depends on the job. An e-ink tablet is better for reading, handwriting, and marking up documents: its reflective screen reads in bright sunlight, its battery lasts weeks, and it cannot distract you. An iPad is better for colour, video, browsing, and general-purpose work. Buy e-ink as a second device, never as your only tablet.
+
+Can e-ink tablets show colour?
+
+Yes, though muted rather than vivid. E Ink's Kaleido 3 panels, used in the Kobo Libra Colour and Boox devices, layer a colour filter over a black-and-white display to produce 4,096 colours — enough for highlighting, charts, and comics. Gallery 3 uses four coloured particle types per capsule for richer colour, at the cost of slower refreshes.
+
+How does e-ink work?
+
+An e-ink display holds millions of capsules, each about the width of a human hair, filled with fluid and black and white particles. Apply a charge and the black particles rise; reverse it and the white ones rise. Once in place they stay there with no power, which is why the screen never flickers and the battery lasts weeks.
+
+Are e-ink tablets good for students?
+
+Yes, for students who annotate PDFs. A stylus turns the tablet into a notebook with infinite pages, handwriting converts to text, notebooks sync, and scribbles are searchable. Colour e-ink helps: a medical student can highlight anatomy diagrams on an easy-on-the-eyes screen. Pick a 10-inch model for the bag, or 13-inch for full-page PDFs.
+
+Sources & further reading
+
+- E Ink display technology — E Ink Corporation (https://www.eink.com/en/technology)
+- Kaleido 3 colour e-paper — E Ink Corporation (https://www.eink.com/en/products/kaleido-3)
+- Kobo Libra Colour — Kobo (https://us.kobobooks.com/products/kobo-libra-colour)
+- reMarkable paper tablets (https://remarkable.com/)
