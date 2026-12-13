@@ -161,9 +161,15 @@ function subscribeToRealtime() {
 
   const configured = isSupabaseConfigured();
 
+  // Start all three reads together; results are still applied in the
+  // original order (palettes before products, products before blogs).
+  const categoriesPromise = fetchCategories();
+  const productsPromise = fetchFeaturedProducts();
+  const blogsPromise = fetchBlogPosts({ trendingOnly: true });
+
   // Category gradients for the marquee card palettes.
   try {
-    const { data: cats } = await fetchCategories();
+    const { data: cats } = await categoriesPromise;
     if (cats && cats.length) {
       for (const c of cats) {
         if (c.name && c.gradient_from) {
@@ -176,7 +182,7 @@ function subscribeToRealtime() {
   }
 
   try {
-    const { data: products, error: productsError } = await fetchFeaturedProducts();
+    const { data: products, error: productsError } = await productsPromise;
     if (productsError) {
       // A failed fetch is NOT the same as "zero products": keep the static
       // fallback visible instead of showing the honest empty state for an
@@ -224,7 +230,7 @@ function subscribeToRealtime() {
     // Home blogs helix shows TRENDING posts first (is_trending + trending_rank
     // from the DB, newest first). If nothing is flagged trending, fall back
     // to all published posts so the section never goes empty.
-    let { data: blogs } = await fetchBlogPosts({ trendingOnly: true });
+    let { data: blogs } = await blogsPromise;
     if (!blogs || !blogs.length) {
       ({ data: blogs } = await fetchBlogPosts());
     }

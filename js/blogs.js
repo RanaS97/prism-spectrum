@@ -13,6 +13,7 @@
  *
  * If Supabase is not configured, the static seed posts are used unchanged.
  * =============================================================================
+ */
 
 import {
   fetchBlogPosts,
@@ -136,9 +137,15 @@ function subscribeToBlogRealtime() {
   // Expose toPostShape for real-time updates from blogs.html
   window.__BLOGS_TO_POST_SHAPE__ = toPostShape;
 
+  // Start every read together; apply them below in the original order.
+  const categoriesPromise = fetchBlogCategories();
+  const sidebarAdPromise = fetchAdSlots('blog-sidebar');
+  const gridAdPromise = fetchAdSlots('blog-grid-inline');
+  const postsPromise = fetchBlogPosts({ publishedOnly: true });
+
   // Blog categories come from the DB (blog_categories table) — the pills
   // render from the posts' own category field, which is DB data too.
-  const { data: categories } = await fetchBlogCategories();
+  const { data: categories } = await categoriesPromise;
   if (categories && categories.length) {
     window.__BLOGS_CATEGORIES__ = categories;
   }
@@ -151,7 +158,7 @@ function subscribeToBlogRealtime() {
   // Previously fetchAdSlots was never called and the slot showed a static
   // placeholder. Falls back to the placeholder when the slot is empty.
   try {
-    const { data: ads } = await fetchAdSlots('blog-sidebar');
+    const { data: ads } = await sidebarAdPromise;
     const ad = Array.isArray(ads) && ads.length ? ads[0] : null;
     if (ad && window.EditorialBlogApp && typeof window.EditorialBlogApp.setAdContent === 'function') {
       const html = ad.html_content || '';
@@ -168,7 +175,7 @@ function subscribeToBlogRealtime() {
   // fetched — so it was static placeholder forever. No such row exists yet,
   // so the static banner stays until the owner adds one.
   try {
-    const { data: gridAds } = await fetchAdSlots('blog-grid-inline');
+    const { data: gridAds } = await gridAdPromise;
     const gridAd = Array.isArray(gridAds) && gridAds.length ? gridAds[0] : null;
     if (gridAd && window.EditorialBlogApp && typeof window.EditorialBlogApp.setGridAdContent === 'function') {
       const html = gridAd.html_content || '';
@@ -180,7 +187,7 @@ function subscribeToBlogRealtime() {
     console.warn('[blogs] grid ad slot load failed:', err);
   }
 
-  const { data: posts } = await fetchBlogPosts({ publishedOnly: true });
+  const { data: posts } = await postsPromise;
 
   if (posts && posts.length) {
     const normalized = posts.map((p, i) => toPostShape(p, i));

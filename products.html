@@ -1812,20 +1812,14 @@
         }
 
         async function hydrateFromSupabase() {
-            if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey || !window.supabase) {
-                // No Supabase config: there is no local catalog any more —
-                // the empty PRODUCTS array renders the honest empty state.
-                rebuildCategoriesFromData(PRODUCTS);
-                updateUIAndRenderProducts();
-                return;
-            }
-
             try {
-                const client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-
+                // Edge-cached same-origin API first, direct Supabase and
+                // last-good real data as fallbacks (js/lib/api-helpers.js).
+                // activeOnly:false preserves this catalog's original query.
+                const { fetchProducts, fetchCategories } = await import('./js/lib/api-helpers.js');
                 const [productsRes, categoriesRes] = await Promise.all([
-                    client.from(SUPABASE_CONFIG.productsTable).select('*').order('sort_order', { ascending: true }),
-                    client.from(SUPABASE_CONFIG.categoriesTable).select('*').eq('is_active', true).order('sort_order', { ascending: true })
+                    fetchProducts({ activeOnly: false }),
+                    fetchCategories()
                 ]);
 
                 const dbCategories = (!categoriesRes.error && Array.isArray(categoriesRes.data))
@@ -1994,18 +1988,10 @@
         /* ------------------------------------------------------------------ */
         async function loadDetailAdSlot() {
             const slotEl = document.getElementById('productDetailAdSlot');
-            if (!slotEl || !SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey || !window.supabase) return;
+            if (!slotEl) return;
             try {
-                const client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-                const now = new Date().toISOString();
-                const { data, error } = await client
-                    .from('ad_slots')
-                    .select('*')
-                    .eq('slot_key', 'product-detail-sidebar')
-                    .eq('is_active', true)
-                    .or(`start_at.is.null,start_at.lte.${now}`)
-                    .or(`end_at.is.null,end_at.gte.${now}`)
-                    .limit(1);
+                const { fetchAdSlots } = await import('./js/lib/api-helpers.js');
+                const { data, error } = await fetchAdSlots('product-detail-sidebar');
                 if (!error && Array.isArray(data) && data.length && (data[0].html_content || '').trim()) {
                     slotEl.innerHTML = data[0].html_content;
                 }

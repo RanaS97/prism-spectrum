@@ -13,6 +13,7 @@
  * shows the honest "products coming soon" empty state — there is no
  * built-in demo catalog any more.
  * =============================================================================
+ */
 
 import {
   SUPABASE_URL,

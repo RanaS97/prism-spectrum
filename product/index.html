@@ -786,22 +786,19 @@
                     showEmpty('Products coming soon \u2014 our first honest picks are on the way.');
                     return;
                 }
-                if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) {
-                    // No live source configured: never fall back to invented
-                    // products — show the honest empty state instead.
-                    showEmpty('We couldn\u2019t find a product with code \u201c' + code + '\u201d \u2014 it may not be listed yet.');
-                    return;
-                }
                 try {
-                    var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-                    var res = await client.from('products').select('*').order('sort_order', { ascending: true });
-                    if (res.error || !Array.isArray(res.data)) {
+                    // Edge-cached detail + only gallery/related rows; direct
+                    // Supabase and last-good real data are the fallbacks.
+                    var api = await import('../js/lib/api-helpers.js');
+                    var res = await api.fetchProductDetail(code);
+                    if (res.error || !res.data || !Array.isArray(res.data.products)) {
                         showEmpty('We couldn\u2019t find a product with code \u201c' + code + '\u201d \u2014 it may not be listed yet.');
                         return;
                     }
-                    var products = res.data.map(function (row, idx) { return normalizeSupabaseProduct(row, idx); });
-                    var found = products.find(function (p) { return p.code && p.code.toLowerCase() === code.toLowerCase(); })
-                        || products.find(function (p) { return String(p.id) === code; });
+                    var products = res.data.products.map(function (row, idx) { return normalizeSupabaseProduct(row, idx); });
+                    var found = res.data.product
+                        ? products.find(function (p) { return String(p.id) === String(res.data.product.id); })
+                        : null;
                     if (!found) {
                         showEmpty('We couldn\u2019t find a product with code \u201c' + code + '\u201d \u2014 it may not be listed yet.');
                         return;
